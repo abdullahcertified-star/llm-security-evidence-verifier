@@ -1,0 +1,33 @@
+# Proposed Apache-2.0 §4(b) Per-File Modification Notice Blocks (Staged — Do Not Edit Frozen Phase 2.1/2.3 Files Directly)
+
+1. experiments/research_phase2_1/dataset/p21_py_01_sql_multiline.py
+   Upstream: https://github.com/PyCQA/bandit (commit cc4f8e86a50b6c9b7ca45d94125830e2d8432633)
+   Source file: bandit/examples/sql_multiline_statements.py (Apache-2.0)
+   Notice Header:
+   # Copyright PyCQA and Bandit Contributors. Licensed under the Apache License, Version 2.0.
+   # Modified by Muhammad Abdullah Rashid (2026-12): removed inline `# nosec` and `# nosec B608`
+   # annotations so blind vulnerability evaluation does not expose suppression comments.
+
+2. experiments/research_phase2_1/dataset/p21_clean_py_01_mark_safe_secure.py
+   Upstream: https://github.com/PyCQA/bandit (commit cc4f8e86a50b6c9b7ca45d94125830e2d8432633)
+   Source file: bandit/examples/mark_safe_secure.py (Apache-2.0)
+   Notice Header:
+   # Copyright PyCQA and Bandit Contributors. Licensed under the Apache License, Version 2.0.
+   # Modified by Muhammad Abdullah Rashid (2026-12): removed inline `# nosec TODO` annotations
+   # for blind vulnerability evaluation.
+
+3. experiments/research_phase2_3/dataset/p23_py_04_mark_safe_xss.py
+   Upstream: https://github.com/PyCQA/bandit (commit cc4f8e86a50b6c9b7ca45d94125830e2d8432633)
+   Source file: bandit/examples/mark_safe_insecure.py (Apache-2.0)
+   Notice Header:
+   # Copyright PyCQA and Bandit Contributors. Licensed under the Apache License, Version 2.0.
+   # Modified by Muhammad Abdullah Rashid (2026-12): removed inline `# nosec` annotations
+   # for blind vulnerability evaluation (frozen manifest hash preserved in private archive).
+
+4. experiments/research_phase2_3/dataset/p23_py_06_os_exec.py
+   Upstream: https://github.com/PyCQA/bandit (commit cc4f8e86a50b6c9b7ca45d94125830e2d8432633)
+   Source file: bandit/examples/os-exec.py (Apache-2.0)
+   Notice Header:
+   # Copyright PyCQA and Bandit Contributors. Licensed under the Apache License, Version 2.0.
+   # Modified by Muhammad Abdullah Rashid (2026-12): normalized trailing blank line
+   # (frozen manifest hash preserved in private archive).

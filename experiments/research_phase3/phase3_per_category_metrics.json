@@ -1,0 +1,80 @@
+{
+  "code_injection": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "command_injection": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "cryptographic_weakness": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "insecure_config": {
+    "A_qwen_only": 0.4444,
+    "B_conventional_collab": 0.5556,
+    "C_evidence_v2_4": 0.3333,
+    "D_evidence_v2_5": 0.3333
+  },
+  "insecure_deserialization": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "path_traversal": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "prototype_pollution": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "redos": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "sql_injection": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "ssrf": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "timing_attack": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 0.0,
+    "D_evidence_v2_5": 0.0
+  },
+  "xml_vulnerability": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 1.0,
+    "D_evidence_v2_5": 1.0
+  },
+  "xss": {
+    "A_qwen_only": 1.0,
+    "B_conventional_collab": 1.0,
+    "C_evidence_v2_4": 0.6667,
+    "D_evidence_v2_5": 1.0
+  }
+}

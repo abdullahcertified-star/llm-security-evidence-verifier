@@ -1,0 +1,342 @@
+{
+  "peak_vram_mb": 4608.1,
+  "configs": {
+    "A_qwen_only": {
+      "precision": {
+        "mean": 0.3556,
+        "std": 0.0509,
+        "ci95_low": 0.2291,
+        "ci95_high": 0.4821
+      },
+      "recall": {
+        "mean": 0.4,
+        "std": 0.05,
+        "ci95_low": 0.2758,
+        "ci95_high": 0.5242
+      },
+      "f1": {
+        "mean": 0.3755,
+        "std": 0.046,
+        "ci95_low": 0.2611,
+        "ci95_high": 0.4898
+      },
+      "clean_case_fpr": {
+        "mean": 0.8667,
+        "std": 0.0577,
+        "ci95_low": 0.7232,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.6,
+        "std": 0.05,
+        "ci95_low": 0.4758,
+        "ci95_high": 0.7242
+      },
+      "avg_latency_sec": {
+        "mean": 42.5617,
+        "std": 0.4368,
+        "ci95_low": 41.4764,
+        "ci95_high": 43.6469
+      },
+      "avg_vuln_extra_fp_per_trial": 4.67,
+      "avg_total_tokens_per_trial": 21852.7
+    },
+    "B_conventional_collab": {
+      "precision": {
+        "mean": 0.3329,
+        "std": 0.0202,
+        "ci95_low": 0.2827,
+        "ci95_high": 0.3831
+      },
+      "recall": {
+        "mean": 0.5333,
+        "std": 0.0577,
+        "ci95_low": 0.3899,
+        "ci95_high": 0.6768
+      },
+      "f1": {
+        "mean": 0.4097,
+        "std": 0.031,
+        "ci95_low": 0.3325,
+        "ci95_high": 0.4868
+      },
+      "clean_case_fpr": {
+        "mean": 0.9,
+        "std": 0.0,
+        "ci95_low": 0.9,
+        "ci95_high": 0.9
+      },
+      "fnr": {
+        "mean": 0.4667,
+        "std": 0.0577,
+        "ci95_low": 0.3232,
+        "ci95_high": 0.6101
+      },
+      "avg_latency_sec": {
+        "mean": 81.0903,
+        "std": 0.6209,
+        "ci95_low": 79.5477,
+        "ci95_high": 82.633
+      },
+      "avg_vuln_extra_fp_per_trial": 9,
+      "avg_total_tokens_per_trial": 46704.7
+    },
+    "C_evidence_phase1": {
+      "precision": {
+        "mean": 0.2822,
+        "std": 0.014,
+        "ci95_low": 0.2473,
+        "ci95_high": 0.317
+      },
+      "recall": {
+        "mean": 0.2167,
+        "std": 0.0289,
+        "ci95_low": 0.145,
+        "ci95_high": 0.2884
+      },
+      "f1": {
+        "mean": 0.2447,
+        "std": 0.0224,
+        "ci95_low": 0.1891,
+        "ci95_high": 0.3004
+      },
+      "clean_case_fpr": {
+        "mean": 0.4,
+        "std": 0.0,
+        "ci95_low": 0.4,
+        "ci95_high": 0.4
+      },
+      "fnr": {
+        "mean": 0.7833,
+        "std": 0.0289,
+        "ci95_low": 0.7116,
+        "ci95_high": 0.8551
+      },
+      "avg_latency_sec": {
+        "mean": 81.276,
+        "std": 0.6139,
+        "ci95_low": 79.7508,
+        "ci95_high": 82.8012
+      },
+      "avg_vuln_extra_fp_per_trial": 5.67,
+      "avg_total_tokens_per_trial": 46704.7
+    },
+    "D_evidence_phase1_1": {
+      "precision": {
+        "mean": 0.2952,
+        "std": 0.0343,
+        "ci95_low": 0.21,
+        "ci95_high": 0.3805
+      },
+      "recall": {
+        "mean": 0.2333,
+        "std": 0.0577,
+        "ci95_low": 0.0899,
+        "ci95_high": 0.3768
+      },
+      "f1": {
+        "mean": 0.2599,
+        "std": 0.0485,
+        "ci95_low": 0.1393,
+        "ci95_high": 0.3805
+      },
+      "clean_case_fpr": {
+        "mean": 0.4,
+        "std": 0.0,
+        "ci95_low": 0.4,
+        "ci95_high": 0.4
+      },
+      "fnr": {
+        "mean": 0.7667,
+        "std": 0.0577,
+        "ci95_low": 0.6232,
+        "ci95_high": 0.9101
+      },
+      "avg_latency_sec": {
+        "mean": 81.2727,
+        "std": 0.6165,
+        "ci95_low": 79.7412,
+        "ci95_high": 82.8042
+      },
+      "avg_vuln_extra_fp_per_trial": 5.67,
+      "avg_total_tokens_per_trial": 46704.7
+    }
+  },
+  "per_language": {
+    "A_qwen_only": {
+      "python": {
+        "precision": 0.1892,
+        "recall": 0.1944,
+        "clean_case_fpr": 1.0
+      },
+      "javascript": {
+        "precision": 0.5484,
+        "recall": 0.7083,
+        "clean_case_fpr": 0.6667
+      }
+    },
+    "B_conventional_collab": {
+      "python": {
+        "precision": 0.2157,
+        "recall": 0.3056,
+        "clean_case_fpr": 1.0
+      },
+      "javascript": {
+        "precision": 0.4667,
+        "recall": 0.875,
+        "clean_case_fpr": 0.75
+      }
+    },
+    "C_evidence_phase1": {
+      "python": {
+        "precision": 0.2326,
+        "recall": 0.2778,
+        "clean_case_fpr": 0.6667
+      },
+      "javascript": {
+        "precision": 1.0,
+        "recall": 0.125,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "D_evidence_phase1_1": {
+      "python": {
+        "precision": 0.25,
+        "recall": 0.3056,
+        "clean_case_fpr": 0.6667
+      },
+      "javascript": {
+        "precision": 1.0,
+        "recall": 0.125,
+        "clean_case_fpr": 0.0
+      }
+    }
+  },
+  "per_category_recall": {
+    "code_injection": {
+      "A_qwen_only": 1.0,
+      "B_conventional_collab": 1.0,
+      "C_evidence_phase1": 0.0,
+      "D_evidence_phase1_1": 0.0
+    },
+    "command_injection": {
+      "A_qwen_only": 0.5,
+      "B_conventional_collab": 0.5,
+      "C_evidence_phase1": 0.0,
+      "D_evidence_phase1_1": 0.0
+    },
+    "cryptographic_weakness": {
+      "A_qwen_only": 0.0,
+      "B_conventional_collab": 0.0,
+      "C_evidence_phase1": 0.0,
+      "D_evidence_phase1_1": 0.0
+    },
+    "hardcoded_secret": {
+      "A_qwen_only": 0.1667,
+      "B_conventional_collab": 0.6667,
+      "C_evidence_phase1": 0.1667,
+      "D_evidence_phase1_1": 0.1667
+    },
+    "insecure_config": {
+      "A_qwen_only": 0.5,
+      "B_conventional_collab": 0.6667,
+      "C_evidence_phase1": 0.6667,
+      "D_evidence_phase1_1": 0.6667
+    },
+    "insecure_deserialization": {
+      "A_qwen_only": 0.0,
+      "B_conventional_collab": 0.1667,
+      "C_evidence_phase1": 0.0,
+      "D_evidence_phase1_1": 0.1667
+    },
+    "path_traversal": {
+      "A_qwen_only": 0.6667,
+      "B_conventional_collab": 1.0,
+      "C_evidence_phase1": 0.0,
+      "D_evidence_phase1_1": 0.0
+    },
+    "sql_injection": {
+      "A_qwen_only": 0.5,
+      "B_conventional_collab": 0.6667,
+      "C_evidence_phase1": 0.6667,
+      "D_evidence_phase1_1": 0.6667
+    },
+    "xss": {
+      "A_qwen_only": 0.6667,
+      "B_conventional_collab": 0.7778,
+      "C_evidence_phase1": 0.4444,
+      "D_evidence_phase1_1": 0.4444
+    }
+  },
+  "verifier_induced_fns": {
+    "C_evidence_phase1": [
+      {
+        "case_id": "ext_js_01_spawn_shell_true",
+        "category": "command_injection",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_02_detect_child_process",
+        "category": "command_injection",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_04_mustache_escape_xss",
+        "category": "xss",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_06_hardcoded_hmac_key",
+        "category": "hardcoded_secret",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_07_non_literal_fs_path",
+        "category": "path_traversal",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_08_eval_expression",
+        "category": "code_injection",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_py_11_pickle_deserialize",
+        "category": "insecure_deserialization",
+        "dropped_trials_out_of_3": 1
+      }
+    ],
+    "D_evidence_phase1_1": [
+      {
+        "case_id": "ext_js_01_spawn_shell_true",
+        "category": "command_injection",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_02_detect_child_process",
+        "category": "command_injection",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_04_mustache_escape_xss",
+        "category": "xss",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_06_hardcoded_hmac_key",
+        "category": "hardcoded_secret",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_07_non_literal_fs_path",
+        "category": "path_traversal",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "ext_js_08_eval_expression",
+        "category": "code_injection",
+        "dropped_trials_out_of_3": 3
+      }
+    ]
+  }
+}

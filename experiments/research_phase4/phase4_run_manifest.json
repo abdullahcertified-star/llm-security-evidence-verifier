@@ -1,0 +1,63 @@
+{
+  "phase": "Phase 4 \u2014 Expanded Generalization and Robustness Evaluation",
+  "preflight_passed": true,
+  "dataset_manifest": "experiments/research_phase4/phase4_dataset_manifest.json",
+  "counts": {
+    "total": 120,
+    "python": 60,
+    "javascript": 60,
+    "vulnerable": 72,
+    "clean": 48
+  },
+  "hash_mismatches": [],
+  "overlaps": [],
+  "intentional_fp_prone_clean_bandit_hits": [
+    {
+      "file": "p4_clean_py_17_eval_const.py",
+      "rule_id": "B307",
+      "severity": "medium",
+      "line": 3
+    },
+    {
+      "file": "p4_clean_py_18_exec_const.py",
+      "rule_id": "B102",
+      "severity": "medium",
+      "line": 4
+    }
+  ],
+  "git_commits": {
+    "HEAD": "b5707a4a619b23195eb309db67736ccff7cf5104",
+    "verifier_v2_5": "f475803ff7847ab1abe5683914abc7660f245de3",
+    "prompts": "e83fd18670d902c2e546a734777deeb399ada93c"
+  },
+  "model": {
+    "name": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+    "quantization": "Q4_K_M",
+    "alias": "qwen3.5-4b-uncensored",
+    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "context_length": 8192,
+    "max_tokens": 1024,
+    "enable_thinking": false
+  },
+  "second_model_family": {
+    "available": false,
+    "reason": "Only qwen35-4b-uncensored is installed in D:\\ollama\\models on AMD RX 580 8GB; Antigravity has no programmatic self-call API. Configs D and E omitted without fabrication."
+  },
+  "configurations": [
+    "A_qwen_only",
+    "B_conventional_collab",
+    "C_qwen_v2_5"
+  ],
+  "ablation_configurations": [
+    "V2_5_full",
+    "V2_5_ast_only",
+    "V2_5_bandit_only",
+    "V2_5_no_source_to_sink",
+    "V2_5_no_evidence_fallback"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ]
+}

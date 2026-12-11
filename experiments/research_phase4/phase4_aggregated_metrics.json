@@ -1,0 +1,125 @@
+{
+  "peak_vram_mb": 4680.3,
+  "configs": {
+    "A_qwen_only": {
+      "precision": {
+        "mean": 0.5755,
+        "std": 0.0036,
+        "ci95_low": 0.5666,
+        "ci95_high": 0.5844
+      },
+      "recall": {
+        "mean": 0.9352,
+        "std": 0.008,
+        "ci95_low": 0.9154,
+        "ci95_high": 0.955
+      },
+      "f1": {
+        "mean": 0.7125,
+        "std": 0.0005,
+        "ci95_low": 0.7114,
+        "ci95_high": 0.7137
+      },
+      "clean_case_fpr": {
+        "mean": 0.9167,
+        "std": 0.0,
+        "ci95_low": 0.9167,
+        "ci95_high": 0.9167
+      },
+      "fnr": {
+        "mean": 0.0648,
+        "std": 0.008,
+        "ci95_low": 0.045,
+        "ci95_high": 0.0846
+      },
+      "avg_latency_sec": {
+        "mean": 32.2033,
+        "std": 4.9241,
+        "ci95_low": 19.9702,
+        "ci95_high": 44.4364
+      },
+      "avg_vuln_extra_fp_per_trial": 3.33,
+      "avg_total_tokens_per_trial": 123852.3
+    },
+    "B_conventional_collab": {
+      "precision": {
+        "mean": 0.5354,
+        "std": 0.0115,
+        "ci95_low": 0.507,
+        "ci95_high": 0.5639
+      },
+      "recall": {
+        "mean": 0.949,
+        "std": 0.008,
+        "ci95_low": 0.9291,
+        "ci95_high": 0.969
+      },
+      "f1": {
+        "mean": 0.6846,
+        "std": 0.0081,
+        "ci95_low": 0.6645,
+        "ci95_high": 0.7046
+      },
+      "clean_case_fpr": {
+        "mean": 0.9583,
+        "std": 0.0209,
+        "ci95_low": 0.9065,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.051,
+        "std": 0.008,
+        "ci95_low": 0.031,
+        "ci95_high": 0.0709
+      },
+      "avg_latency_sec": {
+        "mean": 64.0343,
+        "std": 9.0894,
+        "ci95_low": 41.4533,
+        "ci95_high": 86.6154
+      },
+      "avg_vuln_extra_fp_per_trial": 5,
+      "avg_total_tokens_per_trial": 246932.3
+    },
+    "C_qwen_v2_5": {
+      "precision": {
+        "mean": 0.9646,
+        "std": 0.0088,
+        "ci95_low": 0.9428,
+        "ci95_high": 0.9864
+      },
+      "recall": {
+        "mean": 0.8843,
+        "std": 0.008,
+        "ci95_low": 0.8643,
+        "ci95_high": 0.9042
+      },
+      "f1": {
+        "mean": 0.9227,
+        "std": 0.0084,
+        "ci95_low": 0.9019,
+        "ci95_high": 0.9435
+      },
+      "clean_case_fpr": {
+        "mean": 0.0417,
+        "std": 0.0,
+        "ci95_low": 0.0417,
+        "ci95_high": 0.0417
+      },
+      "fnr": {
+        "mean": 0.1157,
+        "std": 0.008,
+        "ci95_low": 0.0958,
+        "ci95_high": 0.1357
+      },
+      "avg_latency_sec": {
+        "mean": 64.0677,
+        "std": 9.0882,
+        "ci95_low": 41.4895,
+        "ci95_high": 86.6458
+      },
+      "avg_vuln_extra_fp_per_trial": 0.33,
+      "avg_total_tokens_per_trial": 246932.3
+    }
+  }
+}

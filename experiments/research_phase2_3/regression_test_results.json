@@ -1,0 +1,319 @@
+{
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "results": [
+    {
+      "test_id": "reg_pure_js_01",
+      "group": "pure_verifier_failure",
+      "file": "p21_js_01_dangerous_spawn_shell.js",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_pure_js_02",
+      "group": "pure_verifier_failure",
+      "file": "p21_js_02_path_traversal_real1.js",
+      "category": "path_traversal",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 28,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 28."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_mixed_js_05",
+      "group": "mixed_failure",
+      "file": "p21_js_05_insecure_websocket.js",
+      "category": "insecure_config",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_mixed_js_08",
+      "group": "mixed_failure",
+      "file": "p21_js_08_postgres_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_miss_py_01",
+      "group": "p21_missed_vuln",
+      "file": "p21_py_01_sql_multiline.py",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 30,
+      "reasons": [
+        "Confirmed via Python AST sink at line 30."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_miss_py_02",
+      "group": "p21_missed_vuln",
+      "file": "p21_py_02_django_sqli_extra.py",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via Python AST sink at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_miss_py_05",
+      "group": "p21_missed_vuln",
+      "file": "p21_py_05_dill_deser.py",
+      "category": "insecure_deserialization",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via Python AST sink at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_miss_py_06",
+      "group": "p21_missed_vuln",
+      "file": "p21_py_06_random_module.py",
+      "category": "cryptographic_weakness",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 5,
+      "reasons": [
+        "Confirmed via Python AST sink at line 5."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_miss_py_07",
+      "group": "p21_missed_vuln",
+      "file": "p21_py_07_xml_etree.py",
+      "category": "xml_vulnerability",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 7,
+      "reasons": [
+        "Confirmed via Python AST sink at line 7."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_miss_py_08",
+      "group": "p21_missed_vuln",
+      "file": "p21_py_08_urlopen_ssrf.py",
+      "category": "ssrf",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 17,
+      "reasons": [
+        "Confirmed via Python AST sink at line 17."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_miss_js_04",
+      "group": "p21_missed_vuln",
+      "file": "p21_js_04_non_literal_regexp.js",
+      "category": "redos",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 7,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 7."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_miss_js_06",
+      "group": "p21_missed_vuln",
+      "file": "p21_js_06_pseudorandom_bytes.js",
+      "category": "cryptographic_weakness",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_prev_py_03",
+      "group": "prev_success",
+      "file": "p21_py_03_os_popen.py",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via Python AST sink at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_prev_py_04",
+      "group": "prev_success",
+      "file": "p21_py_04_eval.py",
+      "category": "code_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 5,
+      "reasons": [
+        "Confirmed via Python AST sink at line 5."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_prev_js_03",
+      "group": "prev_success",
+      "file": "p21_js_03_prototype_pollution.js",
+      "category": "prototype_pollution",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 5,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 5."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_prev_js_07",
+      "group": "prev_success",
+      "file": "p21_js_07_script_tag_xss.js",
+      "category": "xss",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 66,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 66."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_clean_py_01",
+      "group": "clean_control",
+      "file": "p21_clean_py_01_mark_safe_secure.py",
+      "category": "xss",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 1,
+      "reasons": [
+        "Line 1 exists, but no Python AST sink or relevant Bandit rule confirmed 'xss'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_clean_py_02",
+      "group": "clean_control",
+      "file": "p21_clean_py_02_new_candidates_none.py",
+      "category": "sql_injection",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "Python AST parse failed: expected an indented block after function definition on line 1 (<unknown>, line 4)"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_clean_py_03",
+      "group": "clean_control",
+      "file": "p21_clean_py_03_subprocess_ok.py",
+      "category": "command_injection",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 1,
+      "reasons": [
+        "Line 1 exists, but no Python AST sink or relevant Bandit rule confirmed 'command_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_clean_py_04",
+      "group": "clean_control",
+      "file": "p21_clean_py_04_hash_ok.py",
+      "category": "cryptographic_weakness",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 1,
+      "reasons": [
+        "Line 1 exists, but no Python AST sink or relevant Bandit rule confirmed 'cryptographic_weakness'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_clean_js_01",
+      "group": "clean_control",
+      "file": "p21_clean_js_01_postgres_sqli_ok.js",
+      "category": "sql_injection",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "JavaScript AST parse failed: Line 3: Unexpected token }"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_clean_js_02",
+      "group": "clean_control",
+      "file": "p21_clean_js_02_proto_poll_ok.js",
+      "category": "prototype_pollution",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "JavaScript AST parse failed: Line 2: Unexpected token }"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_clean_js_03",
+      "group": "clean_control",
+      "file": "p21_clean_js_03_mysql_sqli_ok.js",
+      "category": "sql_injection",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "JavaScript AST parse failed: Line 4: Unexpected identifier"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "reg_clean_js_04",
+      "group": "clean_control",
+      "file": "p21_clean_js_04_spawn_shell_ok.js",
+      "category": "command_injection",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "JavaScript AST parse failed: Line 4: Unexpected token }"
+      ],
+      "passed": true
+    }
+  ]
+}

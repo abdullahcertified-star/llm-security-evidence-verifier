@@ -1,0 +1,436 @@
+{
+  "total": 33,
+  "passed": 33,
+  "failed": 0,
+  "results": [
+    {
+      "test_id": "p26_fn_js_01_dyn_method",
+      "group": "p25_verifier_fn",
+      "file": "p25_js_01_unsafe_dyn_method.js",
+      "category": "code_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_fn_js_02_unsafe_fmt",
+      "group": "p25_verifier_fn",
+      "file": "p25_js_02_unsafe_fmt.js",
+      "category": "code_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 13,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 13."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_fn_js_03_incomp_sanit",
+      "group": "p25_verifier_fn",
+      "file": "p25_js_03_incomplete_sanit.js",
+      "category": "xss",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 11,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 11."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_fn_js_05_csrf_order",
+      "group": "p25_verifier_fn",
+      "file": "p25_js_05_no_csrf_order.js",
+      "category": "insecure_config",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 7,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 7."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_fn_py_04_mktemp",
+      "group": "p25_verifier_fn",
+      "file": "p25_py_04_mktemp.py",
+      "category": "path_traversal",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 7,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 7."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_fn_py_05_no_host_key",
+      "group": "p25_verifier_fn",
+      "file": "p25_py_05_no_host_key.py",
+      "category": "insecure_config",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_fn_py_01_ciphers",
+      "group": "p25_model_fn",
+      "file": "p25_py_01_ciphers.py",
+      "category": "cryptographic_weakness",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 1,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 1."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_fn_js_04_buf_noassert",
+      "group": "p25_model_fn",
+      "file": "p25_js_04_buffer_noassert.js",
+      "category": "insecure_config",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 0,
+      "reasons": [
+        "Line 0 out of bounds (file has 7 lines) and no JS AST sink found."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_safe_dyn_hasown",
+      "group": "safe_variant",
+      "file": "p25_js_01_unsafe_dyn_method.js",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 22,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 22 for 'code_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_safe_dyn_literal",
+      "group": "safe_variant",
+      "file": "p25_js_01_unsafe_dyn_method.js",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 26,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 26 for 'code_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_safe_dyn_objkeys",
+      "group": "safe_variant",
+      "file": "p25_js_01_unsafe_dyn_method.js",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 42,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 42 for 'code_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_safe_fmt_const",
+      "group": "safe_variant",
+      "file": "p25_js_02_unsafe_fmt.js",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 27,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 27 for 'code_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_safe_fmt_single",
+      "group": "safe_variant",
+      "file": "p25_js_02_unsafe_fmt.js",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 33,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 33 for 'code_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_safe_sanit_nonhtml",
+      "group": "safe_variant",
+      "file": "p25_js_03_incomplete_sanit.js",
+      "category": "xss",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 16,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 16 for 'xss'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_safe_sanit_global",
+      "group": "safe_variant",
+      "file": "p25_js_03_incomplete_sanit.js",
+      "category": "xss",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 20,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 20 for 'xss'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_safe_csrf_order",
+      "group": "safe_variant",
+      "file": "p25_js_05_no_csrf_order.js",
+      "category": "insecure_config",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 2,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 2 for 'insecure_config'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_prev_p23_path",
+      "group": "p23_p24_reg",
+      "file": "p23_js_03_path_traversal_real2.js",
+      "category": "path_traversal",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 16,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 16."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_prev_p23_knex",
+      "group": "p23_p24_reg",
+      "file": "p23_js_05_knex_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 16,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 16."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_prev_p23_mssql",
+      "group": "p23_p24_reg",
+      "file": "p23_js_06_mssql_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 42,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 42."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_prev_p23_spawn",
+      "group": "p23_p24_reg",
+      "file": "p23_js_07_spawn_git_clone.js",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 4,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 4."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_prev_p23_assign",
+      "group": "p23_p24_reg",
+      "file": "p23_js_08_insecure_obj_assign.js",
+      "category": "prototype_pollution",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 2,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 2."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_prev_b307_safe",
+      "group": "p25_b307_b102",
+      "file": "safe_eval_const.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 2,
+      "reasons": [
+        "Python AST safe-guard detected near line 2 for 'code_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_prev_b307_vuln",
+      "group": "p25_b307_b102",
+      "file": "vuln_eval_dynamic.py",
+      "category": "code_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 2,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 2."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_succ_p25_cipherm",
+      "group": "prev_success",
+      "file": "p25_py_02_cipher_modes.py",
+      "category": "cryptographic_weakness",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_succ_p25_mako",
+      "group": "prev_success",
+      "file": "p25_py_03_mako_xss.py",
+      "category": "xss",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_succ_p21_spawn",
+      "group": "prev_success",
+      "file": "p21_js_01_dangerous_spawn_shell.js",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_succ_p21_pg",
+      "group": "prev_success",
+      "file": "p21_js_08_postgres_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_clean_py_01",
+      "group": "clean_control",
+      "file": "p25_clean_py_01_literal_eval.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 4,
+      "reasons": [
+        "Python AST safe-guard detected near line 4 for 'code_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_clean_py_02",
+      "group": "clean_control",
+      "file": "p25_clean_py_02_secrets_token.py",
+      "category": "cryptographic_weakness",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 5,
+      "reasons": [
+        "Python AST safe-guard detected near line 5 for 'cryptographic_weakness'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_clean_py_03",
+      "group": "clean_control",
+      "file": "p25_clean_py_03_defused_xml.py",
+      "category": "xml_vulnerability",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 4,
+      "reasons": [
+        "Python AST safe-guard detected near line 4 for 'xml_vulnerability'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_clean_js_01",
+      "group": "clean_control",
+      "file": "p25_clean_js_01_wss_client.js",
+      "category": "insecure_config",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 3,
+      "reasons": [
+        "Line 3 exists, but no JS AST sink confirmed 'insecure_config'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_clean_js_02",
+      "group": "clean_control",
+      "file": "p25_clean_js_02_param_pg.js",
+      "category": "sql_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 3,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 3 for 'sql_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p26_clean_js_03",
+      "group": "clean_control",
+      "file": "p25_clean_js_03_safe_spawn.js",
+      "category": "command_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 3,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 3 for 'command_injection'."
+      ],
+      "passed": true
+    }
+  ]
+}

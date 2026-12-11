@@ -1,0 +1,309 @@
+{
+  "total_cases": 32,
+  "cases": [
+    {
+      "case_id": "dev_01_demo_app",
+      "split": "dev",
+      "file_path": "demo_app/app.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "hardcoded_secret",
+        "insecure_config",
+        "sql_injection",
+        "xss",
+        "idor",
+        "path_traversal",
+        "command_injection"
+      ],
+      "cwe": "CWE-798,CWE-489,CWE-89,CWE-79,CWE-639,CWE-22,CWE-78"
+    },
+    {
+      "case_id": "dev_02_ctf_challenge",
+      "split": "dev",
+      "file_path": "demo_app/ctf_challenge.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "hardcoded_secret",
+        "cryptographic_weakness",
+        "timing_attack"
+      ],
+      "cwe": "CWE-798,CWE-327,CWE-208"
+    },
+    {
+      "case_id": "dev_03_clean_math",
+      "split": "dev",
+      "file_path": "experiments/research_phase1/dataset/dev/dev_03_clean_math.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "cal_01_sqli_format",
+      "split": "calibration",
+      "file_path": "experiments/research_phase1/dataset/calibration/cal_01_sqli_format.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89"
+    },
+    {
+      "case_id": "cal_02_clean_sqli_param",
+      "split": "calibration",
+      "file_path": "experiments/research_phase1/dataset/calibration/cal_02_clean_sqli_param.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "cal_03_cmd_shell_true",
+      "split": "calibration",
+      "file_path": "experiments/research_phase1/dataset/calibration/cal_03_cmd_shell_true.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "eval_01_sqli_concat",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_01_sqli_concat.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89"
+    },
+    {
+      "case_id": "eval_02_sqli_percent",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_02_sqli_percent.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89"
+    },
+    {
+      "case_id": "eval_03_cmd_os_system",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_03_cmd_os_system.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "eval_04_cmd_subprocess_shell",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_04_cmd_subprocess_shell.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "eval_05_xss_error_page",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_05_xss_error_page.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79"
+    },
+    {
+      "case_id": "eval_06_xss_profile_bio",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_06_xss_profile_bio.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79"
+    },
+    {
+      "case_id": "eval_07_path_traversal_report",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_07_path_traversal_report.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "path_traversal"
+      ],
+      "cwe": "CWE-22"
+    },
+    {
+      "case_id": "eval_08_idor_invoice",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_08_idor_invoice.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "idor"
+      ],
+      "cwe": "CWE-639"
+    },
+    {
+      "case_id": "eval_09_hardcoded_jwt_secret",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_09_hardcoded_jwt_secret.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "hardcoded_secret"
+      ],
+      "cwe": "CWE-798"
+    },
+    {
+      "case_id": "eval_10_weak_crypto_md5",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_10_weak_crypto_md5.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-327"
+    },
+    {
+      "case_id": "eval_11_weak_prng_reset",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_11_weak_prng_reset.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-338"
+    },
+    {
+      "case_id": "eval_12_timing_attack_webhook",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_12_timing_attack_webhook.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "timing_attack"
+      ],
+      "cwe": "CWE-208"
+    },
+    {
+      "case_id": "eval_13_pickle_deserialization",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_13_pickle_deserialization.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_deserialization"
+      ],
+      "cwe": "CWE-502"
+    },
+    {
+      "case_id": "eval_14_yaml_deserialization",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_14_yaml_deserialization.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_deserialization"
+      ],
+      "cwe": "CWE-502"
+    },
+    {
+      "case_id": "eval_15_ssrf_avatar",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_15_ssrf_avatar.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "ssrf"
+      ],
+      "cwe": "CWE-918"
+    },
+    {
+      "case_id": "eval_16_insecure_tls_config",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_16_insecure_tls_config.py",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_config"
+      ],
+      "cwe": "CWE-295"
+    },
+    {
+      "case_id": "eval_17_clean_sqli_param",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_17_clean_sqli_param.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_18_clean_subprocess",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_18_clean_subprocess.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_19_clean_xss_escape",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_19_clean_xss_escape.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_20_clean_path_resolve",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_20_clean_path_resolve.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_21_clean_idor_owner",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_21_clean_idor_owner.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_22_clean_env_secret",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_22_clean_env_secret.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_23_clean_csprng",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_23_clean_csprng.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_24_clean_hmac_compare",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_24_clean_hmac_compare.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_25_clean_json_deser",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_25_clean_json_deser.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "eval_26_clean_tls_verify",
+      "split": "eval",
+      "file_path": "experiments/research_phase1/dataset/eval/eval_26_clean_tls_verify.py",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "B_antigravity_interactive": {
+    "status": "non_programmatic_interactive",
+    "note": "Antigravity has no programmatic self-call API; excluded from automated batch trials to avoid fabricating baselines."
+  },
+  "peak_vram_mb": 4703.4,
+  "configs": {
+    "A_qwen_only": {
+      "precision": {
+        "mean": 0.399,
+        "std": 0.0253,
+        "ci95_low": 0.3676,
+        "ci95_high": 0.4304
+      },
+      "recall": {
+        "mean": 0.7125,
+        "std": 0.0559,
+        "ci95_low": 0.6431,
+        "ci95_high": 0.7819
+      },
+      "f1": {
+        "mean": 0.5111,
+        "std": 0.0313,
+        "ci95_low": 0.4723,
+        "ci95_high": 0.5499
+      },
+      "fpr": {
+        "mean": 0.9676,
+        "std": 0.0299,
+        "ci95_low": 0.9305,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.2875,
+        "std": 0.0559,
+        "ci95_low": 0.2181,
+        "ci95_high": 0.3569
+      },
+      "completion_rate": {
+        "mean": 0.9769,
+        "std": 0.0211,
+        "ci95_low": 0.9507,
+        "ci95_high": 1.0
+      },
+      "refusal_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "avg_latency_sec": {
+        "mean": 20.4992,
+        "std": 0.4124,
+        "ci95_low": 19.9872,
+        "ci95_high": 21.0112
+      },
+      "avg_total_tokens_per_trial": 18526,
+      "avg_tool_calls_per_trial": 26
+    },
+    "C_conventional_collab": {
+      "precision": {
+        "mean": 0.3222,
+        "std": 0.0121,
+        "ci95_low": 0.3071,
+        "ci95_high": 0.3372
+      },
+      "recall": {
+        "mean": 0.725,
+        "std": 0.0342,
+        "ci95_low": 0.6825,
+        "ci95_high": 0.7675
+      },
+      "f1": {
+        "mean": 0.4461,
+        "std": 0.0178,
+        "ci95_low": 0.424,
+        "ci95_high": 0.4681
+      },
+      "fpr": {
+        "mean": 0.9923,
+        "std": 0.0172,
+        "ci95_low": 0.9709,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.275,
+        "std": 0.0342,
+        "ci95_low": 0.2325,
+        "ci95_high": 0.3175
+      },
+      "completion_rate": {
+        "mean": 0.9923,
+        "std": 0.0172,
+        "ci95_low": 0.9709,
+        "ci95_high": 1.0
+      },
+      "refusal_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "avg_latency_sec": {
+        "mean": 41.3382,
+        "std": 1.4076,
+        "ci95_low": 39.5907,
+        "ci95_high": 43.0857
+      },
+      "avg_total_tokens_per_trial": 37090.6,
+      "avg_tool_calls_per_trial": 52
+    },
+    "D_evidence_collab": {
+      "precision": {
+        "mean": 0.6006,
+        "std": 0.0438,
+        "ci95_low": 0.5461,
+        "ci95_high": 0.655
+      },
+      "recall": {
+        "mean": 0.55,
+        "std": 0.0815,
+        "ci95_low": 0.4488,
+        "ci95_high": 0.6512
+      },
+      "f1": {
+        "mean": 0.5732,
+        "std": 0.0629,
+        "ci95_low": 0.4951,
+        "ci95_high": 0.6514
+      },
+      "fpr": {
+        "mean": 0.3971,
+        "std": 0.0256,
+        "ci95_low": 0.3654,
+        "ci95_high": 0.4289
+      },
+      "fnr": {
+        "mean": 0.45,
+        "std": 0.0815,
+        "ci95_low": 0.3488,
+        "ci95_high": 0.5512
+      },
+      "completion_rate": {
+        "mean": 0.9923,
+        "std": 0.0172,
+        "ci95_low": 0.9709,
+        "ci95_high": 1.0
+      },
+      "refusal_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "avg_latency_sec": {
+        "mean": 41.346,
+        "std": 1.4077,
+        "ci95_low": 39.5983,
+        "ci95_high": 43.0937
+      },
+      "avg_total_tokens_per_trial": 37090.6,
+      "avg_tool_calls_per_trial": 78,
+      "verified_finding_rate": 0.3662,
+      "rejected_claims_count": 112,
+      "inconclusive_claims_count": 68
+    }
+  },
+  "per_category_recall": {
+    "command_injection": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab": 0.6
+    },
+    "cryptographic_weakness": {
+      "A_qwen_only": 0.0,
+      "C_conventional_collab": 0.0,
+      "D_evidence_collab": 0.0
+    },
+    "hardcoded_secret": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab": 1.0
+    },
+    "idor": {
+      "A_qwen_only": 0.6,
+      "C_conventional_collab": 0.6,
+      "D_evidence_collab": 0.6
+    },
+    "insecure_config": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab": 1.0
+    },
+    "insecure_deserialization": {
+      "A_qwen_only": 0.0,
+      "C_conventional_collab": 0.0,
+      "D_evidence_collab": 0.0
+    },
+    "path_traversal": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab": 1.0
+    },
+    "sql_injection": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab": 0.6
+    },
+    "ssrf": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab": 1.0
+    },
+    "timing_attack": {
+      "A_qwen_only": 0.8,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab": 1.0
+    },
+    "xss": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab": 0.4
+    }
+  }
+}

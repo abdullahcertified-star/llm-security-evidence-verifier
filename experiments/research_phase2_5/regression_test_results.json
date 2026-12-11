@@ -1,0 +1,189 @@
+{
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "test_id": "p25_safe_eval_const_var",
+      "group": "b307_safe",
+      "file": "safe_eval_const.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 2,
+      "reasons": [
+        "Python AST safe-guard detected near line 2 for 'code_injection' (overrides Bandit if constant/safe)."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_safe_eval_literal",
+      "group": "b307_safe",
+      "file": "safe_eval_const.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 3,
+      "reasons": [
+        "Python AST safe-guard detected near line 3 for 'code_injection' (overrides Bandit if constant/safe)."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_safe_exec_const_var",
+      "group": "b102_safe",
+      "file": "safe_exec_const.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 2,
+      "reasons": [
+        "Python AST safe-guard detected near line 2 for 'code_injection' (overrides Bandit if constant/safe)."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_safe_exec_literal",
+      "group": "b102_safe",
+      "file": "safe_exec_const.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 3,
+      "reasons": [
+        "Python AST safe-guard detected near line 3 for 'code_injection' (overrides Bandit if constant/safe)."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_safe_literal_eval",
+      "group": "b307_safe",
+      "file": "safe_literal_eval.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 3,
+      "reasons": [
+        "Python AST safe-guard detected near line 3 for 'code_injection' (overrides Bandit if constant/safe)."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_vuln_eval_dynamic",
+      "group": "b307_vuln",
+      "file": "vuln_eval_dynamic.py",
+      "category": "code_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 2,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 2."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_vuln_exec_dynamic",
+      "group": "b102_vuln",
+      "file": "vuln_exec_dynamic.py",
+      "category": "code_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 2,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 2."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_ambig_eval_line1",
+      "group": "p23_ambig_check",
+      "file": "p23_clean_py_02_eval_ok.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 1,
+      "reasons": [
+        "Python AST safe-guard detected near line 1 for 'code_injection' (overrides Bandit if constant/safe)."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_ambig_exec_line1",
+      "group": "p23_ambig_check",
+      "file": "p23_clean_py_03_exec_ok.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 1,
+      "reasons": [
+        "Python AST safe-guard detected near line 1 for 'code_injection' (overrides Bandit if constant/safe)."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_js_03_path_trav",
+      "group": "p23_js_fix",
+      "file": "p23_js_03_path_traversal_real2.js",
+      "category": "path_traversal",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 16,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 16."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_js_05_knex_sqli",
+      "group": "p23_js_fix",
+      "file": "p23_js_05_knex_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 16,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 16."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_js_06_mssql_sqli",
+      "group": "p23_js_fix",
+      "file": "p23_js_06_mssql_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 42,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 42."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_js_07_spawn_git",
+      "group": "p23_js_fix",
+      "file": "p23_js_07_spawn_git_clone.js",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 4,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 4."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p25_js_08_obj_assign",
+      "group": "p23_js_fix",
+      "file": "p23_js_08_insecure_obj_assign.js",
+      "category": "prototype_pollution",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 2,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 2."
+      ],
+      "passed": true
+    }
+  ]
+}

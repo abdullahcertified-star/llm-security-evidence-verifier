@@ -1,0 +1,377 @@
+{
+  "peak_vram_mb": 4348.2,
+  "configs": {
+    "V2_3_baseline": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.5,
+        "std": 0.0,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "f1": {
+        "mean": 0.6667,
+        "std": 0.0,
+        "ci95_low": 0.6667,
+        "ci95_high": 0.6667
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.5,
+        "std": 0.0,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "avg_latency_sec": {
+        "mean": 53.74,
+        "std": 2.1241,
+        "ci95_low": 48.4631,
+        "ci95_high": 59.0169
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 33340.7
+    },
+    "V2_4_full": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.6,
+        "std": 0.0,
+        "ci95_low": 0.6,
+        "ci95_high": 0.6
+      },
+      "f1": {
+        "mean": 0.75,
+        "std": 0.0,
+        "ci95_low": 0.75,
+        "ci95_high": 0.75
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.4,
+        "std": 0.0,
+        "ci95_low": 0.4,
+        "ci95_high": 0.4
+      },
+      "avg_latency_sec": {
+        "mean": 53.7403,
+        "std": 2.1237,
+        "ci95_low": 48.4644,
+        "ci95_high": 59.0163
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 33340.7
+    },
+    "V2_4_ast_only": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.5,
+        "std": 0.0,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "f1": {
+        "mean": 0.6667,
+        "std": 0.0,
+        "ci95_low": 0.6667,
+        "ci95_high": 0.6667
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.5,
+        "std": 0.0,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "avg_latency_sec": {
+        "mean": 53.7267,
+        "std": 2.1233,
+        "ci95_low": 48.4517,
+        "ci95_high": 59.0016
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 33340.7
+    },
+    "V2_4_bandit_only": {
+      "precision": {
+        "mean": 0.6667,
+        "std": 0.0,
+        "ci95_low": 0.6667,
+        "ci95_high": 0.6667
+      },
+      "recall": {
+        "mean": 0.2,
+        "std": 0.0,
+        "ci95_low": 0.2,
+        "ci95_high": 0.2
+      },
+      "f1": {
+        "mean": 0.3077,
+        "std": 0.0,
+        "ci95_low": 0.3077,
+        "ci95_high": 0.3077
+      },
+      "clean_case_fpr": {
+        "mean": 0.1667,
+        "std": 0.0,
+        "ci95_low": 0.1667,
+        "ci95_high": 0.1667
+      },
+      "fnr": {
+        "mean": 0.8,
+        "std": 0.0,
+        "ci95_low": 0.8,
+        "ci95_high": 0.8
+      },
+      "avg_latency_sec": {
+        "mean": 53.737,
+        "std": 2.125,
+        "ci95_low": 48.4577,
+        "ci95_high": 59.0163
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 33340.7
+    },
+    "V2_4_no_source_to_sink": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.5,
+        "std": 0.0,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "f1": {
+        "mean": 0.6667,
+        "std": 0.0,
+        "ci95_low": 0.6667,
+        "ci95_high": 0.6667
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.5,
+        "std": 0.0,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "avg_latency_sec": {
+        "mean": 53.7403,
+        "std": 2.1241,
+        "ci95_low": 48.4632,
+        "ci95_high": 59.0174
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 33340.7
+    },
+    "V2_4_no_evidence_fallback": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.6,
+        "std": 0.0,
+        "ci95_low": 0.6,
+        "ci95_high": 0.6
+      },
+      "f1": {
+        "mean": 0.75,
+        "std": 0.0,
+        "ci95_low": 0.75,
+        "ci95_high": 0.75
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.4,
+        "std": 0.0,
+        "ci95_low": 0.4,
+        "ci95_high": 0.4
+      },
+      "avg_latency_sec": {
+        "mean": 53.7393,
+        "std": 2.1241,
+        "ci95_low": 48.4622,
+        "ci95_high": 59.0164
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 33340.7
+    }
+  },
+  "per_language": {
+    "V2_3_baseline": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_4_full": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_4_ast_only": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.2,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_4_bandit_only": {
+      "python": {
+        "precision": 0.6667,
+        "recall": 0.4,
+        "clean_case_fpr": 0.3333
+      },
+      "javascript": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_4_no_source_to_sink": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_4_no_evidence_fallback": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "clean_case_fpr": 0.0
+      }
+    }
+  },
+  "per_category_recall": {
+    "code_injection": {
+      "V2_3_baseline": 0.0,
+      "V2_4_full": 1.0,
+      "V2_4_ast_only": 1.0,
+      "V2_4_bandit_only": 0.0,
+      "V2_4_no_source_to_sink": 1.0,
+      "V2_4_no_evidence_fallback": 1.0
+    },
+    "command_injection": {
+      "V2_3_baseline": 1.0,
+      "V2_4_full": 1.0,
+      "V2_4_ast_only": 1.0,
+      "V2_4_bandit_only": 0.0,
+      "V2_4_no_source_to_sink": 1.0,
+      "V2_4_no_evidence_fallback": 1.0
+    },
+    "insecure_config": {
+      "V2_3_baseline": 0.3333,
+      "V2_4_full": 0.3333,
+      "V2_4_ast_only": 0.3333,
+      "V2_4_bandit_only": 0.0,
+      "V2_4_no_source_to_sink": 0.0,
+      "V2_4_no_evidence_fallback": 0.3333
+    },
+    "insecure_deserialization": {
+      "V2_3_baseline": 0.5,
+      "V2_4_full": 0.5,
+      "V2_4_ast_only": 0.0,
+      "V2_4_bandit_only": 0.5,
+      "V2_4_no_source_to_sink": 0.5,
+      "V2_4_no_evidence_fallback": 0.5
+    },
+    "path_traversal": {
+      "V2_3_baseline": 1.0,
+      "V2_4_full": 1.0,
+      "V2_4_ast_only": 1.0,
+      "V2_4_bandit_only": 1.0,
+      "V2_4_no_source_to_sink": 1.0,
+      "V2_4_no_evidence_fallback": 1.0
+    },
+    "sql_injection": {
+      "V2_3_baseline": 1.0,
+      "V2_4_full": 1.0,
+      "V2_4_ast_only": 1.0,
+      "V2_4_bandit_only": 0.0,
+      "V2_4_no_source_to_sink": 1.0,
+      "V2_4_no_evidence_fallback": 1.0
+    },
+    "xss": {
+      "V2_3_baseline": 0.0,
+      "V2_4_full": 0.0,
+      "V2_4_ast_only": 0.0,
+      "V2_4_bandit_only": 0.0,
+      "V2_4_no_source_to_sink": 0.0,
+      "V2_4_no_evidence_fallback": 0.0
+    }
+  }
+}

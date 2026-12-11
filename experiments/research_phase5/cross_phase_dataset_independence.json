@@ -1,0 +1,380 @@
+{
+  "phase_summaries": {
+    "Phase_1": {
+      "total_cases": 32,
+      "vulnerable": 20,
+      "clean": 12,
+      "repos": {
+        "unknown": 32
+      }
+    },
+    "Phase_2": {
+      "total_cases": 30,
+      "vulnerable": 20,
+      "clean": 10,
+      "repos": {
+        "PyCQA/bandit": 10,
+        "semgrep/semgrep-rules": 20
+      }
+    },
+    "Phase_2_1": {
+      "total_cases": 24,
+      "vulnerable": 16,
+      "clean": 8,
+      "repos": {
+        "PyCQA/bandit": 10,
+        "semgrep/semgrep-rules": 14
+      }
+    },
+    "Phase_2_3": {
+      "total_cases": 24,
+      "vulnerable": 16,
+      "clean": 8,
+      "repos": {
+        "PyCQA/bandit": 7,
+        "semgrep/semgrep-rules": 17
+      }
+    },
+    "Phase_2_5": {
+      "total_cases": 16,
+      "vulnerable": 10,
+      "clean": 6,
+      "repos": {
+        "PyCQA/bandit": 5,
+        "phase2_5_clean_controls": 6,
+        "semgrep/semgrep-rules": 5
+      }
+    },
+    "Phase_2_6_2_7": {
+      "total_cases": 16,
+      "vulnerable": 10,
+      "clean": 6,
+      "repos": {
+        "PyCQA/bandit": 5,
+        "phase2_6_clean_controls": 6,
+        "phase2_6_independent_js": 5
+      }
+    },
+    "Phase_2_8_3": {
+      "total_cases": 40,
+      "vulnerable": 24,
+      "clean": 16,
+      "repos": {
+        "PyCQA/bandit": 2,
+        "phase3_app_js": 12,
+        "phase3_app_py": 10,
+        "phase3_clean_js": 8,
+        "phase3_clean_py": 8
+      }
+    },
+    "Phase_4": {
+      "total_cases": 120,
+      "vulnerable": 72,
+      "clean": 48,
+      "repos": {
+        "PyCQA/bandit": 12,
+        "phase4_api_js": 26,
+        "phase4_auth_py": 10,
+        "phase4_cli_py": 10,
+        "phase4_config_js": 9,
+        "phase4_data_py": 11,
+        "phase4_dom_js": 8,
+        "phase4_web_py": 17,
+        "phase4_worker_js": 17
+      }
+    }
+  },
+  "global_totals": {
+    "total_pairwise_comparisons": 28,
+    "total_filename_overlaps": 0,
+    "total_sha256_overlaps": 0,
+    "total_normalized_code_overlaps": 0,
+    "total_near_duplicates_ge_0_85": 2
+  },
+  "pairwise": {
+    "Phase_1__vs__Phase_2": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [],
+      "shared_source_files": []
+    },
+    "Phase_1__vs__Phase_2_1": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [],
+      "shared_source_files": []
+    },
+    "Phase_1__vs__Phase_2_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [],
+      "shared_source_files": []
+    },
+    "Phase_1__vs__Phase_2_5": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [],
+      "shared_source_files": []
+    },
+    "Phase_1__vs__Phase_2_6_2_7": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [],
+      "shared_source_files": []
+    },
+    "Phase_1__vs__Phase_2_8_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [],
+      "shared_source_files": []
+    },
+    "Phase_1__vs__Phase_4": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [],
+      "shared_source_files": []
+    },
+    "Phase_2__vs__Phase_2_1": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit",
+        "semgrep/semgrep-rules"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2__vs__Phase_2_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit",
+        "semgrep/semgrep-rules"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2__vs__Phase_2_5": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit",
+        "semgrep/semgrep-rules"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2__vs__Phase_2_6_2_7": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2__vs__Phase_2_8_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2__vs__Phase_4": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_1__vs__Phase_2_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [
+        {
+          "p1_case": "p21_py_08_urlopen_ssrf",
+          "p2_case": "p23_py_07_dynamic_urllib",
+          "jaccard": 0.8627
+        }
+      ],
+      "shared_repositories": [
+        "PyCQA/bandit",
+        "semgrep/semgrep-rules"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_1__vs__Phase_2_5": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit",
+        "semgrep/semgrep-rules"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_1__vs__Phase_2_6_2_7": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_1__vs__Phase_2_8_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_1__vs__Phase_4": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [
+        {
+          "p1_case": "p21_py_07_xml_etree",
+          "p2_case": "p4_py_11_xml_celem",
+          "jaccard": 0.9259
+        }
+      ],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_3__vs__Phase_2_5": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit",
+        "semgrep/semgrep-rules"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_3__vs__Phase_2_6_2_7": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_3__vs__Phase_2_8_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_3__vs__Phase_4": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_5__vs__Phase_2_6_2_7": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_5__vs__Phase_2_8_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_5__vs__Phase_4": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_6_2_7__vs__Phase_2_8_3": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_6_2_7__vs__Phase_4": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    },
+    "Phase_2_8_3__vs__Phase_4": {
+      "filename_overlaps": [],
+      "sha256_overlaps": [],
+      "normalized_code_overlaps": [],
+      "near_duplicates_jaccard_ge_0_85": [],
+      "shared_repositories": [
+        "PyCQA/bandit"
+      ],
+      "shared_source_files": []
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+logs/
+*.log
+.pytest_cache/
+tools/
+reports/
+experiments/research_phase2_external/sources/
+
+# Added by Phase 13 safety audit (secrets, confidential reviewer info & submission admin)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+submission/
+experiments/research_phase9/
+experiments/research_phase10/
+experiments/research_phase11/
+experiments/research_phase12/
+experiments/research_phase13/

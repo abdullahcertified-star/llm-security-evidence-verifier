@@ -1,0 +1,361 @@
+{
+  "peak_vram_mb": 4177.9,
+  "configs": {
+    "V2_1_baseline": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.2,
+        "std": 0.0,
+        "ci95_low": 0.2,
+        "ci95_high": 0.2
+      },
+      "f1": {
+        "mean": 0.3333,
+        "std": 0.0,
+        "ci95_low": 0.3333,
+        "ci95_high": 0.3333
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.8,
+        "std": 0.0,
+        "ci95_low": 0.8,
+        "ci95_high": 0.8
+      },
+      "avg_latency_sec": {
+        "mean": 98.4397,
+        "std": 8.9195,
+        "ci95_low": 76.2806,
+        "ci95_high": 120.5987
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 34411.3
+    },
+    "V2_2_full": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.2,
+        "std": 0.0,
+        "ci95_low": 0.2,
+        "ci95_high": 0.2
+      },
+      "f1": {
+        "mean": 0.3333,
+        "std": 0.0,
+        "ci95_low": 0.3333,
+        "ci95_high": 0.3333
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.8,
+        "std": 0.0,
+        "ci95_low": 0.8,
+        "ci95_high": 0.8
+      },
+      "avg_latency_sec": {
+        "mean": 98.4373,
+        "std": 8.9215,
+        "ci95_low": 76.2733,
+        "ci95_high": 120.6014
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 34411.3
+    },
+    "V2_2_no_es2020_fallback": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.2,
+        "std": 0.0,
+        "ci95_low": 0.2,
+        "ci95_high": 0.2
+      },
+      "f1": {
+        "mean": 0.3333,
+        "std": 0.0,
+        "ci95_low": 0.3333,
+        "ci95_high": 0.3333
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.8,
+        "std": 0.0,
+        "ci95_low": 0.8,
+        "ci95_high": 0.8
+      },
+      "avg_latency_sec": {
+        "mean": 98.4377,
+        "std": 8.9212,
+        "ci95_low": 76.2744,
+        "ci95_high": 120.6009
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 34411.3
+    },
+    "V2_2_no_const_guard": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.2,
+        "std": 0.0,
+        "ci95_low": 0.2,
+        "ci95_high": 0.2
+      },
+      "f1": {
+        "mean": 0.3333,
+        "std": 0.0,
+        "ci95_low": 0.3333,
+        "ci95_high": 0.3333
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.8,
+        "std": 0.0,
+        "ci95_low": 0.8,
+        "ci95_high": 0.8
+      },
+      "avg_latency_sec": {
+        "mean": 98.4397,
+        "std": 8.9213,
+        "ci95_low": 76.2762,
+        "ci95_high": 120.6031
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 34411.3
+    },
+    "V2_2_ast_only_no_bandit": {
+      "precision": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "recall": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "f1": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "avg_latency_sec": {
+        "mean": 98.4187,
+        "std": 8.9172,
+        "ci95_low": 76.2653,
+        "ci95_high": 120.572
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 34411.3
+    },
+    "V2_3_bandit_guarded": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.2,
+        "std": 0.0,
+        "ci95_low": 0.2,
+        "ci95_high": 0.2
+      },
+      "f1": {
+        "mean": 0.3333,
+        "std": 0.0,
+        "ci95_low": 0.3333,
+        "ci95_high": 0.3333
+      },
+      "clean_case_fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fnr": {
+        "mean": 0.8,
+        "std": 0.0,
+        "ci95_low": 0.8,
+        "ci95_high": 0.8
+      },
+      "avg_latency_sec": {
+        "mean": 98.439,
+        "std": 8.9192,
+        "ci95_low": 76.2806,
+        "ci95_high": 120.5974
+      },
+      "avg_vuln_extra_fp_per_trial": 0,
+      "avg_total_tokens_per_trial": 34411.3
+    }
+  },
+  "per_language": {
+    "V2_1_baseline": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_2_full": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_2_no_es2020_fallback": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_2_no_const_guard": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_2_ast_only_no_bandit": {
+      "python": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "V2_3_bandit_guarded": {
+      "python": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "clean_case_fpr": 0.0
+      },
+      "javascript": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "clean_case_fpr": 0.0
+      }
+    }
+  },
+  "per_category_recall": {
+    "code_injection": {
+      "V2_1_baseline": 0.0,
+      "V2_2_full": 0.0,
+      "V2_2_no_es2020_fallback": 0.0,
+      "V2_2_no_const_guard": 0.0,
+      "V2_2_ast_only_no_bandit": 0.0,
+      "V2_3_bandit_guarded": 0.0
+    },
+    "cryptographic_weakness": {
+      "V2_1_baseline": 0.5,
+      "V2_2_full": 0.5,
+      "V2_2_no_es2020_fallback": 0.5,
+      "V2_2_no_const_guard": 0.5,
+      "V2_2_ast_only_no_bandit": 0.0,
+      "V2_3_bandit_guarded": 0.5
+    },
+    "insecure_config": {
+      "V2_1_baseline": 0.0,
+      "V2_2_full": 0.0,
+      "V2_2_no_es2020_fallback": 0.0,
+      "V2_2_no_const_guard": 0.0,
+      "V2_2_ast_only_no_bandit": 0.0,
+      "V2_3_bandit_guarded": 0.0
+    },
+    "path_traversal": {
+      "V2_1_baseline": 0.0,
+      "V2_2_full": 0.0,
+      "V2_2_no_es2020_fallback": 0.0,
+      "V2_2_no_const_guard": 0.0,
+      "V2_2_ast_only_no_bandit": 0.0,
+      "V2_3_bandit_guarded": 0.0
+    },
+    "xss": {
+      "V2_1_baseline": 0.5,
+      "V2_2_full": 0.5,
+      "V2_2_no_es2020_fallback": 0.5,
+      "V2_2_no_const_guard": 0.5,
+      "V2_2_ast_only_no_bandit": 0.0,
+      "V2_3_bandit_guarded": 0.5
+    }
+  }
+}

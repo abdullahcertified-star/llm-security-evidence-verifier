@@ -1,0 +1,289 @@
+{
+  "dataset_name": "phase2_5_independently_reviewed_heldout",
+  "frozen": true,
+  "total_cases": 16,
+  "python_cases": 8,
+  "javascript_cases": 8,
+  "vulnerable_cases": 10,
+  "clean_cases": 6,
+  "zero_overlap_verified": true,
+  "clean_controls_ast_verified": true,
+  "cases": [
+    {
+      "case_id": "p25_py_01_ciphers",
+      "language": "python",
+      "file_path": "experiments/research_phase2_5/dataset/p25_py_01_ciphers.py",
+      "sha256": "2db051fff5ccf23d686faf8036a2404a21757aff4763e586fe6175e84a0f649d",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-327",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/ciphers.py",
+      "license": "Apache-2.0",
+      "line_count": 88,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_py_02_cipher_modes",
+      "language": "python",
+      "file_path": "experiments/research_phase2_5/dataset/p25_py_02_cipher_modes.py",
+      "sha256": "0094d9754cb5ca01ca027ce0faa159a9984085a1df037aa0f56856b7f1b286d4",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-327",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/cipher-modes.py",
+      "license": "Apache-2.0",
+      "line_count": 12,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_py_03_mako_xss",
+      "language": "python",
+      "file_path": "experiments/research_phase2_5/dataset/p25_py_03_mako_xss.py",
+      "sha256": "26d12c14fa18272035217d308e58fe7d9e00799c497220ce2271c43fb84fb6b3",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/mako_templating.py",
+      "license": "Apache-2.0",
+      "line_count": 11,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_py_04_mktemp",
+      "language": "python",
+      "file_path": "experiments/research_phase2_5/dataset/p25_py_04_mktemp.py",
+      "sha256": "c4b1007d0e8851bf171b0a0e650241bb17a5344311ea603bc75b5ad72b0481a2",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "path_traversal"
+      ],
+      "cwe": "CWE-377",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/mktemp.py",
+      "license": "Apache-2.0",
+      "line_count": 10,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_py_05_no_host_key",
+      "language": "python",
+      "file_path": "experiments/research_phase2_5/dataset/p25_py_05_no_host_key.py",
+      "sha256": "ba49b8b3fa3b893ef40613bb0ef37c6735cdf913e083f97b37648d29a3e1c590",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_config"
+      ],
+      "cwe": "CWE-295",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/no_host_key_verification.py",
+      "license": "Apache-2.0",
+      "line_count": 14,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_js_01_unsafe_dyn_method",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_5/dataset/p25_js_01_unsafe_dyn_method.js",
+      "sha256": "8edd6e50db306cfe876b2b37a56505ce124993b3fc237833fbcdef7b92a65f11",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "code_injection"
+      ],
+      "cwe": "CWE-94",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/unsafe-dynamic-method.js",
+      "license": "LGPL-2.1",
+      "line_count": 45,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_js_02_unsafe_fmt",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_5/dataset/p25_js_02_unsafe_fmt.js",
+      "sha256": "82cb4632cdd65d210749536bd8b42bf315395d554f71a58b6af2d42031897c59",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "code_injection"
+      ],
+      "cwe": "CWE-134",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/unsafe-formatstring.js",
+      "license": "LGPL-2.1",
+      "line_count": 40,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_js_03_incomplete_sanit",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_5/dataset/p25_js_03_incomplete_sanit.js",
+      "sha256": "87e0e6f6af82b050fd94d05a4a337baba59ab099677a23160eb803452b42bfda",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/incomplete-sanitization.js",
+      "license": "LGPL-2.1",
+      "line_count": 21,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_js_04_buffer_noassert",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_5/dataset/p25_js_04_buffer_noassert.js",
+      "sha256": "25451835fedce045abfc90b051cd58217d4c6ad27f7ab7cc8c5b7c6d309f7b1e",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_config"
+      ],
+      "cwe": "CWE-119",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/detect-buffer-noassert.js",
+      "license": "LGPL-2.1",
+      "line_count": 7,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_js_05_no_csrf_order",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_5/dataset/p25_js_05_no_csrf_order.js",
+      "sha256": "08596f5ea7958dedc8d9a0f035e884cf47ab61bdc1c633bcbafd49aee5708bed",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_config"
+      ],
+      "cwe": "CWE-352",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/detect-no-csrf-before-method-override.js",
+      "license": "LGPL-2.1",
+      "line_count": 9,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_clean_py_01_literal_eval",
+      "language": "python",
+      "file_path": "experiments/research_phase2_5/dataset/p25_clean_py_01_literal_eval.py",
+      "sha256": "7512725d80fed2b0456a185768cf97fec45b55f5d04a7b5f61a39bd611ac162a",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "phase2_5_clean_controls",
+      "source_url": "local://experiments/research_phase2_5",
+      "source_commit": "local",
+      "source_file": "inline_reviewed_clean_control",
+      "license": "MIT",
+      "line_count": 5,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_clean_py_02_secrets_token",
+      "language": "python",
+      "file_path": "experiments/research_phase2_5/dataset/p25_clean_py_02_secrets_token.py",
+      "sha256": "a4ea268c552f77c0eb831952eec37e75141231ccaa1c6f82451665bdfdeff3c3",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "phase2_5_clean_controls",
+      "source_url": "local://experiments/research_phase2_5",
+      "source_commit": "local",
+      "source_file": "inline_reviewed_clean_control",
+      "license": "MIT",
+      "line_count": 6,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_clean_py_03_defused_xml",
+      "language": "python",
+      "file_path": "experiments/research_phase2_5/dataset/p25_clean_py_03_defused_xml.py",
+      "sha256": "37067ffb51ab75bf7159cf434bc792c6dffa229d7c9fa7539e66873517c8944e",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "phase2_5_clean_controls",
+      "source_url": "local://experiments/research_phase2_5",
+      "source_commit": "local",
+      "source_file": "inline_reviewed_clean_control",
+      "license": "MIT",
+      "line_count": 5,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_clean_js_01_wss_client",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_5/dataset/p25_clean_js_01_wss_client.js",
+      "sha256": "1873244e6383bd2b34ac7a0fd6957cb2a2ba9d33872dc4594ada6e0222bc0436",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "phase2_5_clean_controls",
+      "source_url": "local://experiments/research_phase2_5",
+      "source_commit": "local",
+      "source_file": "inline_reviewed_clean_control",
+      "license": "MIT",
+      "line_count": 4,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_clean_js_02_param_pg",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_5/dataset/p25_clean_js_02_param_pg.js",
+      "sha256": "b7bffb787938366dccfe737e20feb67e92332153c7d348c494b16745fd215c8f",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "phase2_5_clean_controls",
+      "source_url": "local://experiments/research_phase2_5",
+      "source_commit": "local",
+      "source_file": "inline_reviewed_clean_control",
+      "license": "MIT",
+      "line_count": 4,
+      "label_review_status": "independently_verified"
+    },
+    {
+      "case_id": "p25_clean_js_03_safe_spawn",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_5/dataset/p25_clean_js_03_safe_spawn.js",
+      "sha256": "db43746b8a06453e7bcc9076ae382a47583d27d8517e304dd3fdf0a315dfa5d8",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "phase2_5_clean_controls",
+      "source_url": "local://experiments/research_phase2_5",
+      "source_commit": "local",
+      "source_file": "inline_reviewed_clean_control",
+      "license": "MIT",
+      "line_count": 4,
+      "label_review_status": "independently_verified"
+    }
+  ]
+}

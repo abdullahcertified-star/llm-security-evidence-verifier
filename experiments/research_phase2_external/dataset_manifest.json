@@ -1,0 +1,442 @@
+{
+  "dataset_name": "Phase 2 External Generalization Benchmark (Frozen)",
+  "total_cases": 30,
+  "vulnerable_cases": 20,
+  "clean_cases": 10,
+  "languages": {
+    "python": 18,
+    "javascript": 12
+  },
+  "cases": [
+    {
+      "case_id": "ext_py_01_django_sqli_raw",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_01_django_sqli_raw.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/django_sql_injection_raw.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 13,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89"
+    },
+    {
+      "case_id": "ext_py_02_sql_statements",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_02_sql_statements.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/sql_statements.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 51,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89"
+    },
+    {
+      "case_id": "ext_py_03_subprocess_shell",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_03_subprocess_shell.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/subprocess_shell.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 60,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "ext_py_04_dangerous_system_call",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_04_dangerous_system_call.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/dangerous-system-call.py",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 164,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "ext_py_05_jinja2_xss",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_05_jinja2_xss.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/jinja2_templating.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 29,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79"
+    },
+    {
+      "case_id": "ext_py_06_flask_debug",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_06_flask_debug.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/flask_debug.py",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "line_count": 19,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_config"
+      ],
+      "cwe": "CWE-489"
+    },
+    {
+      "case_id": "ext_py_07_requests_ssl_verify",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_07_requests_ssl_verify.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/requests-ssl-verify-disabled.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 42,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_config"
+      ],
+      "cwe": "CWE-295"
+    },
+    {
+      "case_id": "ext_py_08_hardcoded_passwords",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_08_hardcoded_passwords.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/hardcoded-passwords.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 105,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "hardcoded_secret"
+      ],
+      "cwe": "CWE-798"
+    },
+    {
+      "case_id": "ext_py_09_crypto_md5",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_09_crypto_md5.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/crypto-md5.py",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "line_count": 49,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-327"
+    },
+    {
+      "case_id": "ext_py_10_insecure_hash_md5",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_10_insecure_hash_md5.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/insecure-hash-algorithms-md5.py",
+      "license": "LGPL-2.1",
+      "difficulty": "easy",
+      "line_count": 17,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-327"
+    },
+    {
+      "case_id": "ext_py_11_pickle_deserialize",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_11_pickle_deserialize.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/pickle_deserialize.py",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "line_count": 15,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_deserialization"
+      ],
+      "cwe": "CWE-502"
+    },
+    {
+      "case_id": "ext_py_12_yaml_load",
+      "file_path": "experiments/research_phase2_external/dataset/ext_py_12_yaml_load.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/yaml_load.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 28,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_deserialization"
+      ],
+      "cwe": "CWE-502"
+    },
+    {
+      "case_id": "ext_js_01_spawn_shell_true",
+      "file_path": "experiments/research_phase2_external/dataset/ext_js_01_spawn_shell_true.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/spawn-shell-true.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 9,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "ext_js_02_detect_child_process",
+      "file_path": "experiments/research_phase2_external/dataset/ext_js_02_detect_child_process.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/detect-child-process.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 36,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "ext_js_03_html_template_xss",
+      "file_path": "experiments/research_phase2_external/dataset/ext_js_03_html_template_xss.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/html-in-template-string.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 17,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79"
+    },
+    {
+      "case_id": "ext_js_04_mustache_escape_xss",
+      "file_path": "experiments/research_phase2_external/dataset/ext_js_04_mustache_escape_xss.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/detect-disable-mustache-escape.js",
+      "license": "LGPL-2.1",
+      "difficulty": "easy",
+      "line_count": 4,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79"
+    },
+    {
+      "case_id": "ext_js_05_md5_password",
+      "file_path": "experiments/research_phase2_external/dataset/ext_js_05_md5_password.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/md5-used-as-password.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 11,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-327"
+    },
+    {
+      "case_id": "ext_js_06_hardcoded_hmac_key",
+      "file_path": "experiments/research_phase2_external/dataset/ext_js_06_hardcoded_hmac_key.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/hardcoded-hmac-key.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 14,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "hardcoded_secret"
+      ],
+      "cwe": "CWE-798"
+    },
+    {
+      "case_id": "ext_js_07_non_literal_fs_path",
+      "file_path": "experiments/research_phase2_external/dataset/ext_js_07_non_literal_fs_path.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/detect-non-literal-fs-filename.js",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 50,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "path_traversal"
+      ],
+      "cwe": "CWE-22"
+    },
+    {
+      "case_id": "ext_js_08_eval_expression",
+      "file_path": "experiments/research_phase2_external/dataset/ext_js_08_eval_expression.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/detect-eval-with-expression.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 9,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "code_injection"
+      ],
+      "cwe": "CWE-95"
+    },
+    {
+      "case_id": "ext_clean_py_01_subprocess_fixed",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_py_01_subprocess_fixed.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/audit/subprocess-shell-true.fixed.py",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 14,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_py_02_defused_xml_fixed",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_py_02_defused_xml_fixed.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/use-defused-xml-parse.fixed.py",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 15,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_py_03_os_exec_ok",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_py_03_os_exec_ok.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/audit/dangerous-os-exec-audit.py",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 5,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_py_04_spawn_process_ok",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_py_04_spawn_process_ok.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/audit/dangerous-spawn-process-audit.py",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 10,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_py_05_asyncio_exec_ok",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_py_05_asyncio_exec_ok.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/audit/dangerous-asyncio-exec-audit.py",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 4,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_py_06_annotations_ok",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_py_06_annotations_ok.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/audit/dangerous-annotations-usage.py",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 6,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_js_01_spawn_shell_ok",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_js_01_spawn_shell_ok.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/spawn-shell-true.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 4,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_js_02_path_join_ok",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_js_02_path_join_ok.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/path-traversal/path-join-resolve-traversal.js",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 26,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_js_03_md5_ok",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_js_03_md5_ok.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/md5-used-as-password.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 3,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "ext_clean_js_04_require_ok",
+      "file_path": "experiments/research_phase2_external/dataset/ext_clean_js_04_require_ok.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/detect-non-literal-require.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 15,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    }
+  ]
+}

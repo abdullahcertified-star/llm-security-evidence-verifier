@@ -1,0 +1,54 @@
+{
+  "phase": "Phase 3 \u2014 Independent Multi-Repository Evaluation",
+  "preflight_passed": true,
+  "dataset_manifest": "experiments/research_phase2_8/phase3_dataset_manifest.json",
+  "counts": {
+    "total": 40,
+    "python": 20,
+    "javascript": 20,
+    "vulnerable": 24,
+    "clean": 16
+  },
+  "hash_mismatches": [],
+  "name_overlaps": [],
+  "hash_overlaps": [],
+  "missing_provenance": [],
+  "clean_non_informational_bandit_hits": [],
+  "total_bandit_findings_on_dataset": 27,
+  "git_commits": {
+    "HEAD": "f475803ff7847ab1abe5683914abc7660f245de3",
+    "verifier_v2_5": "f475803ff7847ab1abe5683914abc7660f245de3",
+    "verifier_v2_4": "2279c55a3138b6e314b3329e535b9779e492c40a",
+    "coordinator": "f475803ff7847ab1abe5683914abc7660f245de3",
+    "prompts": "e83fd18670d902c2e546a734777deeb399ada93c",
+    "phase3_dataset_manifest": "f475803ff7847ab1abe5683914abc7660f245de3"
+  },
+  "model": {
+    "name": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+    "quantization": "Q4_K_M",
+    "alias": "qwen3.5-4b-uncensored",
+    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "context_length": 8192,
+    "max_tokens": 1024,
+    "enable_thinking": false
+  },
+  "configurations": [
+    "A_qwen_only",
+    "B_conventional_collab",
+    "C_evidence_v2_4",
+    "D_evidence_v2_5"
+  ],
+  "ablation_configurations": [
+    "V2_4_frozen",
+    "V2_5_full",
+    "V2_5_ast_only",
+    "V2_5_no_source_to_sink",
+    "V2_5_no_evidence_fallback"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "timeout_sec": 90.0
+}

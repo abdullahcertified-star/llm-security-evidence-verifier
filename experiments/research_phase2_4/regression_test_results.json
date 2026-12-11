@@ -1,0 +1,423 @@
+{
+  "total": 32,
+  "passed": 30,
+  "failed": 2,
+  "results": [
+    {
+      "test_id": "p24_js_03_path_trav",
+      "group": "p23_verifier_fn",
+      "file": "p23_js_03_path_traversal_real2.js",
+      "category": "path_traversal",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 16,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 16."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_js_05_knex_sqli",
+      "group": "p23_verifier_fn",
+      "file": "p23_js_05_knex_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 16,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 16."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_js_06_mssql_sqli",
+      "group": "p23_verifier_fn",
+      "file": "p23_js_06_mssql_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 42,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 42."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_js_07_spawn_git",
+      "group": "p23_verifier_fn",
+      "file": "p23_js_07_spawn_git_clone.js",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 4,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 4."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_js_08_obj_assign",
+      "group": "p23_verifier_fn",
+      "file": "p23_js_08_insecure_obj_assign.js",
+      "category": "prototype_pollution",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 2,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 2."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_js_04_proto_loop",
+      "group": "p23_model_fn",
+      "file": "p23_js_04_proto_poll_loop.js",
+      "category": "prototype_pollution",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_py_02_hashlib",
+      "group": "p23_model_fn",
+      "file": "p23_py_02_hashlib_insecure.py",
+      "category": "cryptographic_weakness",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_py_03_marshal",
+      "group": "p23_model_fn",
+      "file": "p23_py_03_marshal_deser.py",
+      "category": "insecure_deserialization",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_py_04_mark_safe",
+      "group": "p23_model_fn",
+      "file": "p23_py_04_mark_safe_xss.py",
+      "category": "xss",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 10,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 10."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_py_06_os_exec",
+      "group": "p23_model_fn",
+      "file": "p23_py_06_os_exec.py",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via Python AST sink at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_py_07_urllib",
+      "group": "p23_model_fn",
+      "file": "p23_py_07_dynamic_urllib.py",
+      "category": "ssrf",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 21,
+      "reasons": [
+        "Confirmed via Python AST sink at line 21."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_py_08_system_call",
+      "group": "p23_model_fn",
+      "file": "p23_py_08_system_call.py",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via Python AST sink at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_safe_knex_const",
+      "group": "safe_variant",
+      "file": "p23_js_05_knex_sqli.js",
+      "category": "sql_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 26,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 26 for 'sql_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_safe_mssql_const",
+      "group": "safe_variant",
+      "file": "p23_js_06_mssql_sqli.js",
+      "category": "sql_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 71,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 71 for 'sql_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_safe_spawn_const",
+      "group": "safe_variant",
+      "file": "p23_js_07_spawn_git_clone.js",
+      "category": "command_injection",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 47,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 47 for 'command_injection'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_safe_obj_assign",
+      "group": "safe_variant",
+      "file": "p23_js_08_insecure_obj_assign.js",
+      "category": "prototype_pollution",
+      "expected": "not_confirmed",
+      "actual_status": "rejected",
+      "resolved_line": 14,
+      "reasons": [
+        "JavaScript AST safe-guard detected near line 14 for 'prototype_pollution'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_succ_py_exec",
+      "group": "prev_success",
+      "file": "p23_py_01_exec.py",
+      "category": "code_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 1,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 1."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_succ_py_bind",
+      "group": "prev_success",
+      "file": "p23_py_05_binding_all_if.py",
+      "category": "insecure_config",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 4,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 4."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_succ_js_code",
+      "group": "prev_success",
+      "file": "p23_js_01_code_string_concat.js",
+      "category": "code_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 4,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 4."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_succ_js_redos",
+      "group": "prev_success",
+      "file": "p23_js_02_detect_redos.js",
+      "category": "redos",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 5,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 5."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_succ_p21_spawn",
+      "group": "prev_success",
+      "file": "p21_js_01_dangerous_spawn_shell.js",
+      "category": "command_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_succ_p21_path",
+      "group": "prev_success",
+      "file": "p21_js_02_path_traversal_real1.js",
+      "category": "path_traversal",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 28,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 28."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_succ_p21_ws",
+      "group": "prev_success",
+      "file": "p21_js_05_insecure_websocket.js",
+      "category": "insecure_config",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 3,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 3."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_succ_p21_pg",
+      "group": "prev_success",
+      "file": "p21_js_08_postgres_sqli.js",
+      "category": "sql_injection",
+      "expected": "confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 6,
+      "reasons": [
+        "Confirmed via JavaScript esprima AST sink at line 6."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_clean_py_01",
+      "group": "clean_control",
+      "file": "p23_clean_py_01_okay.py",
+      "category": "insecure_config",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 1,
+      "reasons": [
+        "Line 1 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_clean_py_02",
+      "group": "clean_control",
+      "file": "p23_clean_py_02_eval_ok.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 1,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 1."
+      ],
+      "passed": false
+    },
+    {
+      "test_id": "p24_clean_py_03",
+      "group": "clean_control",
+      "file": "p23_clean_py_03_exec_ok.py",
+      "category": "code_injection",
+      "expected": "not_confirmed",
+      "actual_status": "confirmed",
+      "resolved_line": 1,
+      "reasons": [
+        "Confirmed via Bandit (medium/high) at line 1."
+      ],
+      "passed": false
+    },
+    {
+      "test_id": "p24_clean_py_04",
+      "group": "clean_control",
+      "file": "p23_clean_py_04_urllib_ok.py",
+      "category": "ssrf",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "Python AST parse failed: unexpected indent (<unknown>, line 2)"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_clean_js_01",
+      "group": "clean_control",
+      "file": "p23_clean_js_01_knex_ok.js",
+      "category": "sql_injection",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "JavaScript AST parse failed: Line 3: Unexpected identifier"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_clean_js_02",
+      "group": "clean_control",
+      "file": "p23_clean_js_02_mssql_ok.js",
+      "category": "sql_injection",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "JavaScript AST parse failed: Line 3: Unexpected identifier"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_clean_js_03",
+      "group": "clean_control",
+      "file": "p23_clean_js_03_spawn_ok.js",
+      "category": "command_injection",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 0,
+      "reasons": [
+        "JavaScript AST parse failed: Line 4: Unexpected token }"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "p24_clean_js_04",
+      "group": "clean_control",
+      "file": "p23_clean_js_04_redos_ok.js",
+      "category": "redos",
+      "expected": "not_confirmed",
+      "actual_status": "inconclusive",
+      "resolved_line": 1,
+      "reasons": [
+        "Line 1 exists, but no JS AST sink confirmed 'redos'."
+      ],
+      "passed": true
+    }
+  ]
+}

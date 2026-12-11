@@ -1,0 +1,28 @@
+Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection
+Copyright 2026 Muhammad Abdullah Rashid (ORCID: 0009-0000-7692-7150)
+
+This product includes original research software, documentation, and author-confirmed
+development/demo fixtures licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product also preserves third-party and dual-scoped components under their respective terms:
+
+1. Author-Curated Benchmark Suites (MIT License — 163 files across Phases 2.5, 2.6, 3, and 4):
+   Files designated with "license": "MIT" in their respective dataset manifests retain MIT License terms:
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the "Software"), to deal
+     in the Software without restriction, including without limitation the rights
+     to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+     copies of the Software, and to permit persons to whom the Software is
+     furnished to do so, subject to the following conditions:
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+2. PyCQA/bandit Security Example Fixtures (Apache License, Version 2.0 — 51 files):
+   Upstream Repository: https://github.com/PyCQA/bandit (commit cc4f8e86a50b6c9b7ca45d94125830e2d8432633)
+   Attribution: PyCQA (code-quality@python.org) and Bandit Contributors
+   See THIRD_PARTY_NOTICES.md for the complete file mapping and Apache-2.0 Section 4(b)
+   modification notices applied inline in the 4 modified release files.
+
+3. Excluded Upstream Archives:
+   56 files from semgrep/semgrep-rules (Semgrep Rules License v1.0) are omitted from this
+   public release and retained privately in the archival research repository.

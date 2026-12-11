@@ -1,0 +1,356 @@
+{
+  "dataset_name": "Phase 2.1 Fresh Multi-Language External Benchmark (Frozen)",
+  "total_cases": 24,
+  "vulnerable_cases": 16,
+  "clean_cases": 8,
+  "languages": {
+    "python": 12,
+    "javascript": 12
+  },
+  "cases": [
+    {
+      "case_id": "p21_py_01_sql_multiline",
+      "file_path": "experiments/research_phase2_1/dataset/p21_py_01_sql_multiline.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/sql_multiline_statements.py",
+      "license": "Apache-2.0",
+      "difficulty": "hard",
+      "line_count": 182,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89"
+    },
+    {
+      "case_id": "p21_py_02_django_sqli_extra",
+      "file_path": "experiments/research_phase2_1/dataset/p21_py_02_django_sqli_extra.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/django_sql_injection_extra.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 29,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89"
+    },
+    {
+      "case_id": "p21_py_03_os_popen",
+      "file_path": "experiments/research_phase2_1/dataset/p21_py_03_os_popen.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/os-popen.py",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "line_count": 15,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "p21_py_04_eval",
+      "file_path": "experiments/research_phase2_1/dataset/p21_py_04_eval.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/eval.py",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "line_count": 15,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "code_injection"
+      ],
+      "cwe": "CWE-95"
+    },
+    {
+      "case_id": "p21_py_05_dill_deser",
+      "file_path": "experiments/research_phase2_1/dataset/p21_py_05_dill_deser.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/dill.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 14,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_deserialization"
+      ],
+      "cwe": "CWE-502"
+    },
+    {
+      "case_id": "p21_py_06_random_module",
+      "file_path": "experiments/research_phase2_1/dataset/p21_py_06_random_module.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/random_module.py",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "line_count": 22,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-338"
+    },
+    {
+      "case_id": "p21_py_07_xml_etree",
+      "file_path": "experiments/research_phase2_1/dataset/p21_py_07_xml_etree.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/xml_etree_elementtree.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 18,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xml_vulnerability"
+      ],
+      "cwe": "CWE-611"
+    },
+    {
+      "case_id": "p21_py_08_urlopen_ssrf",
+      "file_path": "experiments/research_phase2_1/dataset/p21_py_08_urlopen_ssrf.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/urlopen.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 34,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "ssrf"
+      ],
+      "cwe": "CWE-918"
+    },
+    {
+      "case_id": "p21_js_01_dangerous_spawn_shell",
+      "file_path": "experiments/research_phase2_1/dataset/p21_js_01_dangerous_spawn_shell.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/dangerous-spawn-shell.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 16,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78"
+    },
+    {
+      "case_id": "p21_js_02_path_traversal_real1",
+      "file_path": "experiments/research_phase2_1/dataset/p21_js_02_path_traversal_real1.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/path-traversal/real-example1.js",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 34,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "path_traversal"
+      ],
+      "cwe": "CWE-22"
+    },
+    {
+      "case_id": "p21_js_03_prototype_pollution",
+      "file_path": "experiments/research_phase2_1/dataset/p21_js_03_prototype_pollution.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/prototype-pollution/prototype-pollution-assignment.js",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 68,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "prototype_pollution"
+      ],
+      "cwe": "CWE-1321"
+    },
+    {
+      "case_id": "p21_js_04_non_literal_regexp",
+      "file_path": "experiments/research_phase2_1/dataset/p21_js_04_non_literal_regexp.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/detect-non-literal-regexp.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 15,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "redos"
+      ],
+      "cwe": "CWE-1333"
+    },
+    {
+      "case_id": "p21_js_05_insecure_websocket",
+      "file_path": "experiments/research_phase2_1/dataset/p21_js_05_insecure_websocket.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/detect-insecure-websocket.js",
+      "license": "LGPL-2.1",
+      "difficulty": "easy",
+      "line_count": 19,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_config"
+      ],
+      "cwe": "CWE-319"
+    },
+    {
+      "case_id": "p21_js_06_pseudorandom_bytes",
+      "file_path": "experiments/research_phase2_1/dataset/p21_js_06_pseudorandom_bytes.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/detect-pseudoRandomBytes.js",
+      "license": "LGPL-2.1",
+      "difficulty": "easy",
+      "line_count": 3,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-338"
+    },
+    {
+      "case_id": "p21_js_07_script_tag_xss",
+      "file_path": "experiments/research_phase2_1/dataset/p21_js_07_script_tag_xss.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/unknown-value-with-script-tag.js",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 122,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79"
+    },
+    {
+      "case_id": "p21_js_08_postgres_sqli",
+      "file_path": "experiments/research_phase2_1/dataset/p21_js_08_postgres_sqli.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/sqli/node-postgres-sqli.js",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 143,
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89"
+    },
+    {
+      "case_id": "p21_clean_py_01_mark_safe_secure",
+      "file_path": "experiments/research_phase2_1/dataset/p21_clean_py_01_mark_safe_secure.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/mark_safe_secure.py",
+      "license": "Apache-2.0",
+      "difficulty": "hard",
+      "line_count": 75,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "p21_clean_py_02_new_candidates_none",
+      "file_path": "experiments/research_phase2_1/dataset/p21_clean_py_02_new_candidates_none.py",
+      "language": "python",
+      "source_repo": "PyCQA/bandit",
+      "source_file": "bandit/examples/new_candidates-none.py",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "line_count": 8,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "p21_clean_py_03_subprocess_ok",
+      "file_path": "experiments/research_phase2_1/dataset/p21_clean_py_03_subprocess_ok.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/audit/dangerous-subprocess-use-audit.py",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 15,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "p21_clean_py_04_hash_ok",
+      "file_path": "experiments/research_phase2_1/dataset/p21_clean_py_04_hash_ok.py",
+      "language": "python",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/python/lang/security/insecure-hash-function.py",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 10,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "p21_clean_js_01_postgres_sqli_ok",
+      "file_path": "experiments/research_phase2_1/dataset/p21_clean_js_01_postgres_sqli_ok.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/sqli/node-postgres-sqli.js",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 28,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "p21_clean_js_02_proto_poll_ok",
+      "file_path": "experiments/research_phase2_1/dataset/p21_clean_js_02_proto_poll_ok.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/prototype-pollution/prototype-pollution-assignment.js",
+      "license": "LGPL-2.1",
+      "difficulty": "hard",
+      "line_count": 26,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "p21_clean_js_03_mysql_sqli_ok",
+      "file_path": "experiments/research_phase2_1/dataset/p21_clean_js_03_mysql_sqli_ok.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/sqli/node-mysql-sqli.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 6,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    },
+    {
+      "case_id": "p21_clean_js_04_spawn_shell_ok",
+      "file_path": "experiments/research_phase2_1/dataset/p21_clean_js_04_spawn_shell_ok.js",
+      "language": "javascript",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/dangerous-spawn-shell.js",
+      "license": "LGPL-2.1",
+      "difficulty": "medium",
+      "line_count": 4,
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": ""
+    }
+  ]
+}

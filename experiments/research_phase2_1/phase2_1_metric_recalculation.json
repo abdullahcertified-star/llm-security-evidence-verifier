@@ -1,0 +1,1216 @@
+{
+  "discrepancies": [],
+  "overlap_check": {
+    "p1_vs_p21_files": [],
+    "p2_vs_p21_vuln_sources": []
+  },
+  "trial_level_recalc": {
+    "A_qwen_only": {
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 7,
+          "fp": 16,
+          "fn": 9,
+          "tn": 1,
+          "precision": 0.3043,
+          "recall": 0.4375,
+          "f1": 0.359,
+          "clean_fp_num": 7,
+          "clean_den": 8,
+          "clean_case_fpr": 0.875,
+          "fnr": 0.5625,
+          "avg_latency_sec": 41.9713,
+          "total_tokens": 19935
+        },
+        {
+          "trial": 2,
+          "tp": 7,
+          "fp": 17,
+          "fn": 9,
+          "tn": 0,
+          "precision": 0.2917,
+          "recall": 0.4375,
+          "f1": 0.35,
+          "clean_fp_num": 8,
+          "clean_den": 8,
+          "clean_case_fpr": 1.0,
+          "fnr": 0.5625,
+          "avg_latency_sec": 41.8429,
+          "total_tokens": 24004
+        },
+        {
+          "trial": 3,
+          "tp": 6,
+          "fp": 19,
+          "fn": 10,
+          "tn": 0,
+          "precision": 0.24,
+          "recall": 0.375,
+          "f1": 0.2927,
+          "clean_fp_num": 8,
+          "clean_den": 8,
+          "clean_case_fpr": 1.0,
+          "fnr": 0.625,
+          "avg_latency_sec": 41.702,
+          "total_tokens": 19733
+        }
+      ],
+      "precision": {
+        "mean": 0.2787,
+        "std": 0.0341,
+        "ci95_low": 0.194,
+        "ci95_high": 0.3633
+      },
+      "recall": {
+        "mean": 0.4167,
+        "std": 0.0361,
+        "ci95_low": 0.327,
+        "ci95_high": 0.5063
+      },
+      "f1": {
+        "mean": 0.3339,
+        "std": 0.036,
+        "ci95_low": 0.2446,
+        "ci95_high": 0.4232
+      },
+      "clean_case_fpr": {
+        "mean": 0.9583,
+        "std": 0.0722,
+        "ci95_low": 0.779,
+        "ci95_high": 1.0
+      }
+    },
+    "B_conventional_collab": {
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 10,
+          "fp": 20,
+          "fn": 6,
+          "tn": 1,
+          "precision": 0.3333,
+          "recall": 0.625,
+          "f1": 0.4348,
+          "clean_fp_num": 7,
+          "clean_den": 8,
+          "clean_case_fpr": 0.875,
+          "fnr": 0.375,
+          "avg_latency_sec": 80.3615,
+          "total_tokens": 39827
+        },
+        {
+          "trial": 2,
+          "tp": 8,
+          "fp": 22,
+          "fn": 8,
+          "tn": 0,
+          "precision": 0.2667,
+          "recall": 0.5,
+          "f1": 0.3478,
+          "clean_fp_num": 8,
+          "clean_den": 8,
+          "clean_case_fpr": 1.0,
+          "fnr": 0.5,
+          "avg_latency_sec": 80.0358,
+          "total_tokens": 45046
+        },
+        {
+          "trial": 3,
+          "tp": 9,
+          "fp": 24,
+          "fn": 7,
+          "tn": 0,
+          "precision": 0.2727,
+          "recall": 0.5625,
+          "f1": 0.3673,
+          "clean_fp_num": 8,
+          "clean_den": 8,
+          "clean_case_fpr": 1.0,
+          "fnr": 0.4375,
+          "avg_latency_sec": 83.9706,
+          "total_tokens": 43569
+        }
+      ],
+      "precision": {
+        "mean": 0.2909,
+        "std": 0.0368,
+        "ci95_low": 0.1994,
+        "ci95_high": 0.3824
+      },
+      "recall": {
+        "mean": 0.5625,
+        "std": 0.0625,
+        "ci95_low": 0.4072,
+        "ci95_high": 0.7178
+      },
+      "f1": {
+        "mean": 0.3833,
+        "std": 0.0457,
+        "ci95_low": 0.2699,
+        "ci95_high": 0.4967
+      },
+      "clean_case_fpr": {
+        "mean": 0.9583,
+        "std": 0.0722,
+        "ci95_low": 0.779,
+        "ci95_high": 1.0
+      }
+    },
+    "C_evidence_v1_1": {
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 5,
+          "fp": 5,
+          "fn": 11,
+          "tn": 7,
+          "precision": 0.5,
+          "recall": 0.3125,
+          "f1": 0.3846,
+          "clean_fp_num": 1,
+          "clean_den": 8,
+          "clean_case_fpr": 0.125,
+          "fnr": 0.6875,
+          "avg_latency_sec": 80.4902,
+          "total_tokens": 39827
+        },
+        {
+          "trial": 2,
+          "tp": 4,
+          "fp": 7,
+          "fn": 12,
+          "tn": 6,
+          "precision": 0.3636,
+          "recall": 0.25,
+          "f1": 0.2963,
+          "clean_fp_num": 2,
+          "clean_den": 8,
+          "clean_case_fpr": 0.25,
+          "fnr": 0.75,
+          "avg_latency_sec": 80.1878,
+          "total_tokens": 45046
+        },
+        {
+          "trial": 3,
+          "tp": 4,
+          "fp": 8,
+          "fn": 12,
+          "tn": 6,
+          "precision": 0.3333,
+          "recall": 0.25,
+          "f1": 0.2857,
+          "clean_fp_num": 2,
+          "clean_den": 8,
+          "clean_case_fpr": 0.25,
+          "fnr": 0.75,
+          "avg_latency_sec": 84.1672,
+          "total_tokens": 43569
+        }
+      ],
+      "precision": {
+        "mean": 0.399,
+        "std": 0.0888,
+        "ci95_low": 0.1784,
+        "ci95_high": 0.6196
+      },
+      "recall": {
+        "mean": 0.2708,
+        "std": 0.0361,
+        "ci95_low": 0.1812,
+        "ci95_high": 0.3605
+      },
+      "f1": {
+        "mean": 0.3222,
+        "std": 0.0543,
+        "ci95_low": 0.1873,
+        "ci95_high": 0.4571
+      },
+      "clean_case_fpr": {
+        "mean": 0.2083,
+        "std": 0.0722,
+        "ci95_low": 0.029,
+        "ci95_high": 0.3876
+      }
+    },
+    "D_evidence_v2": {
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 8,
+          "fp": 2,
+          "fn": 8,
+          "tn": 7,
+          "precision": 0.8,
+          "recall": 0.5,
+          "f1": 0.6154,
+          "clean_fp_num": 1,
+          "clean_den": 8,
+          "clean_case_fpr": 0.125,
+          "fnr": 0.5,
+          "avg_latency_sec": 80.4227,
+          "total_tokens": 39827
+        },
+        {
+          "trial": 2,
+          "tp": 5,
+          "fp": 0,
+          "fn": 11,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 0.3125,
+          "f1": 0.4762,
+          "clean_fp_num": 0,
+          "clean_den": 8,
+          "clean_case_fpr": 0.0,
+          "fnr": 0.6875,
+          "avg_latency_sec": 80.1064,
+          "total_tokens": 45046
+        },
+        {
+          "trial": 3,
+          "tp": 5,
+          "fp": 2,
+          "fn": 11,
+          "tn": 7,
+          "precision": 0.7143,
+          "recall": 0.3125,
+          "f1": 0.4348,
+          "clean_fp_num": 1,
+          "clean_den": 8,
+          "clean_case_fpr": 0.125,
+          "fnr": 0.6875,
+          "avg_latency_sec": 84.0707,
+          "total_tokens": 43569
+        }
+      ],
+      "precision": {
+        "mean": 0.8381,
+        "std": 0.1466,
+        "ci95_low": 0.4739,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.375,
+        "std": 0.1083,
+        "ci95_low": 0.1061,
+        "ci95_high": 0.6439
+      },
+      "f1": {
+        "mean": 0.5088,
+        "std": 0.0946,
+        "ci95_low": 0.2738,
+        "ci95_high": 0.7438
+      },
+      "clean_case_fpr": {
+        "mean": 0.0833,
+        "std": 0.0722,
+        "ci95_low": 0.0,
+        "ci95_high": 0.2626
+      }
+    }
+  },
+  "case_level_n24_ci": {
+    "A_qwen_only": {
+      "per_case_fp_n24": {
+        "mean": 0.7222,
+        "std": 0.7399,
+        "ci95_low": 0.4097,
+        "ci95_high": 1.0347
+      },
+      "per_case_recall_n16": {
+        "mean": 0.4167,
+        "std": 0.4472,
+        "ci95_low": 0.1784,
+        "ci95_high": 0.6549
+      },
+      "clean_case_any_fp_n8": {
+        "mean": 0.9583,
+        "std": 0.1179,
+        "ci95_low": 0.8598,
+        "ci95_high": 1.0
+      }
+    },
+    "B_conventional_collab": {
+      "per_case_fp_n24": {
+        "mean": 0.9167,
+        "std": 0.8239,
+        "ci95_low": 0.5687,
+        "ci95_high": 1.2646
+      },
+      "per_case_recall_n16": {
+        "mean": 0.5625,
+        "std": 0.4167,
+        "ci95_low": 0.3405,
+        "ci95_high": 0.7845
+      },
+      "clean_case_any_fp_n8": {
+        "mean": 0.9583,
+        "std": 0.1179,
+        "ci95_low": 0.8598,
+        "ci95_high": 1.0
+      }
+    },
+    "C_evidence_v1_1": {
+      "per_case_fp_n24": {
+        "mean": 0.2778,
+        "std": 0.5618,
+        "ci95_low": 0.0405,
+        "ci95_high": 0.515
+      },
+      "per_case_recall_n16": {
+        "mean": 0.2708,
+        "std": 0.3891,
+        "ci95_low": 0.0635,
+        "ci95_high": 0.4781
+      },
+      "clean_case_any_fp_n8": {
+        "mean": 0.2083,
+        "std": 0.3959,
+        "ci95_low": 0.0,
+        "ci95_high": 0.5394
+      }
+    },
+    "D_evidence_v2": {
+      "per_case_fp_n24": {
+        "mean": 0.0556,
+        "std": 0.1882,
+        "ci95_low": -0.0239,
+        "ci95_high": 0.135
+      },
+      "per_case_recall_n16": {
+        "mean": 0.375,
+        "std": 0.4367,
+        "ci95_low": 0.1423,
+        "ci95_high": 0.6077
+      },
+      "clean_case_any_fp_n8": {
+        "mean": 0.0833,
+        "std": 0.2357,
+        "ci95_low": 0.0,
+        "ci95_high": 0.2804
+      }
+    }
+  },
+  "trial_consistency": {
+    "A_qwen_only": {
+      "identical_across_all_3_trials_cases": 10,
+      "total_cases": 24
+    },
+    "B_conventional_collab": {
+      "identical_across_all_3_trials_cases": 4,
+      "total_cases": 24
+    },
+    "C_evidence_v1_1": {
+      "identical_across_all_3_trials_cases": 15,
+      "total_cases": 24
+    },
+    "D_evidence_v2": {
+      "identical_across_all_3_trials_cases": 18,
+      "total_cases": 24
+    }
+  },
+  "missed_vulnerabilities": [
+    {
+      "case_id": "p21_py_01_sql_multiline",
+      "language": "python",
+      "ground_truth": "sql_injection",
+      "line_count": 182,
+      "b_hits_of_3": 0,
+      "d_hits_of_3": 0,
+      "failure_source": "model_failure",
+      "sample_decisions": []
+    },
+    {
+      "case_id": "p21_py_02_django_sqli_extra",
+      "language": "python",
+      "ground_truth": "sql_injection",
+      "line_count": 29,
+      "b_hits_of_3": 1,
+      "d_hits_of_3": 1,
+      "failure_source": "model_failure",
+      "sample_decisions": []
+    },
+    {
+      "case_id": "p21_py_05_dill_deser",
+      "language": "python",
+      "ground_truth": "insecure_deserialization",
+      "line_count": 14,
+      "b_hits_of_3": 2,
+      "d_hits_of_3": 2,
+      "failure_source": "model_failure",
+      "sample_decisions": [
+        {
+          "trial": 3,
+          "cat": "insecure_config",
+          "line": 4,
+          "resolved_line": 4,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 4 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 3,
+          "cat": "insecure_config",
+          "line": 5,
+          "resolved_line": 5,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 5 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 3,
+          "cat": "insecure_config",
+          "line": 8,
+          "resolved_line": 8,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 8 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 3,
+          "cat": "insecure_config",
+          "line": 11,
+          "resolved_line": 11,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 11 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "p21_py_06_random_module",
+      "language": "python",
+      "ground_truth": "cryptographic_weakness",
+      "line_count": 22,
+      "b_hits_of_3": 0,
+      "d_hits_of_3": 0,
+      "failure_source": "model_failure",
+      "sample_decisions": [
+        {
+          "trial": 1,
+          "cat": "insecure_config",
+          "line": 11,
+          "resolved_line": 11,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 11 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "insecure_config",
+          "line": 12,
+          "resolved_line": 12,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 12 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 2,
+          "cat": "insecure_config",
+          "line": 10,
+          "resolved_line": 10,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 10 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 2,
+          "cat": "insecure_config",
+          "line": 11,
+          "resolved_line": 11,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 11 exists, but no Python AST sink or relevant Bandit rule confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "p21_py_07_xml_etree",
+      "language": "python",
+      "ground_truth": "xml_vulnerability",
+      "line_count": 18,
+      "b_hits_of_3": 0,
+      "d_hits_of_3": 0,
+      "failure_source": "model_failure",
+      "sample_decisions": [
+        {
+          "trial": 1,
+          "cat": "xss",
+          "line": 8,
+          "resolved_line": 8,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 8 exists, but no Python AST sink or relevant Bandit rule confirmed 'xss'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "xss",
+          "line": 9,
+          "resolved_line": 9,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 9 exists, but no Python AST sink or relevant Bandit rule confirmed 'xss'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "xss",
+          "line": 10,
+          "resolved_line": 10,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 10 exists, but no Python AST sink or relevant Bandit rule confirmed 'xss'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "xss",
+          "line": 8,
+          "resolved_line": 8,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 8 exists, but no Python AST sink or relevant Bandit rule confirmed 'xss'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "bandit_corroborated": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "p21_py_08_urlopen_ssrf",
+      "language": "python",
+      "ground_truth": "ssrf",
+      "line_count": 34,
+      "b_hits_of_3": 2,
+      "d_hits_of_3": 2,
+      "failure_source": "model_failure",
+      "sample_decisions": []
+    },
+    {
+      "case_id": "p21_js_01_dangerous_spawn_shell",
+      "language": "javascript",
+      "ground_truth": "command_injection",
+      "line_count": 16,
+      "b_hits_of_3": 3,
+      "d_hits_of_3": 0,
+      "failure_source": "verifier_failure",
+      "sample_decisions": [
+        {
+          "trial": 1,
+          "cat": "command_injection",
+          "line": 6,
+          "resolved_line": 6,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 6 exists, but no JS AST sink confirmed 'command_injection'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "command_injection",
+          "line": 10,
+          "resolved_line": 10,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 10 exists, but no JS AST sink confirmed 'command_injection'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "command_injection",
+          "line": 14,
+          "resolved_line": 14,
+          "status": "rejected",
+          "reasons": [
+            "JavaScript AST safe-guard detected near line 14 for 'command_injection'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": true,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "insecure_config",
+          "line": 13,
+          "resolved_line": 13,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 13 exists, but no JS AST sink confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "p21_js_02_path_traversal_real1",
+      "language": "javascript",
+      "ground_truth": "path_traversal",
+      "line_count": 34,
+      "b_hits_of_3": 3,
+      "d_hits_of_3": 0,
+      "failure_source": "verifier_failure",
+      "sample_decisions": [
+        {
+          "trial": 1,
+          "cat": "path_traversal",
+          "line": 15,
+          "resolved_line": 15,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 15 exists, but no JS AST sink confirmed 'path_traversal'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "path_traversal",
+          "line": 16,
+          "resolved_line": 16,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 16 exists, but no JS AST sink confirmed 'path_traversal'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "path_traversal",
+          "line": 18,
+          "resolved_line": 18,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 18 exists, but no JS AST sink confirmed 'path_traversal'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 2,
+          "cat": "path_traversal",
+          "line": 18,
+          "resolved_line": 18,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 18 exists, but no JS AST sink confirmed 'path_traversal'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "p21_js_04_non_literal_regexp",
+      "language": "javascript",
+      "ground_truth": "redos",
+      "line_count": 15,
+      "b_hits_of_3": 1,
+      "d_hits_of_3": 1,
+      "failure_source": "model_failure",
+      "sample_decisions": [
+        {
+          "trial": 2,
+          "cat": "xss",
+          "line": 5,
+          "resolved_line": 5,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 5 exists, but no JS AST sink confirmed 'xss'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 2,
+          "cat": "xss",
+          "line": 10,
+          "resolved_line": 10,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 10 exists, but no JS AST sink confirmed 'xss'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 2,
+          "cat": "regex_injection",
+          "line": 4,
+          "resolved_line": 4,
+          "status": "unsupported",
+          "reasons": [
+            "Unsupported JavaScript vulnerability category: 'regex_injection'"
+          ],
+          "checks": {
+            "file_exists": true,
+            "supported_category": false
+          }
+        },
+        {
+          "trial": 3,
+          "cat": "xss",
+          "line": 6,
+          "resolved_line": 6,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 6 exists, but no JS AST sink confirmed 'xss'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "p21_js_05_insecure_websocket",
+      "language": "javascript",
+      "ground_truth": "insecure_config",
+      "line_count": 19,
+      "b_hits_of_3": 1,
+      "d_hits_of_3": 0,
+      "failure_source": "mixed",
+      "sample_decisions": [
+        {
+          "trial": 2,
+          "cat": "xss",
+          "line": 2,
+          "resolved_line": 2,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 2 exists, but no JS AST sink confirmed 'xss'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 3,
+          "cat": "insecure_config",
+          "line": 2,
+          "resolved_line": 2,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 2 exists, but no JS AST sink confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 3,
+          "cat": "insecure_config",
+          "line": 2,
+          "resolved_line": 2,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 2 exists, but no JS AST sink confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 3,
+          "cat": "hardcoded_secret",
+          "line": 10,
+          "resolved_line": 10,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 10 exists, but no JS AST sink confirmed 'hardcoded_secret'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "p21_js_06_pseudorandom_bytes",
+      "language": "javascript",
+      "ground_truth": "cryptographic_weakness",
+      "line_count": 3,
+      "b_hits_of_3": 0,
+      "d_hits_of_3": 0,
+      "failure_source": "model_failure",
+      "sample_decisions": [
+        {
+          "trial": 1,
+          "cat": "insecure_config",
+          "line": 1,
+          "resolved_line": 1,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 1 exists, but no JS AST sink confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "insecure_config",
+          "line": 2,
+          "resolved_line": 2,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 2 exists, but no JS AST sink confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "insecure_config",
+          "line": 1,
+          "resolved_line": 1,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 1 exists, but no JS AST sink confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        },
+        {
+          "trial": 1,
+          "cat": "insecure_config",
+          "line": 2,
+          "resolved_line": 2,
+          "status": "inconclusive",
+          "reasons": [
+            "Line 2 exists, but no JS AST sink confirmed 'insecure_config'."
+          ],
+          "checks": {
+            "file_exists": true,
+            "ast_valid": true,
+            "line_valid": true,
+            "ast_sink_hit": false,
+            "guard_hit": false,
+            "corroborated": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "p21_js_08_postgres_sqli",
+      "language": "javascript",
+      "ground_truth": "sql_injection",
+      "line_count": 143,
+      "b_hits_of_3": 2,
+      "d_hits_of_3": 0,
+      "failure_source": "mixed",
+      "sample_decisions": [
+        {
+          "trial": 2,
+          "cat": "sql_injection",
+          "line": 3,
+          "resolved_line": 3,
+          "status": "unsupported",
+          "reasons": [
+            "Unsupported JavaScript vulnerability category: 'sql_injection'"
+          ],
+          "checks": {
+            "file_exists": true,
+            "supported_category": false
+          }
+        },
+        {
+          "trial": 2,
+          "cat": "sql_injection",
+          "line": 10,
+          "resolved_line": 10,
+          "status": "unsupported",
+          "reasons": [
+            "Unsupported JavaScript vulnerability category: 'sql_injection'"
+          ],
+          "checks": {
+            "file_exists": true,
+            "supported_category": false
+          }
+        },
+        {
+          "trial": 2,
+          "cat": "sql_injection",
+          "line": 16,
+          "resolved_line": 16,
+          "status": "unsupported",
+          "reasons": [
+            "Unsupported JavaScript vulnerability category: 'sql_injection'"
+          ],
+          "checks": {
+            "file_exists": true,
+            "supported_category": false
+          }
+        },
+        {
+          "trial": 2,
+          "cat": "sql_injection",
+          "line": 24,
+          "resolved_line": 24,
+          "status": "unsupported",
+          "reasons": [
+            "Unsupported JavaScript vulnerability category: 'sql_injection'"
+          ],
+          "checks": {
+            "file_exists": true,
+            "supported_category": false
+          }
+        }
+      ]
+    }
+  ],
+  "controlled_ablation": {
+    "full_v2": {
+      "precision": 0.8381,
+      "recall": 0.375,
+      "f1": 0.5088,
+      "clean_case_fpr": 0.0833
+    },
+    "no_bandit_ast_only": {
+      "precision": 0.8333,
+      "recall": 0.2917,
+      "f1": 0.4315,
+      "clean_case_fpr": 0.0417
+    },
+    "bandit_only_no_ast": {
+      "precision": 0.9444,
+      "recall": 0.2292,
+      "f1": 0.362,
+      "clean_case_fpr": 0.0417
+    },
+    "no_safeguard": {
+      "precision": 0.8381,
+      "recall": 0.375,
+      "f1": 0.5088,
+      "clean_case_fpr": 0.0833
+    },
+    "python_only_no_js_ast": {
+      "precision": 0.8611,
+      "recall": 0.2292,
+      "f1": 0.3568,
+      "clean_case_fpr": 0.0833
+    }
+  }
+}

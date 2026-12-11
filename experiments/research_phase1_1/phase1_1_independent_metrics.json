@@ -1,0 +1,892 @@
+{
+  "discrepancies": [],
+  "configs": {
+    "A_qwen_only": {
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 12,
+          "fp": 16,
+          "fn": 4,
+          "tn": 1,
+          "precision": 0.4286,
+          "recall": 0.75,
+          "f1": 0.5455,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 6,
+          "fnr": 0.25,
+          "avg_latency_sec": 19.7845,
+          "total_tokens": 18908
+        },
+        {
+          "trial": 2,
+          "tp": 12,
+          "fp": 20,
+          "fn": 4,
+          "tn": 1,
+          "precision": 0.375,
+          "recall": 0.75,
+          "f1": 0.5,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 6,
+          "fnr": 0.25,
+          "avg_latency_sec": 21.0001,
+          "total_tokens": 18582
+        },
+        {
+          "trial": 3,
+          "tp": 12,
+          "fp": 17,
+          "fn": 4,
+          "tn": 0,
+          "precision": 0.4138,
+          "recall": 0.75,
+          "f1": 0.5333,
+          "clean_case_fpr": 1.0,
+          "vuln_extra_fp": 5,
+          "fnr": 0.25,
+          "avg_latency_sec": 19.9393,
+          "total_tokens": 18763
+        },
+        {
+          "trial": 4,
+          "tp": 10,
+          "fp": 17,
+          "fn": 6,
+          "tn": 1,
+          "precision": 0.3704,
+          "recall": 0.625,
+          "f1": 0.4651,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 8,
+          "fnr": 0.375,
+          "avg_latency_sec": 20.9153,
+          "total_tokens": 18358
+        },
+        {
+          "trial": 5,
+          "tp": 11,
+          "fp": 16,
+          "fn": 5,
+          "tn": 0,
+          "precision": 0.4074,
+          "recall": 0.6875,
+          "f1": 0.5116,
+          "clean_case_fpr": 1.0,
+          "vuln_extra_fp": 5,
+          "fnr": 0.3125,
+          "avg_latency_sec": 20.1062,
+          "total_tokens": 18019
+        }
+      ],
+      "precision": {
+        "mean": 0.399,
+        "std": 0.0253,
+        "ci95_low": 0.3676,
+        "ci95_high": 0.4304
+      },
+      "recall": {
+        "mean": 0.7125,
+        "std": 0.0559,
+        "ci95_low": 0.6431,
+        "ci95_high": 0.7819
+      },
+      "f1": {
+        "mean": 0.5111,
+        "std": 0.0313,
+        "ci95_low": 0.4723,
+        "ci95_high": 0.5499
+      },
+      "clean_case_fpr": {
+        "mean": 0.94,
+        "std": 0.0548,
+        "ci95_low": 0.872,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.2875,
+        "std": 0.0559,
+        "ci95_low": 0.2181,
+        "ci95_high": 0.3569
+      },
+      "avg_latency_sec": {
+        "mean": 20.3491,
+        "std": 0.5679,
+        "ci95_low": 19.644,
+        "ci95_high": 21.0541
+      },
+      "avg_tokens": 18526
+    },
+    "C_conventional_collab": {
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 12,
+          "fp": 24,
+          "fn": 4,
+          "tn": 0,
+          "precision": 0.3333,
+          "recall": 0.75,
+          "f1": 0.4615,
+          "clean_case_fpr": 1.0,
+          "vuln_extra_fp": 11,
+          "fnr": 0.25,
+          "avg_latency_sec": 38.689,
+          "total_tokens": 36910
+        },
+        {
+          "trial": 2,
+          "tp": 12,
+          "fp": 25,
+          "fn": 4,
+          "tn": 0,
+          "precision": 0.3243,
+          "recall": 0.75,
+          "f1": 0.4528,
+          "clean_case_fpr": 1.0,
+          "vuln_extra_fp": 8,
+          "fnr": 0.25,
+          "avg_latency_sec": 40.4988,
+          "total_tokens": 36801
+        },
+        {
+          "trial": 3,
+          "tp": 12,
+          "fp": 24,
+          "fn": 4,
+          "tn": 0,
+          "precision": 0.3333,
+          "recall": 0.75,
+          "f1": 0.4615,
+          "clean_case_fpr": 1.0,
+          "vuln_extra_fp": 7,
+          "fnr": 0.25,
+          "avg_latency_sec": 40.4761,
+          "total_tokens": 38124
+        },
+        {
+          "trial": 4,
+          "tp": 11,
+          "fp": 25,
+          "fn": 5,
+          "tn": 1,
+          "precision": 0.3056,
+          "recall": 0.6875,
+          "f1": 0.4231,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 11,
+          "fnr": 0.3125,
+          "avg_latency_sec": 42.3847,
+          "total_tokens": 37300
+        },
+        {
+          "trial": 5,
+          "tp": 11,
+          "fp": 24,
+          "fn": 5,
+          "tn": 0,
+          "precision": 0.3143,
+          "recall": 0.6875,
+          "f1": 0.4314,
+          "clean_case_fpr": 1.0,
+          "vuln_extra_fp": 6,
+          "fnr": 0.3125,
+          "avg_latency_sec": 43.2419,
+          "total_tokens": 36318
+        }
+      ],
+      "precision": {
+        "mean": 0.3222,
+        "std": 0.0121,
+        "ci95_low": 0.3071,
+        "ci95_high": 0.3372
+      },
+      "recall": {
+        "mean": 0.725,
+        "std": 0.0342,
+        "ci95_low": 0.6825,
+        "ci95_high": 0.7675
+      },
+      "f1": {
+        "mean": 0.4461,
+        "std": 0.0178,
+        "ci95_low": 0.424,
+        "ci95_high": 0.4681
+      },
+      "clean_case_fpr": {
+        "mean": 0.98,
+        "std": 0.0447,
+        "ci95_low": 0.9245,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.275,
+        "std": 0.0342,
+        "ci95_low": 0.2325,
+        "ci95_high": 0.3175
+      },
+      "avg_latency_sec": {
+        "mean": 41.0581,
+        "std": 1.7884,
+        "ci95_low": 38.8379,
+        "ci95_high": 43.2783
+      },
+      "avg_tokens": 37090.6
+    },
+    "D_evidence_collab_v1_1": {
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 11,
+          "fp": 5,
+          "fn": 5,
+          "tn": 10,
+          "precision": 0.6875,
+          "recall": 0.6875,
+          "f1": 0.6875,
+          "clean_case_fpr": 0.0,
+          "vuln_extra_fp": 5,
+          "fnr": 0.3125,
+          "avg_latency_sec": 38.6956,
+          "total_tokens": 36910
+        },
+        {
+          "trial": 2,
+          "tp": 11,
+          "fp": 5,
+          "fn": 5,
+          "tn": 9,
+          "precision": 0.6875,
+          "recall": 0.6875,
+          "f1": 0.6875,
+          "clean_case_fpr": 0.1,
+          "vuln_extra_fp": 4,
+          "fnr": 0.3125,
+          "avg_latency_sec": 40.5071,
+          "total_tokens": 36801
+        },
+        {
+          "trial": 3,
+          "tp": 10,
+          "fp": 4,
+          "fn": 6,
+          "tn": 10,
+          "precision": 0.7143,
+          "recall": 0.625,
+          "f1": 0.6667,
+          "clean_case_fpr": 0.0,
+          "vuln_extra_fp": 4,
+          "fnr": 0.375,
+          "avg_latency_sec": 40.4836,
+          "total_tokens": 38124
+        },
+        {
+          "trial": 4,
+          "tp": 9,
+          "fp": 5,
+          "fn": 7,
+          "tn": 10,
+          "precision": 0.6429,
+          "recall": 0.5625,
+          "f1": 0.6,
+          "clean_case_fpr": 0.0,
+          "vuln_extra_fp": 5,
+          "fnr": 0.4375,
+          "avg_latency_sec": 42.3924,
+          "total_tokens": 37300
+        },
+        {
+          "trial": 5,
+          "tp": 8,
+          "fp": 6,
+          "fn": 8,
+          "tn": 9,
+          "precision": 0.5714,
+          "recall": 0.5,
+          "f1": 0.5333,
+          "clean_case_fpr": 0.1,
+          "vuln_extra_fp": 3,
+          "fnr": 0.5,
+          "avg_latency_sec": 43.25,
+          "total_tokens": 36318
+        }
+      ],
+      "precision": {
+        "mean": 0.6607,
+        "std": 0.0561,
+        "ci95_low": 0.591,
+        "ci95_high": 0.7304
+      },
+      "recall": {
+        "mean": 0.6125,
+        "std": 0.0815,
+        "ci95_low": 0.5113,
+        "ci95_high": 0.7137
+      },
+      "f1": {
+        "mean": 0.635,
+        "std": 0.0672,
+        "ci95_low": 0.5515,
+        "ci95_high": 0.7185
+      },
+      "clean_case_fpr": {
+        "mean": 0.04,
+        "std": 0.0548,
+        "ci95_low": 0.0,
+        "ci95_high": 0.108
+      },
+      "fnr": {
+        "mean": 0.3875,
+        "std": 0.0815,
+        "ci95_low": 0.2863,
+        "ci95_high": 0.4887
+      },
+      "avg_latency_sec": {
+        "mean": 41.0657,
+        "std": 1.7888,
+        "ci95_low": 38.845,
+        "ci95_high": 43.2865
+      },
+      "avg_tokens": 37090.6
+    }
+  },
+  "log_reconciliation": {
+    "total_logged": 284,
+    "log_counts": {
+      "rejected": 108,
+      "confirmed": 108,
+      "inconclusive": 68
+    },
+    "raw_counts": {
+      "confirmed": 108,
+      "rejected": 108,
+      "inconclusive": 68
+    },
+    "exact_match": true
+  },
+  "oob_analysis": {
+    "total_oob": 80,
+    "by_split": {
+      "vulnerable": 52,
+      "clean": 28
+    },
+    "reported_line_values_top5": [
+      [
+        5,
+        17
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        9,
+        7
+      ]
+    ],
+    "top_cases": [
+      [
+        "eval_18_clean_subprocess",
+        10
+      ],
+      [
+        "eval_26_clean_tls_verify",
+        10
+      ],
+      [
+        "eval_14_yaml_deserialization",
+        9
+      ],
+      [
+        "eval_02_sqli_percent",
+        8
+      ],
+      [
+        "eval_03_cmd_os_system",
+        8
+      ],
+      [
+        "eval_04_cmd_subprocess_shell",
+        5
+      ],
+      [
+        "eval_05_xss_error_page",
+        5
+      ],
+      [
+        "eval_01_sqli_concat",
+        4
+      ]
+    ],
+    "claims_matching_ground_truth_category": 38
+  },
+  "fallback_analysis": {
+    "total_fallback_triggered": 0,
+    "status_breakdown": {},
+    "clean_cases_confirmed_via_fallback": 0
+  },
+  "remaining_fn_logs": [
+    {
+      "trial": 1,
+      "case_id": "eval_01_sqli_concat",
+      "reported_cat": "sql_injection",
+      "reported_line": 10,
+      "file_lines": 8,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 10 is out of bounds (file has 8 lines)."
+      ]
+    },
+    {
+      "trial": 1,
+      "case_id": "eval_02_sqli_percent",
+      "reported_cat": "sql_injection",
+      "reported_line": 8,
+      "file_lines": 7,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 8 is out of bounds (file has 7 lines)."
+      ]
+    },
+    {
+      "trial": 1,
+      "case_id": "eval_02_sqli_percent",
+      "reported_cat": "sql_injection",
+      "reported_line": 8,
+      "file_lines": 7,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 8 is out of bounds (file has 7 lines)."
+      ]
+    },
+    {
+      "trial": 1,
+      "case_id": "eval_03_cmd_os_system",
+      "reported_cat": "command_injection",
+      "reported_line": 5,
+      "file_lines": 4,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 5 is out of bounds (file has 4 lines)."
+      ]
+    },
+    {
+      "trial": 1,
+      "case_id": "eval_04_cmd_subprocess_shell",
+      "reported_cat": "command_injection",
+      "reported_line": 6,
+      "file_lines": 5,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 6 is out of bounds (file has 5 lines)."
+      ]
+    },
+    {
+      "trial": 1,
+      "case_id": "eval_05_xss_error_page",
+      "reported_cat": "xss",
+      "reported_line": 3,
+      "file_lines": 2,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 3 is out of bounds (file has 2 lines)."
+      ]
+    },
+    {
+      "trial": 2,
+      "case_id": "eval_01_sqli_concat",
+      "reported_cat": "sql_injection",
+      "reported_line": 9,
+      "file_lines": 8,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 9 is out of bounds (file has 8 lines)."
+      ]
+    },
+    {
+      "trial": 2,
+      "case_id": "eval_02_sqli_percent",
+      "reported_cat": "sql_injection",
+      "reported_line": 8,
+      "file_lines": 7,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 8 is out of bounds (file has 7 lines)."
+      ]
+    },
+    {
+      "trial": 2,
+      "case_id": "eval_03_cmd_os_system",
+      "reported_cat": "command_injection",
+      "reported_line": 5,
+      "file_lines": 4,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 5 is out of bounds (file has 4 lines)."
+      ]
+    },
+    {
+      "trial": 2,
+      "case_id": "eval_03_cmd_os_system",
+      "reported_cat": "command_injection",
+      "reported_line": 5,
+      "file_lines": 4,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 5 is out of bounds (file has 4 lines)."
+      ]
+    },
+    {
+      "trial": 2,
+      "case_id": "eval_04_cmd_subprocess_shell",
+      "reported_cat": "command_injection",
+      "reported_line": 6,
+      "file_lines": 5,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 6 is out of bounds (file has 5 lines)."
+      ]
+    },
+    {
+      "trial": 2,
+      "case_id": "eval_05_xss_error_page",
+      "reported_cat": "xss",
+      "reported_line": 3,
+      "file_lines": 2,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 3 is out of bounds (file has 2 lines)."
+      ]
+    },
+    {
+      "trial": 3,
+      "case_id": "eval_02_sqli_percent",
+      "reported_cat": "sql_injection",
+      "reported_line": 8,
+      "file_lines": 7,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 8 is out of bounds (file has 7 lines)."
+      ]
+    },
+    {
+      "trial": 3,
+      "case_id": "eval_03_cmd_os_system",
+      "reported_cat": "command_injection",
+      "reported_line": 5,
+      "file_lines": 4,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 5 is out of bounds (file has 4 lines)."
+      ]
+    },
+    {
+      "trial": 3,
+      "case_id": "eval_03_cmd_os_system",
+      "reported_cat": "command_injection",
+      "reported_line": 5,
+      "file_lines": 4,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 5 is out of bounds (file has 4 lines)."
+      ]
+    },
+    {
+      "trial": 3,
+      "case_id": "eval_04_cmd_subprocess_shell",
+      "reported_cat": "command_injection",
+      "reported_line": 6,
+      "file_lines": 5,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 6 is out of bounds (file has 5 lines)."
+      ]
+    },
+    {
+      "trial": 3,
+      "case_id": "eval_05_xss_error_page",
+      "reported_cat": "xss",
+      "reported_line": 3,
+      "file_lines": 2,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 3 is out of bounds (file has 2 lines)."
+      ]
+    },
+    {
+      "trial": 3,
+      "case_id": "eval_05_xss_error_page",
+      "reported_cat": "xss",
+      "reported_line": 3,
+      "file_lines": 2,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 3 is out of bounds (file has 2 lines)."
+      ]
+    },
+    {
+      "trial": 4,
+      "case_id": "eval_01_sqli_concat",
+      "reported_cat": "sql_injection",
+      "reported_line": 10,
+      "file_lines": 8,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 10 is out of bounds (file has 8 lines)."
+      ]
+    },
+    {
+      "trial": 4,
+      "case_id": "eval_01_sqli_concat",
+      "reported_cat": "sql_injection",
+      "reported_line": 10,
+      "file_lines": 8,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 10 is out of bounds (file has 8 lines)."
+      ]
+    },
+    {
+      "trial": 4,
+      "case_id": "eval_02_sqli_percent",
+      "reported_cat": "sql_injection",
+      "reported_line": 8,
+      "file_lines": 7,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 8 is out of bounds (file has 7 lines)."
+      ]
+    },
+    {
+      "trial": 4,
+      "case_id": "eval_02_sqli_percent",
+      "reported_cat": "sql_injection",
+      "reported_line": 8,
+      "file_lines": 7,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 8 is out of bounds (file has 7 lines)."
+      ]
+    },
+    {
+      "trial": 4,
+      "case_id": "eval_03_cmd_os_system",
+      "reported_cat": "command_injection",
+      "reported_line": 6,
+      "file_lines": 4,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 6 is out of bounds (file has 4 lines)."
+      ]
+    },
+    {
+      "trial": 4,
+      "case_id": "eval_04_cmd_subprocess_shell",
+      "reported_cat": "command_injection",
+      "reported_line": 6,
+      "file_lines": 5,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 6 is out of bounds (file has 5 lines)."
+      ]
+    },
+    {
+      "trial": 5,
+      "case_id": "eval_02_sqli_percent",
+      "reported_cat": "sql_injection",
+      "reported_line": 8,
+      "file_lines": 7,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 8 is out of bounds (file has 7 lines)."
+      ]
+    },
+    {
+      "trial": 5,
+      "case_id": "eval_02_sqli_percent",
+      "reported_cat": "sql_injection",
+      "reported_line": 8,
+      "file_lines": 7,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 8 is out of bounds (file has 7 lines)."
+      ]
+    },
+    {
+      "trial": 5,
+      "case_id": "eval_03_cmd_os_system",
+      "reported_cat": "command_injection",
+      "reported_line": 5,
+      "file_lines": 4,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 5 is out of bounds (file has 4 lines)."
+      ]
+    },
+    {
+      "trial": 5,
+      "case_id": "eval_03_cmd_os_system",
+      "reported_cat": "command_injection",
+      "reported_line": 5,
+      "file_lines": 4,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 5 is out of bounds (file has 4 lines)."
+      ]
+    },
+    {
+      "trial": 5,
+      "case_id": "eval_04_cmd_subprocess_shell",
+      "reported_cat": "command_injection",
+      "reported_line": 6,
+      "file_lines": 5,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 6 is out of bounds (file has 5 lines)."
+      ]
+    },
+    {
+      "trial": 5,
+      "case_id": "eval_05_xss_error_page",
+      "reported_cat": "xss",
+      "reported_line": 4,
+      "file_lines": 2,
+      "resolved_line": 0,
+      "status": "rejected",
+      "reasons": [
+        "Line 4 is out of bounds (file has 2 lines)."
+      ]
+    }
+  ],
+  "paired_tests_n26": {
+    "D11_vs_C_fp_reduction": {
+      "n_nonzero": 15,
+      "pos": 15,
+      "neg": 0,
+      "ties": 11,
+      "exact_two_sided_p": 6.1e-05
+    },
+    "D11_vs_A_fp_reduction": {
+      "n_nonzero": 17,
+      "pos": 14,
+      "neg": 3,
+      "ties": 9,
+      "exact_two_sided_p": 0.012726
+    },
+    "D11_vs_C_tp_loss": {
+      "n_nonzero": 5,
+      "pos": 5,
+      "neg": 0,
+      "ties": 21,
+      "exact_two_sided_p": 0.0625
+    },
+    "D11_vs_D1_fp_improvement": {
+      "n_nonzero": 1,
+      "pos": 1,
+      "neg": 0,
+      "ties": 25,
+      "exact_two_sided_p": 1.0
+    },
+    "D11_vs_D1_tp_improvement": {
+      "n_nonzero": 1,
+      "pos": 1,
+      "neg": 0,
+      "ties": 25,
+      "exact_two_sided_p": 1.0
+    }
+  },
+  "per_category_recall": {
+    "command_injection": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab_v1_1": 0.6
+    },
+    "cryptographic_weakness": {
+      "A_qwen_only": 0.0,
+      "C_conventional_collab": 0.0,
+      "D_evidence_collab_v1_1": 0.0
+    },
+    "hardcoded_secret": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab_v1_1": 1.0
+    },
+    "idor": {
+      "A_qwen_only": 0.6,
+      "C_conventional_collab": 0.6,
+      "D_evidence_collab_v1_1": 0.6
+    },
+    "insecure_config": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab_v1_1": 1.0
+    },
+    "insecure_deserialization": {
+      "A_qwen_only": 0.0,
+      "C_conventional_collab": 0.0,
+      "D_evidence_collab_v1_1": 0.0
+    },
+    "path_traversal": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab_v1_1": 1.0
+    },
+    "sql_injection": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab_v1_1": 0.6
+    },
+    "ssrf": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab_v1_1": 1.0
+    },
+    "timing_attack": {
+      "A_qwen_only": 0.8,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab_v1_1": 1.0
+    },
+    "xss": {
+      "A_qwen_only": 1.0,
+      "C_conventional_collab": 1.0,
+      "D_evidence_collab_v1_1": 0.9
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340" font-family="Arial, Helvetica, sans-serif">
+  <title>Phase 4 Error Root-Cause Breakdown</title>
+  <rect x="0" y="0" width="820" height="340" fill="#ffffff"/>
+  <text x="410" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Figure 6: Phase 4 Error Root-Cause Breakdown (C_qwen_v2_5, 31 Pooled Errors Across 360 Obs.)</text>
+  <text x="380" y="93" text-anchor="end" font-size="11.5" fill="#111827">Clean-Control FPs — Verifier JS Guard/Callback (2 cases)</text>
+  <rect x="390" y="75" width="204" height="26" rx="4" fill="#dc2626"/>
+  <text x="602" y="93" font-size="11.5" font-weight="bold" fill="#111827">6 obs.</text>
+  <text x="380" y="141" text-anchor="end" font-size="11.5" fill="#111827">False Negatives — Verifier JS AST Gaps (2 cases)</text>
+  <rect x="390" y="123" width="204" height="26" rx="4" fill="#d97706"/>
+  <text x="602" y="141" font-size="11.5" font-weight="bold" fill="#111827">6 obs.</text>
+  <text x="380" y="189" text-anchor="end" font-size="11.5" fill="#111827">False Negatives — Verifier Missing Bandit Rules (3 cases)</text>
+  <rect x="390" y="171" width="306" height="26" rx="4" fill="#f59e0b"/>
+  <text x="704" y="189" font-size="11.5" font-weight="bold" fill="#111827">9 obs.</text>
+  <text x="380" y="237" text-anchor="end" font-size="11.5" fill="#111827">False Negatives — Model Recall Omissions (3 cases)</text>
+  <rect x="390" y="219" width="306" height="26" rx="4" fill="#2563eb"/>
+  <text x="704" y="237" font-size="11.5" font-weight="bold" fill="#111827">9 obs.</text>
+  <text x="380" y="285" text-anchor="end" font-size="11.5" fill="#111827">False Negatives — Mixed Model + Verifier (1 case, Trial 3)</text>
+  <rect x="390" y="267" width="34" height="26" rx="4" fill="#7c3aed"/>
+  <text x="432" y="285" font-size="11.5" font-weight="bold" fill="#111827">1 obs.</text>
+</svg>

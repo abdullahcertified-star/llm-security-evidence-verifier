@@ -1,0 +1,345 @@
+{
+  "peak_vram_mb": 4396.0,
+  "configs": {
+    "A_qwen_only": {
+      "precision": {
+        "mean": 0.2787,
+        "std": 0.0341,
+        "ci95_low": 0.194,
+        "ci95_high": 0.3633
+      },
+      "recall": {
+        "mean": 0.4167,
+        "std": 0.0361,
+        "ci95_low": 0.327,
+        "ci95_high": 0.5063
+      },
+      "f1": {
+        "mean": 0.3339,
+        "std": 0.036,
+        "ci95_low": 0.2446,
+        "ci95_high": 0.4232
+      },
+      "clean_case_fpr": {
+        "mean": 0.9583,
+        "std": 0.0722,
+        "ci95_low": 0.779,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.5833,
+        "std": 0.0361,
+        "ci95_low": 0.4937,
+        "ci95_high": 0.673
+      },
+      "avg_latency_sec": {
+        "mean": 41.8387,
+        "std": 0.1346,
+        "ci95_low": 41.5044,
+        "ci95_high": 42.1729
+      },
+      "avg_vuln_extra_fp_per_trial": 5.67,
+      "avg_total_tokens_per_trial": 21224
+    },
+    "B_conventional_collab": {
+      "precision": {
+        "mean": 0.2909,
+        "std": 0.0368,
+        "ci95_low": 0.1994,
+        "ci95_high": 0.3824
+      },
+      "recall": {
+        "mean": 0.5625,
+        "std": 0.0625,
+        "ci95_low": 0.4072,
+        "ci95_high": 0.7178
+      },
+      "f1": {
+        "mean": 0.3833,
+        "std": 0.0457,
+        "ci95_low": 0.2699,
+        "ci95_high": 0.4967
+      },
+      "clean_case_fpr": {
+        "mean": 0.9583,
+        "std": 0.0722,
+        "ci95_low": 0.779,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.4375,
+        "std": 0.0625,
+        "ci95_low": 0.2822,
+        "ci95_high": 0.5928
+      },
+      "avg_latency_sec": {
+        "mean": 81.456,
+        "std": 2.1841,
+        "ci95_low": 76.0299,
+        "ci95_high": 86.8821
+      },
+      "avg_vuln_extra_fp_per_trial": 8.33,
+      "avg_total_tokens_per_trial": 42814
+    },
+    "C_evidence_v1_1": {
+      "precision": {
+        "mean": 0.399,
+        "std": 0.0888,
+        "ci95_low": 0.1784,
+        "ci95_high": 0.6196
+      },
+      "recall": {
+        "mean": 0.2708,
+        "std": 0.0361,
+        "ci95_low": 0.1812,
+        "ci95_high": 0.3605
+      },
+      "f1": {
+        "mean": 0.3222,
+        "std": 0.0543,
+        "ci95_low": 0.1873,
+        "ci95_high": 0.4571
+      },
+      "clean_case_fpr": {
+        "mean": 0.2083,
+        "std": 0.0722,
+        "ci95_low": 0.029,
+        "ci95_high": 0.3876
+      },
+      "fnr": {
+        "mean": 0.7292,
+        "std": 0.0361,
+        "ci95_low": 0.6395,
+        "ci95_high": 0.8188
+      },
+      "avg_latency_sec": {
+        "mean": 81.615,
+        "std": 2.2152,
+        "ci95_low": 76.1116,
+        "ci95_high": 87.1184
+      },
+      "avg_vuln_extra_fp_per_trial": 3.67,
+      "avg_total_tokens_per_trial": 42814
+    },
+    "D_evidence_v2": {
+      "precision": {
+        "mean": 0.8381,
+        "std": 0.1466,
+        "ci95_low": 0.4739,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.375,
+        "std": 0.1083,
+        "ci95_low": 0.1061,
+        "ci95_high": 0.6439
+      },
+      "f1": {
+        "mean": 0.5088,
+        "std": 0.0946,
+        "ci95_low": 0.2738,
+        "ci95_high": 0.7438
+      },
+      "clean_case_fpr": {
+        "mean": 0.0833,
+        "std": 0.0722,
+        "ci95_low": 0.0,
+        "ci95_high": 0.2626
+      },
+      "fnr": {
+        "mean": 0.625,
+        "std": 0.1083,
+        "ci95_low": 0.3561,
+        "ci95_high": 0.8939
+      },
+      "avg_latency_sec": {
+        "mean": 81.5333,
+        "std": 2.2034,
+        "ci95_low": 76.0594,
+        "ci95_high": 87.0073
+      },
+      "avg_vuln_extra_fp_per_trial": 0.67,
+      "avg_total_tokens_per_trial": 42814
+    }
+  },
+  "per_language": {
+    "A_qwen_only": {
+      "python": {
+        "precision": 0.2571,
+        "recall": 0.375,
+        "clean_case_fpr": 0.9167
+      },
+      "javascript": {
+        "precision": 0.2973,
+        "recall": 0.4583,
+        "clean_case_fpr": 1.0
+      }
+    },
+    "B_conventional_collab": {
+      "python": {
+        "precision": 0.25,
+        "recall": 0.4583,
+        "clean_case_fpr": 0.9167
+      },
+      "javascript": {
+        "precision": 0.3265,
+        "recall": 0.6667,
+        "clean_case_fpr": 1.0
+      }
+    },
+    "C_evidence_v1_1": {
+      "python": {
+        "precision": 0.3548,
+        "recall": 0.4583,
+        "clean_case_fpr": 0.4167
+      },
+      "javascript": {
+        "precision": 1.0,
+        "recall": 0.0833,
+        "clean_case_fpr": 0.0
+      }
+    },
+    "D_evidence_v2": {
+      "python": {
+        "precision": 0.8462,
+        "recall": 0.4583,
+        "clean_case_fpr": 0.1667
+      },
+      "javascript": {
+        "precision": 0.7778,
+        "recall": 0.2917,
+        "clean_case_fpr": 0.0
+      }
+    }
+  },
+  "per_category_recall": {
+    "code_injection": {
+      "A_qwen_only": 1.0,
+      "B_conventional_collab": 1.0,
+      "C_evidence_v1_1": 1.0,
+      "D_evidence_v2": 1.0
+    },
+    "command_injection": {
+      "A_qwen_only": 1.0,
+      "B_conventional_collab": 1.0,
+      "C_evidence_v1_1": 0.5,
+      "D_evidence_v2": 0.5
+    },
+    "cryptographic_weakness": {
+      "A_qwen_only": 0.0,
+      "B_conventional_collab": 0.0,
+      "C_evidence_v1_1": 0.0,
+      "D_evidence_v2": 0.0
+    },
+    "insecure_config": {
+      "A_qwen_only": 0.3333,
+      "B_conventional_collab": 0.3333,
+      "C_evidence_v1_1": 0.0,
+      "D_evidence_v2": 0.0
+    },
+    "insecure_deserialization": {
+      "A_qwen_only": 0.6667,
+      "B_conventional_collab": 0.6667,
+      "C_evidence_v1_1": 0.6667,
+      "D_evidence_v2": 0.6667
+    },
+    "path_traversal": {
+      "A_qwen_only": 1.0,
+      "B_conventional_collab": 1.0,
+      "C_evidence_v1_1": 0.0,
+      "D_evidence_v2": 0.0
+    },
+    "prototype_pollution": {
+      "A_qwen_only": 0.0,
+      "B_conventional_collab": 1.0,
+      "C_evidence_v1_1": 0.0,
+      "D_evidence_v2": 1.0
+    },
+    "redos": {
+      "A_qwen_only": 0.0,
+      "B_conventional_collab": 0.3333,
+      "C_evidence_v1_1": 0.0,
+      "D_evidence_v2": 0.3333
+    },
+    "sql_injection": {
+      "A_qwen_only": 0.1111,
+      "B_conventional_collab": 0.3333,
+      "C_evidence_v1_1": 0.3333,
+      "D_evidence_v2": 0.1111
+    },
+    "ssrf": {
+      "A_qwen_only": 0.3333,
+      "B_conventional_collab": 0.6667,
+      "C_evidence_v1_1": 0.6667,
+      "D_evidence_v2": 0.6667
+    },
+    "xml_vulnerability": {
+      "A_qwen_only": 0.0,
+      "B_conventional_collab": 0.0,
+      "C_evidence_v1_1": 0.0,
+      "D_evidence_v2": 0.0
+    },
+    "xss": {
+      "A_qwen_only": 1.0,
+      "B_conventional_collab": 1.0,
+      "C_evidence_v1_1": 0.0,
+      "D_evidence_v2": 1.0
+    }
+  },
+  "verifier_induced_fns": {
+    "C_evidence_v1_1": [
+      {
+        "case_id": "p21_js_01_dangerous_spawn_shell",
+        "category": "command_injection",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "p21_js_02_path_traversal_real1",
+        "category": "path_traversal",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "p21_js_03_prototype_pollution",
+        "category": "prototype_pollution",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "p21_js_07_script_tag_xss",
+        "category": "xss",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "p21_js_04_non_literal_regexp",
+        "category": "redos",
+        "dropped_trials_out_of_3": 1
+      },
+      {
+        "case_id": "p21_js_05_insecure_websocket",
+        "category": "insecure_config",
+        "dropped_trials_out_of_3": 1
+      }
+    ],
+    "D_evidence_v2": [
+      {
+        "case_id": "p21_js_01_dangerous_spawn_shell",
+        "category": "command_injection",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "p21_js_02_path_traversal_real1",
+        "category": "path_traversal",
+        "dropped_trials_out_of_3": 3
+      },
+      {
+        "case_id": "p21_js_08_postgres_sqli",
+        "category": "sql_injection",
+        "dropped_trials_out_of_3": 2
+      },
+      {
+        "case_id": "p21_js_05_insecure_websocket",
+        "category": "insecure_config",
+        "dropped_trials_out_of_3": 1
+      }
+    ]
+  }
+}

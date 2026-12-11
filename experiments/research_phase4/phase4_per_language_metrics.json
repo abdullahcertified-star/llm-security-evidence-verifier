@@ -1,0 +1,38 @@
+{
+  "A_qwen_only": {
+    "python": {
+      "precision": 0.5581,
+      "recall": 0.8889,
+      "clean_case_fpr": 0.9028
+    },
+    "javascript": {
+      "precision": 0.5922,
+      "recall": 0.9815,
+      "clean_case_fpr": 0.9306
+    }
+  },
+  "B_conventional_collab": {
+    "python": {
+      "precision": 0.5187,
+      "recall": 0.8981,
+      "clean_case_fpr": 0.9444
+    },
+    "javascript": {
+      "precision": 0.551,
+      "recall": 1.0,
+      "clean_case_fpr": 0.9722
+    }
+  },
+  "C_qwen_v2_5": {
+    "python": {
+      "precision": 0.9889,
+      "recall": 0.8241,
+      "clean_case_fpr": 0.0
+    },
+    "javascript": {
+      "precision": 0.9444,
+      "recall": 0.9444,
+      "clean_case_fpr": 0.0833
+    }
+  }
+}

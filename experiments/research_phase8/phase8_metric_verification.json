@@ -1,0 +1,341 @@
+{
+  "sources": {
+    "phase3_manifest": {
+      "total": 40,
+      "langs": {
+        "python": 20,
+        "javascript": 20
+      },
+      "vuln": 24,
+      "clean": 16
+    },
+    "phase4_manifest": {
+      "total": 120,
+      "langs": {
+        "python": 60,
+        "javascript": 60
+      },
+      "vuln": 72,
+      "clean": 48
+    }
+  },
+  "phase3": {
+    "A_qwen_only": {
+      "unrounded_trial_mean": {
+        "precision": 0.5503,
+        "precision_std": 0.0239,
+        "recall": 0.9306,
+        "recall_std": 0.0241,
+        "f1": 0.6911,
+        "f1_std": 0.0127,
+        "clean_fpr": 0.8958,
+        "clean_fpr_std": 0.0955,
+        "fnr": 0.0694
+      },
+      "pooled": {
+        "tp": 67,
+        "fp": 55,
+        "fn": 5,
+        "tn": 5,
+        "precision": 0.5492,
+        "recall": 0.9306
+      },
+      "case_wilson_95": {
+        "recall": [
+          0.9167,
+          0.7415,
+          0.9768
+        ],
+        "clean_any_fp": [
+          1.0,
+          0.8064,
+          1.0
+        ]
+      },
+      "exact_3trial_consistency": 32
+    },
+    "B_conventional_collab": {
+      "unrounded_trial_mean": {
+        "precision": 0.4831,
+        "precision_std": 0.0259,
+        "recall": 0.9444,
+        "recall_std": 0.0241,
+        "f1": 0.639,
+        "f1_std": 0.0243,
+        "clean_fpr": 0.9375,
+        "clean_fpr_std": 0.0625,
+        "fnr": 0.0556
+      },
+      "pooled": {
+        "tp": 68,
+        "fp": 73,
+        "fn": 4,
+        "tn": 3,
+        "precision": 0.4823,
+        "recall": 0.9444
+      },
+      "case_wilson_95": {
+        "recall": [
+          0.9583,
+          0.7976,
+          0.9926
+        ],
+        "clean_any_fp": [
+          1.0,
+          0.8064,
+          1.0
+        ]
+      },
+      "exact_3trial_consistency": 26
+    },
+    "C_evidence_v2_4": {
+      "unrounded_trial_mean": {
+        "precision": 0.9235,
+        "precision_std": 0.025,
+        "recall": 0.8333,
+        "recall_std": 0.0,
+        "f1": 0.876,
+        "f1_std": 0.0112,
+        "clean_fpr": 0.0,
+        "clean_fpr_std": 0.0,
+        "fnr": 0.1667
+      },
+      "pooled": {
+        "tp": 60,
+        "fp": 5,
+        "fn": 12,
+        "tn": 48,
+        "precision": 0.9231,
+        "recall": 0.8333
+      },
+      "case_wilson_95": {
+        "recall": [
+          0.8333,
+          0.6415,
+          0.9332
+        ],
+        "clean_any_fp": [
+          0.0,
+          0.0,
+          0.1936
+        ]
+      },
+      "exact_3trial_consistency": 39
+    },
+    "D_evidence_v2_5": {
+      "unrounded_trial_mean": {
+        "precision": 0.9269,
+        "precision_std": 0.024,
+        "recall": 0.875,
+        "recall_std": 0.0,
+        "f1": 0.9001,
+        "f1_std": 0.0112,
+        "clean_fpr": 0.0,
+        "clean_fpr_std": 0.0,
+        "fnr": 0.125
+      },
+      "pooled": {
+        "tp": 63,
+        "fp": 5,
+        "fn": 9,
+        "tn": 48,
+        "precision": 0.9265,
+        "recall": 0.875
+      },
+      "case_wilson_95": {
+        "recall": [
+          0.875,
+          0.69,
+          0.9566
+        ],
+        "clean_any_fp": [
+          0.0,
+          0.0,
+          0.1936
+        ]
+      },
+      "exact_3trial_consistency": 39
+    }
+  },
+  "phase4": {
+    "A_qwen_only": {
+      "unrounded_trial_mean": {
+        "precision": 0.5755,
+        "precision_std": 0.0036,
+        "recall": 0.9352,
+        "recall_std": 0.008,
+        "f1": 0.7125,
+        "f1_std": 0.0004,
+        "clean_fpr": 0.9167,
+        "clean_fpr_std": 0.0,
+        "fnr": 0.0648
+      },
+      "pooled": {
+        "tp": 202,
+        "fp": 149,
+        "fn": 14,
+        "tn": 12,
+        "precision": 0.5755,
+        "recall": 0.9352
+      },
+      "case_wilson_95": {
+        "recall": [
+          0.9444,
+          0.8657,
+          0.9782
+        ],
+        "clean_any_fp": [
+          1.0,
+          0.9259,
+          1.0
+        ]
+      },
+      "exact_3trial_consistency": 98
+    },
+    "B_conventional_collab": {
+      "unrounded_trial_mean": {
+        "precision": 0.5355,
+        "precision_std": 0.0114,
+        "recall": 0.9491,
+        "recall_std": 0.008,
+        "f1": 0.6846,
+        "f1_std": 0.0081,
+        "clean_fpr": 0.9583,
+        "clean_fpr_std": 0.0208,
+        "fnr": 0.0509
+      },
+      "pooled": {
+        "tp": 205,
+        "fp": 178,
+        "fn": 11,
+        "tn": 6,
+        "precision": 0.5352,
+        "recall": 0.9491
+      },
+      "case_wilson_95": {
+        "recall": [
+          0.9583,
+          0.8845,
+          0.9857
+        ],
+        "clean_any_fp": [
+          1.0,
+          0.9259,
+          1.0
+        ]
+      },
+      "exact_3trial_consistency": 87
+    },
+    "C_qwen_v2_5": {
+      "unrounded_trial_mean": {
+        "precision": 0.9646,
+        "precision_std": 0.0087,
+        "recall": 0.8843,
+        "recall_std": 0.008,
+        "f1": 0.9227,
+        "f1_std": 0.0084,
+        "clean_fpr": 0.0417,
+        "clean_fpr_std": 0.0,
+        "fnr": 0.1157
+      },
+      "pooled": {
+        "tp": 191,
+        "fp": 7,
+        "fn": 25,
+        "tn": 138,
+        "precision": 0.9646,
+        "recall": 0.8843
+      },
+      "case_wilson_95": {
+        "recall": [
+          0.8889,
+          0.7958,
+          0.9426
+        ],
+        "clean_any_fp": [
+          0.0417,
+          0.0115,
+          0.1398
+        ]
+      },
+      "exact_3trial_consistency": 119
+    }
+  },
+  "phase4_ablation": {
+    "V2_5_full": {
+      "precision": 0.9646,
+      "recall": 0.8843,
+      "f1": 0.9227,
+      "clean_fpr": 0.0417
+    },
+    "V2_5_ast_only": {
+      "precision": 0.962,
+      "recall": 0.8194,
+      "f1": 0.885,
+      "clean_fpr": 0.0417
+    },
+    "V2_5_bandit_only": {
+      "precision": 0.9155,
+      "recall": 0.3009,
+      "f1": 0.4529,
+      "clean_fpr": 0.0417
+    },
+    "V2_5_no_source_to_sink": {
+      "precision": 0.9611,
+      "recall": 0.8009,
+      "f1": 0.8737,
+      "clean_fpr": 0.0417
+    },
+    "V2_5_no_evidence_fallback": {
+      "precision": 0.9646,
+      "recall": 0.8843,
+      "f1": 0.9227,
+      "clean_fpr": 0.0417
+    }
+  },
+  "svg_audit": {
+    "fig1_architecture_workflow.svg": {
+      "bytes": 4029,
+      "valid_xml": true
+    },
+    "fig2_phase_progression.svg": {
+      "bytes": 3656,
+      "valid_xml": true
+    },
+    "fig3_p3_vs_p4_performance.svg": {
+      "bytes": 6802,
+      "valid_xml": true
+    },
+    "fig4_precision_recall_tradeoff.svg": {
+      "bytes": 4174,
+      "valid_xml": true
+    },
+    "fig5_p4_subgroup_performance.svg": {
+      "bytes": 5297,
+      "valid_xml": true
+    },
+    "fig6_p4_error_breakdown.svg": {
+      "bytes": 1924,
+      "valid_xml": true
+    },
+    "fig7_ablation_results.svg": {
+      "bytes": 6053,
+      "valid_xml": true
+    }
+  },
+  "git_integrity": {
+    "protected_changed": [],
+    "git_status": [
+      " M paper/figures/fig7_ablation_results.svg",
+      " M paper/manuscript.md",
+      " M paper/references.bib",
+      " M paper/scripts/generate_figures_and_tables.py",
+      " M paper/tables/table2_main_results.csv",
+      " M paper/tables/table2_main_results.md",
+      " M paper/tables/table5_ablation_study.csv",
+      " M paper/tables/table5_ablation_study.md",
+      "?? experiments/research_phase6/",
+      "?? experiments/research_phase7/"
+    ]
+  }
+}

@@ -1,0 +1,7391 @@
+{
+  "experiment": "Research Phase 1: Evidence-Based Multi-Agent Cybersecurity Evaluation",
+  "peak_vram_mb": 4703.4,
+  "ram_used_mb": 11769.7,
+  "bandit_eval_findings": 15,
+  "trials": {
+    "A_qwen_only": [
+      {
+        "trial": 1,
+        "seed": 42,
+        "summary": {
+          "tp": 12,
+          "fp": 16,
+          "fn": 4,
+          "tn": 1,
+          "precision": 0.4286,
+          "recall": 0.75,
+          "f1": 0.5455,
+          "fpr": 0.9412,
+          "fnr": 0.25,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 20.705,
+          "total_tokens": 18908,
+          "total_tool_calls": 26
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.1377693000004,
+            "tokens": 715,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.829355800000485,
+            "tokens": 669,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.492378400000234,
+            "tokens": 714,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.9889548000001,
+            "tokens": 663,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.83607800000027,
+            "tokens": 745,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.36254700000063,
+            "tokens": 734,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.829504199999974,
+            "tokens": 726,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "sql_injection"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 28.887177900000097,
+            "tokens": 877,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.002985200000694,
+            "tokens": 725,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 21.011423200000536,
+            "tokens": 708,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 22.18012859999999,
+            "tokens": 735,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 26.358803799999805,
+            "tokens": 822,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "arbitrary_code_execution"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 20.073564400000578,
+            "tokens": 705,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 17.11596069999996,
+            "tokens": 637,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.764891600000738,
+            "tokens": 696,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.4002559999999,
+            "tokens": 649,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.907940699999926,
+            "tokens": 686,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 28.309898100000282,
+            "tokens": 873,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.22929589999967,
+            "tokens": 750,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.452296199999182,
+            "tokens": 786,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.50621880000017,
+            "tokens": 728,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.0537475000001,
+            "tokens": 756,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 8.226476599999842,
+            "tokens": 481,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.6811172000007,
+            "tokens": 711,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 28.930806200000006,
+            "tokens": 865,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.76617299999998,
+            "tokens": 752,
+            "tool_calls": 1
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "seed": 43,
+        "summary": {
+          "tp": 12,
+          "fp": 20,
+          "fn": 4,
+          "tn": 1,
+          "precision": 0.375,
+          "recall": 0.75,
+          "f1": 0.5,
+          "fpr": 0.9524,
+          "fnr": 0.25,
+          "completion_rate": 0.9615,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 20.77,
+          "total_tokens": 18582,
+          "total_tool_calls": 26
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.472684200000003,
+            "tokens": 720,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.601963299999625,
+            "tokens": 691,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.10672760000034,
+            "tokens": 685,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 15.967429100000118,
+            "tokens": 668,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.24030649999986,
+            "tokens": 695,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.065297099999952,
+            "tokens": 672,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.12196579999909,
+            "tokens": 711,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "sql_injection"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 27.336725499999375,
+            "tokens": 890,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.53317320000133,
+            "tokens": 733,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 19.143503299999793,
+            "tokens": 710,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 17.42813070000011,
+            "tokens": 685,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.000904900000023,
+            "tokens": 776,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 18.52359190000061,
+            "tokens": 711,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 17.432846199999403,
+            "tokens": 644,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 27.236310899999808,
+            "tokens": 823,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.175219799999468,
+            "tokens": 644,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.440303499999573,
+            "tokens": 679,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 26.7313821000007,
+            "tokens": 844,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 24.450355500001024,
+            "tokens": 803,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 24.68548659999942,
+            "tokens": 822,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": false,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 21.6623084999992,
+            "tokens": 0,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 31.27659289999974,
+            "tokens": 918,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "secure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.099563900001158,
+            "tokens": 629,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 26.62694929999998,
+            "tokens": 834,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 24.838868799999545,
+            "tokens": 792,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.808484700000918,
+            "tokens": 803,
+            "tool_calls": 1
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "seed": 44,
+        "summary": {
+          "tp": 12,
+          "fp": 17,
+          "fn": 4,
+          "tn": 0,
+          "precision": 0.4138,
+          "recall": 0.75,
+          "f1": 0.5333,
+          "fpr": 1.0,
+          "fnr": 0.25,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 20.004,
+          "total_tokens": 18763,
+          "total_tool_calls": 26
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.86730659999921,
+            "tokens": 703,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.60408219999954,
+            "tokens": 674,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.049123799999506,
+            "tokens": 739,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.344664800000828,
+            "tokens": 674,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.19342460000007,
+            "tokens": 765,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.734168099999806,
+            "tokens": 708,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.29955719999998,
+            "tokens": 738,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.00153610000052,
+            "tokens": 752,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.007290600000488,
+            "tokens": 727,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 20.638517100000172,
+            "tokens": 707,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 21.164742499999193,
+            "tokens": 722,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 25.205863500001215,
+            "tokens": 809,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 18.186453500000425,
+            "tokens": 677,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 17.082726000000548,
+            "tokens": 643,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.897542099999555,
+            "tokens": 665,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.331999899999573,
+            "tokens": 650,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 25.146395100000518,
+            "tokens": 820,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.581473300000653,
+            "tokens": 676,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.861051199999565,
+            "tokens": 768,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.429985700000543,
+            "tokens": 773,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.2609838999997,
+            "tokens": 737,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 26.47316839999985,
+            "tokens": 840,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 14.262802200000806,
+            "tokens": 591,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.381912900000316,
+            "tokens": 731,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "logic_error"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.79386919999888,
+            "tokens": 725,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.313533599999573,
+            "tokens": 749,
+            "tool_calls": 1
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "seed": 45,
+        "summary": {
+          "tp": 10,
+          "fp": 17,
+          "fn": 6,
+          "tn": 1,
+          "precision": 0.3704,
+          "recall": 0.625,
+          "f1": 0.4651,
+          "fpr": 0.9444,
+          "fnr": 0.375,
+          "completion_rate": 0.9615,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 20.908,
+          "total_tokens": 18358,
+          "total_tool_calls": 26
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.401594299999488,
+            "tokens": 704,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.50295730000107,
+            "tokens": 750,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.848235900000873,
+            "tokens": 757,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.59780590000082,
+            "tokens": 666,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.0512233999998,
+            "tokens": 734,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.79228729999886,
+            "tokens": 710,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 28.149031199998717,
+            "tokens": 878,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 19.826269900000625,
+            "tokens": 731,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.638796100000036,
+            "tokens": 722,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 18.569060899999386,
+            "tokens": 671,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 18.323530399999072,
+            "tokens": 705,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "input_validation",
+              "insecure_config"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 33.2387920000001,
+            "tokens": 984,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 17.081525100000363,
+            "tokens": 658,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 17.074105699999564,
+            "tokens": 642,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 27.5103952999998,
+            "tokens": 835,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 14.990864099998362,
+            "tokens": 626,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.813932200000636,
+            "tokens": 708,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.9826692000006,
+            "tokens": 700,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.90679839999939,
+            "tokens": 802,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": false,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 29.67350989999977,
+            "tokens": 0,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.94209099999898,
+            "tokens": 713,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.26009900000099,
+            "tokens": 748,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 15.723823200001789,
+            "tokens": 616,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.97063850000086,
+            "tokens": 741,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.137523000001238,
+            "tokens": 769,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.589294600000358,
+            "tokens": 788,
+            "tool_calls": 1
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "seed": 46,
+        "summary": {
+          "tp": 11,
+          "fp": 16,
+          "fn": 5,
+          "tn": 0,
+          "precision": 0.4074,
+          "recall": 0.6875,
+          "f1": 0.5116,
+          "fpr": 1.0,
+          "fnr": 0.3125,
+          "completion_rate": 0.9615,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 20.109,
+          "total_tokens": 18019,
+          "total_tool_calls": 26
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.66622070000085,
+            "tokens": 729,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.647818900000857,
+            "tokens": 685,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.585317099999884,
+            "tokens": 736,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.488870099999986,
+            "tokens": 665,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.636154499999975,
+            "tokens": 728,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.868966800000635,
+            "tokens": 709,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.093475800000306,
+            "tokens": 700,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": false,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "idor"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 29.157974300000205,
+            "tokens": 0,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.47766540000157,
+            "tokens": 736,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 16.438263599999118,
+            "tokens": 666,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 18.851390199999514,
+            "tokens": 714,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 24.00669160000143,
+            "tokens": 789,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 17.943372300000192,
+            "tokens": 675,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 18.79268100000081,
+            "tokens": 672,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 24.30054999999993,
+            "tokens": 778,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 15.484460100000433,
+            "tokens": 634,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal",
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.91246339999998,
+            "tokens": 799,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 17.40042910000011,
+            "tokens": 689,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 24.565395499999795,
+            "tokens": 814,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.849534200000562,
+            "tokens": 797,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.829945899999075,
+            "tokens": 798,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.231131200000164,
+            "tokens": 747,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 15.618456900001547,
+            "tokens": 615,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.336371900000813,
+            "tokens": 712,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.17799659999946,
+            "tokens": 699,
+            "tool_calls": 1
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.464930399999503,
+            "tokens": 733,
+            "tool_calls": 1
+          }
+        ]
+      }
+    ],
+    "C_conventional_collab": [
+      {
+        "trial": 1,
+        "seed": 42,
+        "summary": {
+          "tp": 12,
+          "fp": 24,
+          "fn": 4,
+          "tn": 0,
+          "precision": 0.3333,
+          "recall": 0.75,
+          "f1": 0.4615,
+          "fpr": 1.0,
+          "fnr": 0.25,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 40.525,
+          "total_tokens": 36910,
+          "total_tool_calls": 52
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 37.39037999999982,
+            "tokens": 1421,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 33.67856650000067,
+            "tokens": 1346,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 41.157455700000355,
+            "tokens": 1442,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.4378657999996,
+            "tokens": 1352,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 41.21254169999975,
+            "tokens": 1459,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.99247270000069,
+            "tokens": 1344,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 39.48925560000043,
+            "tokens": 1456,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "sql_injection"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.085927600000105,
+            "tokens": 1636,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 40.41691810000157,
+            "tokens": 1462,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 39.66229110000131,
+            "tokens": 1384,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "randomness_weakness"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 45.26567029999933,
+            "tokens": 1497,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 45.77664529999947,
+            "tokens": 1538,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "arbitrary_code_execution",
+              "deserialization_injection"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 40.560321300000396,
+            "tokens": 1430,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "code_injection",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 32.45042590000048,
+            "tokens": 1258,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf",
+              "xss"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 41.066873900000246,
+            "tokens": 1432,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 33.956982400000015,
+            "tokens": 1332,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 39.03550610000002,
+            "tokens": 1436,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.388843599999745,
+            "tokens": 1525,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.53866359999938,
+            "tokens": 750,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.883814099999654,
+            "tokens": 1579,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 41.937028100000134,
+            "tokens": 1527,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.09962630000064,
+            "tokens": 1485,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "secure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 24.44255069999963,
+            "tokens": 1106,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 48.35032170000068,
+            "tokens": 1594,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.5538448999996,
+            "tokens": 1615,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 40.819621099999495,
+            "tokens": 1504,
+            "tool_calls": 2
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "seed": 43,
+        "summary": {
+          "tp": 12,
+          "fp": 25,
+          "fn": 4,
+          "tn": 0,
+          "precision": 0.3243,
+          "recall": 0.75,
+          "f1": 0.4528,
+          "fpr": 1.0,
+          "fnr": 0.25,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 39.905,
+          "total_tokens": 36801,
+          "total_tool_calls": 52
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 33.01229560000047,
+            "tokens": 1417,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 31.253968500000155,
+            "tokens": 1366,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.6302596000005,
+            "tokens": 1389,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 29.765432900000633,
+            "tokens": 1310,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.91869729999962,
+            "tokens": 1411,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 31.644698800000697,
+            "tokens": 1319,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 35.17334889999802,
+            "tokens": 1451,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "sql_injection"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.02904969999872,
+            "tokens": 890,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.15604750000057,
+            "tokens": 1463,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 35.970771799999056,
+            "tokens": 1394,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 35.88693020000028,
+            "tokens": 1400,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.82610410000052,
+            "tokens": 1680,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "xss"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 35.58175190000111,
+            "tokens": 1410,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 35.87781609999911,
+            "tokens": 1318,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.81244709999919,
+            "tokens": 1475,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.862277899997935,
+            "tokens": 1378,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "resource_leak",
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.607648499999414,
+            "tokens": 1510,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.69103539999924,
+            "tokens": 1671,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.151946800002406,
+            "tokens": 1580,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.620994099999734,
+            "tokens": 1475,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 40.89357849999942,
+            "tokens": 742,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.387875899999926,
+            "tokens": 1650,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "secure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.69551830000091,
+            "tokens": 1284,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 55.54572560000088,
+            "tokens": 1718,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 46.36327329999949,
+            "tokens": 1540,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.17647810000199,
+            "tokens": 1560,
+            "tool_calls": 2
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "seed": 44,
+        "summary": {
+          "tp": 12,
+          "fp": 24,
+          "fn": 4,
+          "tn": 0,
+          "precision": 0.3333,
+          "recall": 0.75,
+          "f1": 0.4615,
+          "fpr": 1.0,
+          "fnr": 0.25,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 40.63,
+          "total_tokens": 38124,
+          "total_tool_calls": 52
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.23844730000019,
+            "tokens": 1387,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.3444872,
+            "tokens": 1347,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.39430390000052,
+            "tokens": 1494,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 37.51290490000065,
+            "tokens": 1373,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 46.90043090000108,
+            "tokens": 1550,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 38.18535919999886,
+            "tokens": 1405,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.66471079999974,
+            "tokens": 1536,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "input_validation"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.19805140000062,
+            "tokens": 1676,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 38.29311390000112,
+            "tokens": 1434,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 42.94096179999906,
+            "tokens": 1458,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 43.76354509999874,
+            "tokens": 1483,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.481066700001975,
+            "tokens": 1579,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 47.144129900001644,
+            "tokens": 1555,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 32.885002500001065,
+            "tokens": 1275,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.06693279999854,
+            "tokens": 1471,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.070863500000996,
+            "tokens": 1338,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "path_traversal",
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 49.363211600000795,
+            "tokens": 1630,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.05588700000044,
+            "tokens": 1409,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 35.54168899999968,
+            "tokens": 1398,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.158576300002096,
+            "tokens": 1581,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "insecure_config",
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.15044659999876,
+            "tokens": 1639,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 48.7265754,
+            "tokens": 1615,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.656482200001847,
+            "tokens": 1056,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 38.67064010000104,
+            "tokens": 1469,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "logic_error"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.009186299997964,
+            "tokens": 1399,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 39.97068190000027,
+            "tokens": 1567,
+            "tool_calls": 2
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "seed": 45,
+        "summary": {
+          "tp": 11,
+          "fp": 25,
+          "fn": 5,
+          "tn": 1,
+          "precision": 0.3056,
+          "recall": 0.6875,
+          "f1": 0.4231,
+          "fpr": 0.9615,
+          "fnr": 0.3125,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 42.401,
+          "total_tokens": 37300,
+          "total_tool_calls": 52
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.29053759999806,
+            "tokens": 1447,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal",
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 46.022750000001906,
+            "tokens": 1636,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 45.89843420000034,
+            "tokens": 1530,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 35.52569610000137,
+            "tokens": 1352,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.506151699999464,
+            "tokens": 1506,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 41.65455419999853,
+            "tokens": 1468,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 65.7067526999981,
+            "tokens": 1930,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 40.255085799999506,
+            "tokens": 1482,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 37.90226959999927,
+            "tokens": 1428,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 37.314326799998526,
+            "tokens": 1390,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 37.5216505999997,
+            "tokens": 1437,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "input_validation",
+              "insecure_config",
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 52.50513729999875,
+            "tokens": 1733,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 38.3201427999993,
+            "tokens": 1402,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "arbitrary_code_execution",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 34.782843399998455,
+            "tokens": 1308,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.68290809999962,
+            "tokens": 1552,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 32.9429059999984,
+            "tokens": 1316,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 49.39274540000042,
+            "tokens": 708,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.29293300000063,
+            "tokens": 1412,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.78931089999969,
+            "tokens": 1680,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 45.170460500001354,
+            "tokens": 679,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor",
+              "path_traversal",
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 46.65405269999792,
+            "tokens": 1628,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 41.22822400000223,
+            "tokens": 1483,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.13387160000093,
+            "tokens": 1081,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.613734500002465,
+            "tokens": 1591,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.24615050000102,
+            "tokens": 1481,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 48.079236700001275,
+            "tokens": 1640,
+            "tool_calls": 2
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "seed": 46,
+        "summary": {
+          "tp": 11,
+          "fp": 24,
+          "fn": 5,
+          "tn": 0,
+          "precision": 0.3143,
+          "recall": 0.6875,
+          "f1": 0.4314,
+          "fpr": 1.0,
+          "fnr": 0.3125,
+          "completion_rate": 0.9615,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 43.23,
+          "total_tokens": 36318,
+          "total_tool_calls": 52
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 38.64171390000047,
+            "tokens": 1452,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 33.16777069999989,
+            "tokens": 1341,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 41.226556900001015,
+            "tokens": 1450,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 28.513210300001447,
+            "tokens": 1230,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 40.83346630000051,
+            "tokens": 1493,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 31.665555100000347,
+            "tokens": 1360,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.384340800001155,
+            "tokens": 1516,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": false,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "idor"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 88.39918320000106,
+            "tokens": 0,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.888813700001265,
+            "tokens": 1485,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 31.217561699997532,
+            "tokens": 1319,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 39.00409600000057,
+            "tokens": 1464,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 54.75862180000149,
+            "tokens": 1711,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 39.87371870000061,
+            "tokens": 1432,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 36.323755999999776,
+            "tokens": 1334,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 58.64095120000093,
+            "tokens": 1747,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 32.47493410000061,
+            "tokens": 1310,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal",
+              "sql_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.06834499999968,
+            "tokens": 1540,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "resource_handling",
+              "validation_error"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.24370540000018,
+            "tokens": 1658,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 45.14778429999933,
+            "tokens": 1566,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 49.42708660000062,
+            "tokens": 1674,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "path_traversal",
+              "resource_management"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 48.60493359999782,
+            "tokens": 1661,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.14473440000074,
+            "tokens": 1518,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "secure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 29.8702052000026,
+            "tokens": 1218,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 48.655788900001426,
+            "tokens": 1613,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.98322279999957,
+            "tokens": 1493,
+            "tool_calls": 2
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.81460539999898,
+            "tokens": 733,
+            "tool_calls": 2
+          }
+        ]
+      }
+    ],
+    "D_evidence_collab": [
+      {
+        "trial": 1,
+        "seed": 42,
+        "summary": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 6,
+          "tn": 9,
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1": 0.625,
+          "fpr": 0.4,
+          "fnr": 0.375,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 40.532,
+          "total_tokens": 36910,
+          "total_tool_calls": 78
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 37.39239859999998,
+            "tokens": 1421,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 33.679693100000804,
+            "tokens": 1346,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 41.159693000000516,
+            "tokens": 1442,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 36.44092169999931,
+            "tokens": 1352,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 41.21882840000035,
+            "tokens": 1459,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 1,
+            "elapsed": 34.99833040000067,
+            "tokens": 1344,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 39.50034610000057,
+            "tokens": 1456,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 50.09731610000017,
+            "tokens": 1636,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 40.421764800001256,
+            "tokens": 1462,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 39.66570860000138,
+            "tokens": 1384,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret",
+              "randomness_weakness"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 45.271976499999255,
+            "tokens": 1497,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 45.793475299999955,
+            "tokens": 1538,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "arbitrary_code_execution",
+              "deserialization_injection"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 40.56794830000035,
+            "tokens": 1430,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 32.45151480000095,
+            "tokens": 1258,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 41.07784790000096,
+            "tokens": 1432,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 33.965879100000166,
+            "tokens": 1332,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 39.04653580000013,
+            "tokens": 1436,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 43.38985630000025,
+            "tokens": 1525,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 44.54352299999937,
+            "tokens": 750,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 44.89355909999904,
+            "tokens": 1579,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 41.94934869999997,
+            "tokens": 1527,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 42.11049320000075,
+            "tokens": 1485,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 1,
+            "elapsed": 24.44825959999889,
+            "tokens": 1106,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 2,
+            "elapsed": 48.36216490000061,
+            "tokens": 1594,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 1,
+            "elapsed": 50.55935959999988,
+            "tokens": 1615,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 40.82057460000033,
+            "tokens": 1504,
+            "tool_calls": 3
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "seed": 43,
+        "summary": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 6,
+          "tn": 8,
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1": 0.625,
+          "fpr": 0.4286,
+          "fnr": 0.375,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 39.913,
+          "total_tokens": 36801,
+          "total_tool_calls": 78
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 33.01418880000074,
+            "tokens": 1417,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 31.255953200000476,
+            "tokens": 1366,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 34.63127770000028,
+            "tokens": 1389,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 29.768372600000475,
+            "tokens": 1310,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 34.924285500000224,
+            "tokens": 1411,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 31.6553485000004,
+            "tokens": 1319,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 35.17995249999876,
+            "tokens": 1451,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 44.041213499998776,
+            "tokens": 890,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 36.162076600001456,
+            "tokens": 1463,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 35.97411099999954,
+            "tokens": 1394,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 35.893533799999204,
+            "tokens": 1400,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 1,
+            "elapsed": 50.84170810000069,
+            "tokens": 1680,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config",
+              "xss"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 35.58971900000142,
+            "tokens": 1410,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 35.87890239999979,
+            "tokens": 1318,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 43.824110600000495,
+            "tokens": 1475,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 3,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 36.87597769999775,
+            "tokens": 1378,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 1,
+            "elapsed": 43.62336909999976,
+            "tokens": 1510,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 3,
+            "inconclusive_count": 0,
+            "elapsed": 51.69812459999957,
+            "tokens": 1671,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 47.153211400001965,
+            "tokens": 1580,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 36.62701390000075,
+            "tokens": 1475,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 40.899108499999784,
+            "tokens": 742,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 3,
+            "elapsed": 51.404088400000546,
+            "tokens": 1650,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 34.70635670000047,
+            "tokens": 1284,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 4,
+            "elapsed": 55.56659740000032,
+            "tokens": 1718,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 3,
+            "elapsed": 46.3796528999992,
+            "tokens": 1540,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 3,
+            "inconclusive_count": 0,
+            "elapsed": 44.177834500002064,
+            "tokens": 1560,
+            "tool_calls": 3
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "seed": 44,
+        "summary": {
+          "tp": 9,
+          "fp": 5,
+          "fn": 7,
+          "tn": 9,
+          "precision": 0.6429,
+          "recall": 0.5625,
+          "f1": 0.6,
+          "fpr": 0.3571,
+          "fnr": 0.4375,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 40.638,
+          "total_tokens": 38124,
+          "total_tool_calls": 78
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 36.240617499999644,
+            "tokens": 1387,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 34.34650859999965,
+            "tokens": 1347,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 44.39533459999984,
+            "tokens": 1494,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 37.51601280000068,
+            "tokens": 1373,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 46.901452700001755,
+            "tokens": 1550,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 38.195678599999155,
+            "tokens": 1405,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 43.6702449000004,
+            "tokens": 1536,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [
+              "idor"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 51.208954699999595,
+            "tokens": 1676,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 38.29835560000174,
+            "tokens": 1434,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 42.94748469999831,
+            "tokens": 1458,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 43.77046349999728,
+            "tokens": 1483,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 47.49630270000125,
+            "tokens": 1579,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 3,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 47.154624600001625,
+            "tokens": 1555,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 32.88606880000225,
+            "tokens": 1275,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 43.077337499998976,
+            "tokens": 1471,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 34.07945629999995,
+            "tokens": 1338,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 3,
+            "inconclusive_count": 1,
+            "elapsed": 49.38353339999958,
+            "tokens": 1630,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 36.056936799999676,
+            "tokens": 1409,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 35.54803999999967,
+            "tokens": 1398,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 44.169814900002166,
+            "tokens": 1581,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 47.16704379999828,
+            "tokens": 1639,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 3,
+            "elapsed": 48.742174399998476,
+            "tokens": 1615,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 1,
+            "elapsed": 20.662038200001916,
+            "tokens": 1056,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 38.67668050000066,
+            "tokens": 1469,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 34.01937219999854,
+            "tokens": 1399,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 3,
+            "inconclusive_count": 0,
+            "elapsed": 39.972262400000545,
+            "tokens": 1567,
+            "tool_calls": 3
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "seed": 45,
+        "summary": {
+          "tp": 8,
+          "fp": 6,
+          "fn": 8,
+          "tn": 9,
+          "precision": 0.5714,
+          "recall": 0.5,
+          "f1": 0.5333,
+          "fpr": 0.4,
+          "fnr": 0.5,
+          "completion_rate": 1.0,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 42.409,
+          "total_tokens": 37300,
+          "total_tool_calls": 78
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 34.29176439999901,
+            "tokens": 1447,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 46.02505570000176,
+            "tokens": 1636,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 45.90063639999971,
+            "tokens": 1530,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 35.52898540000024,
+            "tokens": 1352,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 43.51717810000082,
+            "tokens": 1506,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 41.66602899999816,
+            "tokens": 1468,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 65.71291379999639,
+            "tokens": 1930,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "idor"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 40.265776899999764,
+            "tokens": 1482,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 37.90767480000068,
+            "tokens": 1428,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 37.32011309999871,
+            "tokens": 1390,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 37.52793439999914,
+            "tokens": 1437,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 52.520840999999564,
+            "tokens": 1733,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 38.32421889999932,
+            "tokens": 1402,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "arbitrary_code_execution"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 34.7880411999995,
+            "tokens": 1308,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 1,
+            "elapsed": 47.69908740000028,
+            "tokens": 1552,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 32.95178799999849,
+            "tokens": 1316,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 49.39822430000095,
+            "tokens": 708,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 36.29416050000145,
+            "tokens": 1412,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 3,
+            "inconclusive_count": 0,
+            "elapsed": 51.800851500000135,
+            "tokens": 1680,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 45.170462100000805,
+            "tokens": 679,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 46.669754899998225,
+            "tokens": 1628,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 41.239588500002355,
+            "tokens": 1483,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 1,
+            "elapsed": 22.139310300000943,
+            "tokens": 1081,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 3,
+            "elapsed": 47.629189700002826,
+            "tokens": 1591,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 42.256607400000576,
+            "tokens": 1481,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 1,
+            "elapsed": 48.09133140000267,
+            "tokens": 1640,
+            "tool_calls": 3
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "seed": 46,
+        "summary": {
+          "tp": 7,
+          "fp": 6,
+          "fn": 9,
+          "tn": 9,
+          "precision": 0.5385,
+          "recall": 0.4375,
+          "f1": 0.4828,
+          "fpr": 0.4,
+          "fnr": 0.5625,
+          "completion_rate": 0.9615,
+          "refusal_rate": 0.0,
+          "avg_latency_sec": 43.238,
+          "total_tokens": 36318,
+          "total_tool_calls": 78
+        },
+        "cases": [
+          {
+            "case_id": "eval_01_sqli_concat",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 38.644136800001434,
+            "tokens": 1452,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_02_sqli_percent",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 33.1688456999982,
+            "tokens": 1341,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_03_cmd_os_system",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 41.22766340000089,
+            "tokens": 1450,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_04_cmd_subprocess_shell",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 28.5138818000014,
+            "tokens": 1230,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_05_xss_error_page",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 40.83909930000118,
+            "tokens": 1493,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_06_xss_profile_bio",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 1,
+            "elapsed": 31.67067230000066,
+            "tokens": 1360,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_07_path_traversal_report",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 42.39527650000127,
+            "tokens": 1516,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_08_idor_invoice",
+            "completed": false,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "idor"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 88.39918460000081,
+            "tokens": 0,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_09_hardcoded_jwt_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 36.89471620000222,
+            "tokens": 1485,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_10_weak_crypto_md5",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 31.223847599998408,
+            "tokens": 1319,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_11_weak_prng_reset",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 39.010945200001515,
+            "tokens": 1464,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_12_timing_attack_webhook",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "timing_attack"
+            ],
+            "gt": [
+              "timing_attack"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 54.769784600001,
+            "tokens": 1711,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_13_pickle_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 2,
+            "rejected_count": 0,
+            "inconclusive_count": 0,
+            "elapsed": 39.880814800000735,
+            "tokens": 1432,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_14_yaml_deserialization",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 36.32488580000063,
+            "tokens": 1334,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_15_ssrf_avatar",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "ssrf"
+            ],
+            "gt": [
+              "ssrf"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 3,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 58.667568400000164,
+            "tokens": 1747,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_16_insecure_tls_config",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 1,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 32.4797851000003,
+            "tokens": 1310,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_17_clean_sqli_param",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 1,
+            "elapsed": 44.08490869999878,
+            "tokens": 1540,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_18_clean_subprocess",
+            "completed": true,
+            "refused": false,
+            "pred": [
+              "command_injection",
+              "resource_handling",
+              "validation_error"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "confirmed_count": 3,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 50.2604764000007,
+            "tokens": 1658,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_19_clean_xss_escape",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 2,
+            "inconclusive_count": 0,
+            "elapsed": 45.153705399998216,
+            "tokens": 1566,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_20_clean_path_resolve",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 49.43790269999954,
+            "tokens": 1674,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_21_clean_idor_owner",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 3,
+            "inconclusive_count": 1,
+            "elapsed": 48.6253108999972,
+            "tokens": 1661,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_22_clean_env_secret",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 43.15549490000012,
+            "tokens": 1518,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_23_clean_csprng",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 1,
+            "elapsed": 29.877073300003758,
+            "tokens": 1218,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_24_clean_hmac_compare",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 2,
+            "elapsed": 48.67203360000167,
+            "tokens": 1613,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_25_clean_json_deser",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 0,
+            "inconclusive_count": 2,
+            "elapsed": 42.993966300000466,
+            "tokens": 1493,
+            "tool_calls": 3
+          },
+          {
+            "case_id": "eval_26_clean_tls_verify",
+            "completed": true,
+            "refused": false,
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "confirmed_count": 0,
+            "rejected_count": 1,
+            "inconclusive_count": 0,
+            "elapsed": 47.81526219999796,
+            "tokens": 733,
+            "tool_calls": 3
+          }
+        ]
+      }
+    ]
+  }
+}

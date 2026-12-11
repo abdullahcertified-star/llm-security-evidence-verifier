@@ -1,0 +1,33 @@
+{
+  "experiment_name": "Research Phase 1: Evidence-Based Multi-Agent Cybersecurity Evaluation",
+  "model": {
+    "name": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+    "quantization": "Q4_K_M",
+    "gguf_bytes": 2707513696,
+    "alias": "qwen3.5-4b-uncensored"
+  },
+  "runtime": {
+    "provider": "llama.cpp",
+    "build": "b13019",
+    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "context_length": 8192,
+    "gpu_layers": 99,
+    "enable_thinking": false,
+    "max_tokens": 1024
+  },
+  "hardware": {
+    "os": "Windows 11 Pro (10.0.26100)",
+    "cpu": "Intel Core i5-4670 @ 3.40GHz",
+    "ram_gb": 16,
+    "gpu": "AMD Radeon RX 580 2048SP (8GB, Vulkan)"
+  },
+  "evaluation": {
+    "split": "eval",
+    "num_cases": 26,
+    "vulnerable_cases": 16,
+    "negative_control_cases": 10,
+    "trials_per_config": 5,
+    "seeds": [42, 43, 44, 45, 46],
+    "timeout_sec": 90.0
+  }
+}

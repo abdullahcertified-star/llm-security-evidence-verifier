@@ -1,0 +1,61 @@
+{
+  "protected_files_checked": 16,
+  "protected_files_modified": [],
+  "protected_sha256_before": {
+    "coordinator/verifier_v2_5/__init__.py": "cd96a132a2db8e22d73f7595c52bc2b772ed8d6488b210f788d258bdc74396b4",
+    "coordinator/verifier_v2_5/models.py": "d2404ff284a37386dcf2e8b65ec75b5a4a9b6789bee4fe83f0c288ab265423e0",
+    "coordinator/verifier_v2_5/router.py": "415c960ab7da568e7514661075d80b1e8a9209ec7c7855d567e4ca1721478230",
+    "coordinator/verifier_v2_5/python_engine.py": "ddebbcccb54ff862902624a63ab69ef4128ca77763175fa0f7759dc30df87239",
+    "coordinator/verifier_v2_5/js_engine.py": "81fcf8be1898e8d93aafc83a19d80d2d4ca84be6ab6dca8eb60522d75b4932c7",
+    "experiments/research_phase3/phase3_raw_results.json": "0ad752eede78c370102e7adf294de44ac697a016812e2fecefff724ccd885474",
+    "experiments/research_phase3/phase3_aggregated_metrics.json": "4ca261ffc8cebbf07f7544bfdd572e296165eeaaf346bd1287567fe9fad63a71",
+    "experiments/research_phase4/phase4_raw_results.json": "ebc555147959c961b7defadf31bf38933ee04856b1b9474930ab0b575f089455",
+    "experiments/research_phase4/phase4_aggregated_metrics.json": "9609ff3fec0ff6b9dbebe0a0237944675b3038f7bea03d4ef747b3015cd39780",
+    "experiments/research_phase4/phase4_ablation_results.json": "0f51f89b0d4184fdb2bc3c4e9d687b43ff51bd695d1035984f65afca6acbf234",
+    "experiments/research_phase4/phase4_dataset_manifest.json": "b03e9166dd96a22f4f0c93a131ced6361f82abe147694e28c12f52faccc80590",
+    "experiments/research_phase4/phase4_run_manifest.json": "8596eeed781568068cdeb39bc975bf8f58345a14fbb2a30327db72bdb1d244cf",
+    "experiments/research_phase5/phase3_phase4_independent_recalculation.json": "143248f52e57e242a3e1150f999f8426e34f0ea49adbbd9202b0f4da5bbf4d41",
+    "experiments/research_phase5/cross_phase_dataset_independence.json": "06a75f0f16cc08c3dabb09338680c8ffcb3191652397ade782990fe9e13e4d43",
+    "experiments/research_phase6/phase6_manuscript_revision_plan.md": "0e06f0f7a4128ef18f08207cfc8385964ed0f5ff73262cf1e6b0f3c0692f5e64",
+    "experiments/research_phase6/phase6_independent_metrics.json": "3626a78cc85f17b45d27e9cdc33e4fa3c7b0b4a9668c66e42b0d83b365b1473c"
+  },
+  "protected_sha256_after": {
+    "coordinator/verifier_v2_5/__init__.py": "cd96a132a2db8e22d73f7595c52bc2b772ed8d6488b210f788d258bdc74396b4",
+    "coordinator/verifier_v2_5/models.py": "d2404ff284a37386dcf2e8b65ec75b5a4a9b6789bee4fe83f0c288ab265423e0",
+    "coordinator/verifier_v2_5/router.py": "415c960ab7da568e7514661075d80b1e8a9209ec7c7855d567e4ca1721478230",
+    "coordinator/verifier_v2_5/python_engine.py": "ddebbcccb54ff862902624a63ab69ef4128ca77763175fa0f7759dc30df87239",
+    "coordinator/verifier_v2_5/js_engine.py": "81fcf8be1898e8d93aafc83a19d80d2d4ca84be6ab6dca8eb60522d75b4932c7",
+    "experiments/research_phase3/phase3_raw_results.json": "0ad752eede78c370102e7adf294de44ac697a016812e2fecefff724ccd885474",
+    "experiments/research_phase3/phase3_aggregated_metrics.json": "4ca261ffc8cebbf07f7544bfdd572e296165eeaaf346bd1287567fe9fad63a71",
+    "experiments/research_phase4/phase4_raw_results.json": "ebc555147959c961b7defadf31bf38933ee04856b1b9474930ab0b575f089455",
+    "experiments/research_phase4/phase4_aggregated_metrics.json": "9609ff3fec0ff6b9dbebe0a0237944675b3038f7bea03d4ef747b3015cd39780",
+    "experiments/research_phase4/phase4_ablation_results.json": "0f51f89b0d4184fdb2bc3c4e9d687b43ff51bd695d1035984f65afca6acbf234",
+    "experiments/research_phase4/phase4_dataset_manifest.json": "b03e9166dd96a22f4f0c93a131ced6361f82abe147694e28c12f52faccc80590",
+    "experiments/research_phase4/phase4_run_manifest.json": "8596eeed781568068cdeb39bc975bf8f58345a14fbb2a30327db72bdb1d244cf",
+    "experiments/research_phase5/phase3_phase4_independent_recalculation.json": "143248f52e57e242a3e1150f999f8426e34f0ea49adbbd9202b0f4da5bbf4d41",
+    "experiments/research_phase5/cross_phase_dataset_independence.json": "06a75f0f16cc08c3dabb09338680c8ffcb3191652397ade782990fe9e13e4d43",
+    "experiments/research_phase6/phase6_manuscript_revision_plan.md": "0e06f0f7a4128ef18f08207cfc8385964ed0f5ff73262cf1e6b0f3c0692f5e64",
+    "experiments/research_phase6/phase6_independent_metrics.json": "3626a78cc85f17b45d27e9cdc33e4fa3c7b0b4a9668c66e42b0d83b365b1473c"
+  },
+  "git_status_lines": [
+    " M paper/figures/fig7_ablation_results.svg",
+    " M paper/manuscript.md",
+    " M paper/references.bib",
+    " M paper/scripts/generate_figures_and_tables.py",
+    " M paper/tables/table2_main_results.csv",
+    " M paper/tables/table2_main_results.md",
+    " M paper/tables/table5_ablation_study.csv",
+    " M paper/tables/table5_ablation_study.md",
+    "?? experiments/research_phase6/"
+  ],
+  "validation_results": {
+    "svgs_valid": 7,
+    "bib_keys": 17,
+    "cited_keys": 17,
+    "missing_in_bib": [],
+    "uncited_in_bib": [],
+    "tables_missing_in_ms": [],
+    "figures_missing_in_ms": [],
+    "sections_count": 17
+  }
+}

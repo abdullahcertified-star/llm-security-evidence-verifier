@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360" font-family="Arial, Helvetica, sans-serif">
+  <title>Evidence-Grounded Verification Architecture</title>
+  <rect x="0" y="0" width="920" height="360" fill="#ffffff"/>
+  <text x="460" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Figure 1: System Architecture and Deterministic Evidence-Verification Workflow</text>
+  <rect x="30" y="80" width="165" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="112.5" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">1. Source Input</text>
+  <text x="112.5" y="124" text-anchor="middle" font-size="11" fill="#374151">Single-file Python/JS</text>
+  <text x="112.5" y="141" text-anchor="middle" font-size="11" fill="#374151">Module (10-50 lines)</text>
+  <rect x="235" y="80" width="185" height="90" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="327.5" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">2. Untrusted LLM Proposer</text>
+  <text x="327.5" y="124" text-anchor="middle" font-size="11" fill="#374151">Qwen3.5-4B (local)</text>
+  <text x="327.5" y="141" text-anchor="middle" font-size="11" fill="#374151">Candidate findings + lines</text>
+  <rect x="460" y="60" width="215" height="130" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="567.5" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">3. Deterministic Verifier v2.5</text>
+  <text x="567.5" y="104" text-anchor="middle" font-size="11" fill="#374151">File &amp; line validation</text>
+  <text x="567.5" y="121" text-anchor="middle" font-size="11" fill="#374151">Python/JS AST sink + guard</text>
+  <text x="567.5" y="138" text-anchor="middle" font-size="11" fill="#374151">Source-to-sink tracking</text>
+  <text x="567.5" y="155" text-anchor="middle" font-size="11" fill="#374151">Guarded Bandit (B-rule map)</text>
+  <rect x="720" y="60" width="170" height="55" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="805.0" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">Confirmed Finding</text>
+  <text x="805.0" y="104" text-anchor="middle" font-size="11" fill="#374151">Corroborated &amp; unguarded</text>
+  <rect x="720" y="135" width="170" height="55" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="805.0" y="159" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">Rejected / Inconclusive</text>
+  <text x="805.0" y="179" text-anchor="middle" font-size="11" fill="#374151">Guard hit or no sink/rule</text>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#374151"/></marker></defs>
+  <line x1="195" y1="125" x2="235" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="420" y1="125" x2="460" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="675" y1="95" x2="720" y2="88" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="675" y1="155" x2="720" y2="162" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="30" y="225" width="860" height="105" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="50" y="250" font-size="12" font-weight="bold" fill="#111827">Baselines Compared Under Identical Inputs:</text>
+  <text x="50" y="272" font-size="11" fill="#374151">• Config A (Qwen Only): Raw Qwen3.5-4B predictions scored directly without deterministic verification.</text>
+  <text x="50" y="292" font-size="11" fill="#374151">• Config B (Conventional Multi-Agent Collab): Unverified multi-agent pass/review workflow (amplifies clean-case FPR to 0.9375-0.9583).</text>
+  <text x="50" y="312" font-size="11" fill="#374151">• Config C/D (Evidence-Grounded v2.4 / v2.5): Frozen deterministic AST + Guard + Bandit gate (clean-case FPR 0.0000 in P3, 0.0417 in P4).</text>
+</svg>

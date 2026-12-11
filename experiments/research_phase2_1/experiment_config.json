@@ -1,0 +1,26 @@
+{
+  "experiment_name": "Research Phase 2.1: Language-Aware Evidence Verification",
+  "model": {
+    "name": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+    "quantization": "Q4_K_M",
+    "alias": "qwen3.5-4b-uncensored"
+  },
+  "runtime": {
+    "provider": "llama.cpp",
+    "build": "b13019",
+    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "context_length": 8192,
+    "enable_thinking": false,
+    "max_tokens": 1024
+  },
+  "evaluation": {
+    "dataset": "experiments/research_phase2_1/dataset_manifest.json",
+    "total_cases": 24,
+    "vulnerable_cases": 16,
+    "clean_cases": 8,
+    "languages": ["python", "javascript"],
+    "trials_per_config": 3,
+    "seeds": [42, 43, 44],
+    "timeout_sec": 90.0
+  }
+}

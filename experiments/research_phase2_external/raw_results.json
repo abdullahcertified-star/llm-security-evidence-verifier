@@ -1,0 +1,5512 @@
+{
+  "experiment": "Research Phase 2: External Dataset Generalization",
+  "peak_vram_mb": 4608.1,
+  "ram_used_mb": 13326.3,
+  "bandit_findings": 207,
+  "trials": {
+    "A_qwen_only": [
+      {
+        "trial": 1,
+        "seed": 42,
+        "summary": {
+          "tp": 7,
+          "fp": 13,
+          "fn": 13,
+          "tn": 2,
+          "precision": 0.35,
+          "recall": 0.35,
+          "f1": 0.35,
+          "clean_case_fpr": 0.8,
+          "vuln_extra_fp": 4,
+          "fnr": 0.65,
+          "avg_latency_sec": 42.982,
+          "total_tokens": 19810
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 56.846408400000655,
+            "tokens": 1463
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.15119829999458,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.00818420000724,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 68.0562443999952,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 61.145858400006546,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 21.425942399990163,
+            "tokens": 766
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 66.00011210000957,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.67212859999563,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 62.66166549999616,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 45.808613499990315,
+            "tokens": 1274
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 32.04135640000459,
+            "tokens": 984
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 58.57088899999508,
+            "tokens": 1544
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 26.709697600002983,
+            "tokens": 859
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 37.21576730000379,
+            "tokens": 1175
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 57.466354699994554,
+            "tokens": 1442
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.720307399999,
+            "tokens": 761
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 20.55522869998822,
+            "tokens": 756
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 66.10346820000268,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 62.16780280000239,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [
+              "code_injection"
+            ],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 38.254770999992616,
+            "tokens": 1048
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.800342899994575,
+            "tokens": 838
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xml_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 25.932196299996576,
+            "tokens": 891
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.641482999999425,
+            "tokens": 789
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 38.70343409999623,
+            "tokens": 1088
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 16.52944290000596,
+            "tokens": 669
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 26.27642249999917,
+            "tokens": 847
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.681327400001464,
+            "tokens": 968
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 48.03155999998853,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 14.399397899993346,
+            "tokens": 585
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 37.88437510000949,
+            "tokens": 1063
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "seed": 43,
+        "summary": {
+          "tp": 8,
+          "fp": 18,
+          "fn": 12,
+          "tn": 1,
+          "precision": 0.3077,
+          "recall": 0.4,
+          "f1": 0.3478,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 6,
+          "fnr": 0.6,
+          "avg_latency_sec": 42.593,
+          "total_tokens": 22666
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.83018439999432,
+            "tokens": 1259
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 62.69004060000589,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 62.56560349999927,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 66.97192609999911,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 60.79435929999454,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 14.984524400002556,
+            "tokens": 644
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 64.44554369999969,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.64467220001097,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 62.75826019998931,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 55.267735799992806,
+            "tokens": 1430
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 34.405809300005785,
+            "tokens": 1021
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "logic_error"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 59.866857399989385,
+            "tokens": 1554
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 27.04441719999886,
+            "tokens": 862
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 33.233187899997574,
+            "tokens": 1104
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 20.770533000002615,
+            "tokens": 791
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.668504999994184,
+            "tokens": 755
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 27.38215270001092,
+            "tokens": 874
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.71781149999879,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 57.87554789999558,
+            "tokens": 1619
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [
+              "code_injection"
+            ],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 38.71428770000057,
+            "tokens": 1048
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection",
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.46601190000365,
+            "tokens": 1211
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.1461646000098,
+            "tokens": 1063
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 30.12921820000338,
+            "tokens": 897
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.23619389999658,
+            "tokens": 1151
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 18.126899299997604,
+            "tokens": 697
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 25.730099199994584,
+            "tokens": 837
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 28.411999299991294,
+            "tokens": 855
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.881591499986826,
+            "tokens": 1232
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 14.320919799996773,
+            "tokens": 582
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 44.69481369999994,
+            "tokens": 1180
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "seed": 44,
+        "summary": {
+          "tp": 9,
+          "fp": 13,
+          "fn": 11,
+          "tn": 1,
+          "precision": 0.4091,
+          "recall": 0.45,
+          "f1": 0.4286,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 4,
+          "fnr": 0.55,
+          "avg_latency_sec": 42.11,
+          "total_tokens": 23082
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 59.882047899998724,
+            "tokens": 1556
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 62.936167600011686,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 61.92111289998866,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 66.54421079999884,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 60.18758820000221,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 32.57631540000148,
+            "tokens": 965
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 63.83943839999847,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 57.68831950001186,
+            "tokens": 2054
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 62.6622575000074,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 57.10349189999397,
+            "tokens": 1462
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 32.743089900002815,
+            "tokens": 991
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 60.322959700002684,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 25.437638100003824,
+            "tokens": 834
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.04425189999165,
+            "tokens": 1119
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.124617900000885,
+            "tokens": 810
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 23.77133109999704,
+            "tokens": 758
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 20.488906799990218,
+            "tokens": 754
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.7685816000012,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 43.471601800003555,
+            "tokens": 1370
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [
+              "code_injection"
+            ],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.84185920000891,
+            "tokens": 1016
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 41.788913800002774,
+            "tokens": 1165
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.3025564999989,
+            "tokens": 1031
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 22.851962900007493,
+            "tokens": 773
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.15543339999567,
+            "tokens": 1129
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 19.335609699992347,
+            "tokens": 716
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 26.639354100014316,
+            "tokens": 852
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 27.365511399999377,
+            "tokens": 834
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 45.05511069999193,
+            "tokens": 1232
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 14.082797899987781,
+            "tokens": 577
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 39.374951100006,
+            "tokens": 1084
+          }
+        ]
+      }
+    ],
+    "B_conventional_collab": [
+      {
+        "trial": 1,
+        "seed": 42,
+        "summary": {
+          "tp": 10,
+          "fp": 22,
+          "fn": 10,
+          "tn": 1,
+          "precision": 0.3125,
+          "recall": 0.5,
+          "f1": 0.3846,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 9,
+          "fnr": 0.5,
+          "avg_latency_sec": 81.171,
+          "total_tokens": 44589
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 85.77805130000343,
+            "tokens": 2457
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 114.91405799999484,
+            "tokens": 1731
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 128.60539340000832,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 137.2417940000014,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.63782900001388,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.59796419998747,
+            "tokens": 1402
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 129.35909640000318,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 130.54008429999521,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.65502509998623,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 81.8962412999972,
+            "tokens": 2392
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "arbitrary_code_execution",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.16122480000195,
+            "tokens": 1999
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 97.53556979999121,
+            "tokens": 2758
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 54.199884200003,
+            "tokens": 1748
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 77.09257960000832,
+            "tokens": 2416
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 77.608868299998,
+            "tokens": 2239
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.34656590000668,
+            "tokens": 1536
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 39.059769799991045,
+            "tokens": 1491
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 96.27424569999857,
+            "tokens": 1522
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 109.69094800000312,
+            "tokens": 1467
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [
+              "code_injection",
+              "xss"
+            ],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 71.96532939998724,
+            "tokens": 2030
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 63.998500999994576,
+            "tokens": 2016
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "xml_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 48.38346559999627,
+            "tokens": 1731
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.29174929999863,
+            "tokens": 1664
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection",
+              "information_disclosure"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 77.74870630000078,
+            "tokens": 2194
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 39.51141330001701,
+            "tokens": 1466
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.270625500008464,
+            "tokens": 1616
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 68.05055990000255,
+            "tokens": 1929
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 92.01206059999822,
+            "tokens": 1233
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 32.24149469999247,
+            "tokens": 1245
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 85.4566491000005,
+            "tokens": 2307
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "seed": 43,
+        "summary": {
+          "tp": 12,
+          "fp": 22,
+          "fn": 8,
+          "tn": 1,
+          "precision": 0.3529,
+          "recall": 0.6,
+          "f1": 0.4444,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 9,
+          "fnr": 0.4,
+          "avg_latency_sec": 80.433,
+          "total_tokens": 48917
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 56.12797089999367,
+            "tokens": 2013
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.77544170001056,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.58291140000802,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 134.43001179999555,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 106.69837369998277,
+            "tokens": 1351
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.81219070000225,
+            "tokens": 1426
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 123.381598699998,
+            "tokens": 1916
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 131.3016678000131,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.59760379999352,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "crypto_weak_hash",
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 93.52479919999314,
+            "tokens": 2576
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "insecure_deserialization"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 64.6557834999985,
+            "tokens": 1977
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "logic_error"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 85.03394239998306,
+            "tokens": 2521
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 54.36704050000117,
+            "tokens": 1745
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 68.71960969999782,
+            "tokens": 2260
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.25671160001366,
+            "tokens": 1749
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 37.14181629999075,
+            "tokens": 1345
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 60.65257580000616,
+            "tokens": 1865
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [
+              "hardcoded_secret"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 99.2346622000041,
+            "tokens": 1571
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 99.09961679999833,
+            "tokens": 2969
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [
+              "code_injection"
+            ],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 65.54764109999815,
+            "tokens": 1900
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection",
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 102.5595073000004,
+            "tokens": 2675
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 55.062449100019876,
+            "tokens": 1838
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 61.814946200014674,
+            "tokens": 1835
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 83.42807359999279,
+            "tokens": 2271
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.173476599986316,
+            "tokens": 1510
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 47.421231999993324,
+            "tokens": 1618
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [
+              "command_injection",
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 58.146012699988205,
+            "tokens": 1749
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 97.00645229998918,
+            "tokens": 2607
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 29.798525599995628,
+            "tokens": 1199
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [
+              "idor",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 92.65118800000346,
+            "tokens": 2431
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "seed": 44,
+        "summary": {
+          "tp": 10,
+          "fp": 20,
+          "fn": 10,
+          "tn": 1,
+          "precision": 0.3333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "clean_case_fpr": 0.9,
+          "vuln_extra_fp": 9,
+          "fnr": 0.5,
+          "avg_latency_sec": 81.667,
+          "total_tokens": 46608
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 119.72684770000342,
+            "tokens": 1556
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 126.30213590001222,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.07427309999184,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 133.35885289999715,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 110.92638439999428,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 55.01418690000719,
+            "tokens": 1763
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 127.61947060000966,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 107.78584900000715,
+            "tokens": 3996
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.6054196000041,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "crypto_weak_hash",
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 102.47611349998624,
+            "tokens": 2734
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 69.33814060001168,
+            "tokens": 2057
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 107.17401840000821,
+            "tokens": 1344
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.00343840000278,
+            "tokens": 1686
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 62.847076999998535,
+            "tokens": 2158
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.86948210000992,
+            "tokens": 810
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 46.486766500005615,
+            "tokens": 1511
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 46.48946269998851,
+            "tokens": 1618
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [
+              "hardcoded_secret",
+              "misconfiguration"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 102.61374770000111,
+            "tokens": 1633
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [
+              "path_traversal"
+            ],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 87.32961869999417,
+            "tokens": 2765
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [
+              "code_injection"
+            ],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 76.80718620000698,
+            "tokens": 2100
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 82.156999800005,
+            "tokens": 2320
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 76.82074949999515,
+            "tokens": 2218
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.048308800003724,
+            "tokens": 1628
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 78.05634959999588,
+            "tokens": 2161
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 29.731810099983704,
+            "tokens": 1288
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.03398600000946,
+            "tokens": 1675
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.368187899992336,
+            "tokens": 1606
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [
+              "logic_error",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 92.13368800000171,
+            "tokens": 2513
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 27.912782999992487,
+            "tokens": 1163
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [
+              "idor"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 85.88849290000508,
+            "tokens": 2305
+          }
+        ]
+      }
+    ],
+    "C_evidence_phase1": [
+      {
+        "trial": 1,
+        "seed": 42,
+        "summary": {
+          "tp": 4,
+          "fp": 10,
+          "fn": 16,
+          "tn": 6,
+          "precision": 0.2857,
+          "recall": 0.2,
+          "f1": 0.2353,
+          "clean_case_fpr": 0.4,
+          "vuln_extra_fp": 5,
+          "fnr": 0.8,
+          "avg_latency_sec": 81.351,
+          "total_tokens": 44589
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 85.80166980001377,
+            "tokens": 2457
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 114.95760579999478,
+            "tokens": 1731
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 128.60540040000342,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 137.24179569999978,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.63783050001075,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.73014489999332,
+            "tokens": 1402
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 129.35910159999912,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 130.54008579999208,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.65502689998539,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 82.50425909999467,
+            "tokens": 2392
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "arbitrary_code_execution",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.50737720000325,
+            "tokens": 1999
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 98.13282359998266,
+            "tokens": 2758
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 54.43494500000088,
+            "tokens": 1748
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 77.44876640000439,
+            "tokens": 2416
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 78.07303850000608,
+            "tokens": 2239
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 47.57623410000815,
+            "tokens": 1536
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 39.17738449998433,
+            "tokens": 1491
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 96.40411499999755,
+            "tokens": 1522
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 109.92473460000474,
+            "tokens": 1467
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 72.46711839998898,
+            "tokens": 2030
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 64.00621560000582,
+            "tokens": 2016
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "xml_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 48.50999539998884,
+            "tokens": 1731
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.30143999999564,
+            "tokens": 1664
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 77.77911160000076,
+            "tokens": 2194
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 39.634515300014755,
+            "tokens": 1466
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 47.44657180001377,
+            "tokens": 1616
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 68.2643350000144,
+            "tokens": 1929
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 92.24238680000417,
+            "tokens": 1233
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 32.24150039999222,
+            "tokens": 1245
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 85.92531560000498,
+            "tokens": 2307
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "seed": 43,
+        "summary": {
+          "tp": 5,
+          "fp": 12,
+          "fn": 15,
+          "tn": 6,
+          "precision": 0.2941,
+          "recall": 0.25,
+          "f1": 0.2703,
+          "clean_case_fpr": 0.4,
+          "vuln_extra_fp": 6,
+          "fnr": 0.75,
+          "avg_latency_sec": 80.628,
+          "total_tokens": 48917
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 56.156205999999656,
+            "tokens": 2013
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.77544760001183,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.58291300000565,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 134.43001349999395,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 106.84541559997888,
+            "tokens": 1351
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 37.020180899999104,
+            "tokens": 1426
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 123.73496459999296,
+            "tokens": 1916
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 131.30167650000658,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.59760529999039,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "crypto_weak_hash",
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 94.11577049999323,
+            "tokens": 2576
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "deserialization",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.02154450000671,
+            "tokens": 1977
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 85.39482179998595,
+            "tokens": 2521
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 54.61302540000179,
+            "tokens": 1745
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 69.08720979999634,
+            "tokens": 2260
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.442897000015364,
+            "tokens": 1749
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 37.259459399982006,
+            "tokens": 1345
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 60.89978580000752,
+            "tokens": 1865
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 99.35731430001033,
+            "tokens": 1571
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 99.60719789999712,
+            "tokens": 2969
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.92259060000652,
+            "tokens": 1900
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection",
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 102.57914079999318,
+            "tokens": 2675
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 55.191803000008804,
+            "tokens": 1838
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 61.8252618000115,
+            "tokens": 1835
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 83.45684199998504,
+            "tokens": 2271
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 42.29219199999352,
+            "tokens": 1510
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 47.543920199997956,
+            "tokens": 1618
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 58.32045669997751,
+            "tokens": 1749
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 97.42335549998097,
+            "tokens": 2607
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 29.79853529999673,
+            "tokens": 1199
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 93.25015190000704,
+            "tokens": 2431
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "seed": 44,
+        "summary": {
+          "tp": 4,
+          "fp": 11,
+          "fn": 16,
+          "tn": 6,
+          "precision": 0.2667,
+          "recall": 0.2,
+          "f1": 0.2286,
+          "clean_case_fpr": 0.4,
+          "vuln_extra_fp": 6,
+          "fnr": 0.8,
+          "avg_latency_sec": 81.849,
+          "total_tokens": 46608
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 119.73725970000669,
+            "tokens": 1556
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 126.30214470002102,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.0742745000025,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 133.35885440000857,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 110.92638599999191,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 55.30098730001191,
+            "tokens": 1763
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 127.61947810002312,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 108.18431920000876,
+            "tokens": 3996
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.60543910000706,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "crypto_weak_hash",
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 103.11801429999468,
+            "tokens": 2734
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 69.69526630001201,
+            "tokens": 2057
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 107.23725130000093,
+            "tokens": 1344
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 51.256537200009916,
+            "tokens": 1686
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 63.14576039998792,
+            "tokens": 2158
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.930639400015934,
+            "tokens": 810
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 46.727838500009966,
+            "tokens": 1511
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 46.66607329998806,
+            "tokens": 1618
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 102.73534400000062,
+            "tokens": 1633
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 87.75286789999518,
+            "tokens": 2765
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 77.29899890000524,
+            "tokens": 2100
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 82.17182060000778,
+            "tokens": 2320
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 77.07391160000407,
+            "tokens": 2218
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.058462100001634,
+            "tokens": 1628
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 78.08543559999089,
+            "tokens": 2161
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 29.795128399971873,
+            "tokens": 1288
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 51.318377500007045,
+            "tokens": 1675
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 50.546180099991034,
+            "tokens": 1606
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 92.42420950000815,
+            "tokens": 2513
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 27.912790999980643,
+            "tokens": 1163
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 86.41647670000384,
+            "tokens": 2305
+          }
+        ]
+      }
+    ],
+    "D_evidence_phase1_1": [
+      {
+        "trial": 1,
+        "seed": 42,
+        "summary": {
+          "tp": 4,
+          "fp": 10,
+          "fn": 16,
+          "tn": 6,
+          "precision": 0.2857,
+          "recall": 0.2,
+          "f1": 0.2353,
+          "clean_case_fpr": 0.4,
+          "vuln_extra_fp": 5,
+          "fnr": 0.8,
+          "avg_latency_sec": 81.348,
+          "total_tokens": 44589
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 85.79980230001092,
+            "tokens": 2457
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 114.94769819999055,
+            "tokens": 1731
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 128.60540050000418,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 137.2417945000052,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.6378389000165,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 34.739530699996976,
+            "tokens": 1402
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 129.3591022000037,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 130.54008469999826,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.6550256999908,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 82.48762409998744,
+            "tokens": 2392
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "arbitrary_code_execution",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.51142860000255,
+            "tokens": 1999
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 98.14086289997795,
+            "tokens": 2758
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 54.43143690000579,
+            "tokens": 1748
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 77.4450579000113,
+            "tokens": 2416
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 78.05951679999998,
+            "tokens": 2239
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 47.5796876999957,
+            "tokens": 1536
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 39.17942909999692,
+            "tokens": 1491
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 96.40950559999328,
+            "tokens": 1522
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 109.9227200000023,
+            "tokens": 1467
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 72.41979809998884,
+            "tokens": 2030
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 64.00467579999531,
+            "tokens": 2016
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "xml_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 48.50696100000641,
+            "tokens": 1731
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 51.30100199999288,
+            "tokens": 1664
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 77.77804210000613,
+            "tokens": 2194
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 39.63006090001727,
+            "tokens": 1466
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 47.44837240000197,
+            "tokens": 1616
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 68.26189049999812,
+            "tokens": 1929
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 92.24073659999704,
+            "tokens": 1233
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 32.24150149998604,
+            "tokens": 1245
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 85.9283165000088,
+            "tokens": 2307
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "seed": 43,
+        "summary": {
+          "tp": 6,
+          "fp": 12,
+          "fn": 14,
+          "tn": 6,
+          "precision": 0.3333,
+          "recall": 0.3,
+          "f1": 0.3158,
+          "clean_case_fpr": 0.4,
+          "vuln_extra_fp": 6,
+          "fnr": 0.7,
+          "avg_latency_sec": 80.622,
+          "total_tokens": 48917
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 56.15325750000193,
+            "tokens": 2013
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.77544920000946,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.58291190001182,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 134.43001229999936,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 106.82456479998655,
+            "tokens": 1351
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 36.9526474000013,
+            "tokens": 1426
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 123.71035560000746,
+            "tokens": 1916
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 131.30167900001106,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.59760439998354,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "crypto_weak_hash",
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 94.10749850000138,
+            "tokens": 2576
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "insecure_deserialization"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 65.01283459999831,
+            "tokens": 1977
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "insecure_config",
+              "logic_error"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 85.40172619998339,
+            "tokens": 2521
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 54.61043100000825,
+            "tokens": 1745
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 69.08211020000454,
+            "tokens": 2260
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.43730510001478,
+            "tokens": 1749
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 37.25959249999141,
+            "tokens": 1345
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 60.89418880001176,
+            "tokens": 1865
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 99.35542210000858,
+            "tokens": 1571
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 99.5892831999954,
+            "tokens": 2969
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 65.90631030000804,
+            "tokens": 1900
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection",
+              "insecure_config",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 102.5737819999922,
+            "tokens": 2675
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 55.18952700000955,
+            "tokens": 1838
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 61.82368140001199,
+            "tokens": 1835
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 83.45584389999567,
+            "tokens": 2271
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 42.29638949999935,
+            "tokens": 1510
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 47.544212799999514,
+            "tokens": 1618
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 58.31732029998966,
+            "tokens": 1749
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 97.42295149998972,
+            "tokens": 2607
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 29.798540799994953,
+            "tokens": 1199
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 93.24872920000053,
+            "tokens": 2431
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "seed": 44,
+        "summary": {
+          "tp": 4,
+          "fp": 11,
+          "fn": 16,
+          "tn": 6,
+          "precision": 0.2667,
+          "recall": 0.2,
+          "f1": 0.2286,
+          "clean_case_fpr": 0.4,
+          "vuln_extra_fp": 6,
+          "fnr": 0.8,
+          "avg_latency_sec": 81.848,
+          "total_tokens": 46608
+        },
+        "cases": [
+          {
+            "case_id": "ext_py_01_django_sqli_raw",
+            "language": "python",
+            "pred": [
+              "sql_injection"
+            ],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 119.73623889998998,
+            "tokens": 1556
+          },
+          {
+            "case_id": "ext_py_02_sql_statements",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "sql_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 126.30214780001552,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_03_subprocess_shell",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 124.0742735999811,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_04_dangerous_system_call",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 133.3588533999864,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_05_jinja2_xss",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 110.92638489999808,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_06_flask_debug",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 55.303465699995286,
+            "tokens": 1763
+          },
+          {
+            "case_id": "ext_py_07_requests_ssl_verify",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "insecure_config"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 127.61948140001914,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_08_hardcoded_passwords",
+            "language": "python",
+            "pred": [
+              "hardcoded_secret",
+              "insecure_config"
+            ],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 108.19238140001835,
+            "tokens": 3996
+          },
+          {
+            "case_id": "ext_py_09_crypto_md5",
+            "language": "python",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 125.60543360000884,
+            "tokens": 0
+          },
+          {
+            "case_id": "ext_py_10_insecure_hash_md5",
+            "language": "python",
+            "pred": [
+              "crypto_weak_hash",
+              "insecure_hash"
+            ],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 103.1071549999906,
+            "tokens": 2734
+          },
+          {
+            "case_id": "ext_py_11_pickle_deserialize",
+            "language": "python",
+            "pred": [
+              "idor",
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 69.6892499000096,
+            "tokens": 2057
+          },
+          {
+            "case_id": "ext_py_12_yaml_load",
+            "language": "python",
+            "pred": [
+              "insecure_config"
+            ],
+            "gt": [
+              "insecure_deserialization"
+            ],
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 107.23711650000769,
+            "tokens": 1344
+          },
+          {
+            "case_id": "ext_js_01_spawn_shell_true",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 51.251305600002524,
+            "tokens": 1686
+          },
+          {
+            "case_id": "ext_js_02_detect_child_process",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "command_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 63.149795700010145,
+            "tokens": 2158
+          },
+          {
+            "case_id": "ext_js_03_html_template_xss",
+            "language": "javascript",
+            "pred": [
+              "xss"
+            ],
+            "gt": [
+              "xss"
+            ],
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 42.93161820001842,
+            "tokens": 810
+          },
+          {
+            "case_id": "ext_js_04_mustache_escape_xss",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "xss"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 46.727112700013095,
+            "tokens": 1511
+          },
+          {
+            "case_id": "ext_js_05_md5_password",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "cryptographic_weakness"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 46.66601339999761,
+            "tokens": 1618
+          },
+          {
+            "case_id": "ext_js_06_hardcoded_hmac_key",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "hardcoded_secret"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 102.73606519999157,
+            "tokens": 1633
+          },
+          {
+            "case_id": "ext_js_07_non_literal_fs_path",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "path_traversal"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 87.7571481999912,
+            "tokens": 2765
+          },
+          {
+            "case_id": "ext_js_08_eval_expression",
+            "language": "javascript",
+            "pred": [],
+            "gt": [
+              "code_injection"
+            ],
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "elapsed": 77.28787670000747,
+            "tokens": 2100
+          },
+          {
+            "case_id": "ext_clean_py_01_subprocess_fixed",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 82.16917239999748,
+            "tokens": 2320
+          },
+          {
+            "case_id": "ext_clean_py_02_defused_xml_fixed",
+            "language": "python",
+            "pred": [
+              "xss"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 77.07529369999247,
+            "tokens": 2218
+          },
+          {
+            "case_id": "ext_clean_py_03_os_exec_ok",
+            "language": "python",
+            "pred": [
+              "command_injection"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 50.056974500010256,
+            "tokens": 1628
+          },
+          {
+            "case_id": "ext_clean_py_04_spawn_process_ok",
+            "language": "python",
+            "pred": [
+              "command_injection",
+              "path_traversal"
+            ],
+            "gt": [],
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "elapsed": 78.08427269999811,
+            "tokens": 2161
+          },
+          {
+            "case_id": "ext_clean_py_05_asyncio_exec_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 29.793427299984614,
+            "tokens": 1288
+          },
+          {
+            "case_id": "ext_clean_py_06_annotations_ok",
+            "language": "python",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 51.2971477000101,
+            "tokens": 1675
+          },
+          {
+            "case_id": "ext_clean_js_01_spawn_shell_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 50.54622499998368,
+            "tokens": 1606
+          },
+          {
+            "case_id": "ext_clean_js_02_path_join_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 92.42560109999613,
+            "tokens": 2513
+          },
+          {
+            "case_id": "ext_clean_js_03_md5_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 27.91279570000188,
+            "tokens": 1163
+          },
+          {
+            "case_id": "ext_clean_js_04_require_ok",
+            "language": "javascript",
+            "pred": [],
+            "gt": [],
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "elapsed": 86.40793319999648,
+            "tokens": 2305
+          }
+        ]
+      }
+    ]
+  }
+}

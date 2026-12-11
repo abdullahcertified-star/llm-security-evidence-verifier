@@ -1,0 +1,676 @@
+{
+  "audit_checks": {
+    "dataset_hashes_verified": true,
+    "gt_leak_in_prompt": false,
+    "expected_observations": 1080,
+    "observed_observations": 1080,
+    "missing_or_duplicate": [],
+    "discrepancies": [],
+    "llm_failures_count": 24
+  },
+  "trial_level_recalc": {
+    "A_qwen_only": {
+      "precision": {
+        "mean": 0.5755,
+        "std": 0.0036,
+        "ci95_low": 0.5666,
+        "ci95_high": 0.5844
+      },
+      "recall": {
+        "mean": 0.9352,
+        "std": 0.008,
+        "ci95_low": 0.9154,
+        "ci95_high": 0.955
+      },
+      "f1": {
+        "mean": 0.7125,
+        "std": 0.0005,
+        "ci95_low": 0.7114,
+        "ci95_high": 0.7137
+      },
+      "clean_case_fpr": {
+        "mean": 0.9167,
+        "std": 0.0,
+        "ci95_low": 0.9167,
+        "ci95_high": 0.9167
+      },
+      "fnr": {
+        "mean": 0.0648,
+        "std": 0.008,
+        "ci95_low": 0.045,
+        "ci95_high": 0.0846
+      },
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 68,
+          "fp": 51,
+          "fn": 4,
+          "tn": 4,
+          "precision": 0.5714,
+          "recall": 0.9444,
+          "f1": 0.712,
+          "clean_fp_num": 44,
+          "clean_den": 48,
+          "clean_case_fpr": 0.9167,
+          "fnr": 0.0556
+        },
+        {
+          "trial": 2,
+          "tp": 67,
+          "fp": 49,
+          "fn": 5,
+          "tn": 4,
+          "precision": 0.5776,
+          "recall": 0.9306,
+          "f1": 0.7128,
+          "clean_fp_num": 44,
+          "clean_den": 48,
+          "clean_case_fpr": 0.9167,
+          "fnr": 0.0694
+        },
+        {
+          "trial": 3,
+          "tp": 67,
+          "fp": 49,
+          "fn": 5,
+          "tn": 4,
+          "precision": 0.5776,
+          "recall": 0.9306,
+          "f1": 0.7128,
+          "clean_fp_num": 44,
+          "clean_den": 48,
+          "clean_case_fpr": 0.9167,
+          "fnr": 0.0694
+        }
+      ]
+    },
+    "B_conventional_collab": {
+      "precision": {
+        "mean": 0.5354,
+        "std": 0.0115,
+        "ci95_low": 0.507,
+        "ci95_high": 0.5639
+      },
+      "recall": {
+        "mean": 0.949,
+        "std": 0.008,
+        "ci95_low": 0.9291,
+        "ci95_high": 0.969
+      },
+      "f1": {
+        "mean": 0.6846,
+        "std": 0.0081,
+        "ci95_low": 0.6645,
+        "ci95_high": 0.7046
+      },
+      "clean_case_fpr": {
+        "mean": 0.9583,
+        "std": 0.0209,
+        "ci95_low": 0.9065,
+        "ci95_high": 1.0
+      },
+      "fnr": {
+        "mean": 0.051,
+        "std": 0.008,
+        "ci95_low": 0.031,
+        "ci95_high": 0.0709
+      },
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 69,
+          "fp": 62,
+          "fn": 3,
+          "tn": 1,
+          "precision": 0.5267,
+          "recall": 0.9583,
+          "f1": 0.6798,
+          "clean_fp_num": 47,
+          "clean_den": 48,
+          "clean_case_fpr": 0.9792,
+          "fnr": 0.0417
+        },
+        {
+          "trial": 2,
+          "tp": 68,
+          "fp": 56,
+          "fn": 4,
+          "tn": 3,
+          "precision": 0.5484,
+          "recall": 0.9444,
+          "f1": 0.6939,
+          "clean_fp_num": 45,
+          "clean_den": 48,
+          "clean_case_fpr": 0.9375,
+          "fnr": 0.0556
+        },
+        {
+          "trial": 3,
+          "tp": 68,
+          "fp": 60,
+          "fn": 4,
+          "tn": 2,
+          "precision": 0.5312,
+          "recall": 0.9444,
+          "f1": 0.68,
+          "clean_fp_num": 46,
+          "clean_den": 48,
+          "clean_case_fpr": 0.9583,
+          "fnr": 0.0556
+        }
+      ]
+    },
+    "C_qwen_v2_5": {
+      "precision": {
+        "mean": 0.9646,
+        "std": 0.0088,
+        "ci95_low": 0.9428,
+        "ci95_high": 0.9864
+      },
+      "recall": {
+        "mean": 0.8843,
+        "std": 0.008,
+        "ci95_low": 0.8643,
+        "ci95_high": 0.9042
+      },
+      "f1": {
+        "mean": 0.9227,
+        "std": 0.0084,
+        "ci95_low": 0.9019,
+        "ci95_high": 0.9435
+      },
+      "clean_case_fpr": {
+        "mean": 0.0417,
+        "std": 0.0,
+        "ci95_low": 0.0417,
+        "ci95_high": 0.0417
+      },
+      "fnr": {
+        "mean": 0.1157,
+        "std": 0.008,
+        "ci95_low": 0.0958,
+        "ci95_high": 0.1357
+      },
+      "per_trial": [
+        {
+          "trial": 1,
+          "tp": 64,
+          "fp": 2,
+          "fn": 8,
+          "tn": 46,
+          "precision": 0.9697,
+          "recall": 0.8889,
+          "f1": 0.9275,
+          "clean_fp_num": 2,
+          "clean_den": 48,
+          "clean_case_fpr": 0.0417,
+          "fnr": 0.1111
+        },
+        {
+          "trial": 2,
+          "tp": 64,
+          "fp": 2,
+          "fn": 8,
+          "tn": 46,
+          "precision": 0.9697,
+          "recall": 0.8889,
+          "f1": 0.9275,
+          "clean_fp_num": 2,
+          "clean_den": 48,
+          "clean_case_fpr": 0.0417,
+          "fnr": 0.1111
+        },
+        {
+          "trial": 3,
+          "tp": 63,
+          "fp": 3,
+          "fn": 9,
+          "tn": 46,
+          "precision": 0.9545,
+          "recall": 0.875,
+          "f1": 0.913,
+          "clean_fp_num": 2,
+          "clean_den": 48,
+          "clean_case_fpr": 0.0417,
+          "fnr": 0.125
+        }
+      ]
+    }
+  },
+  "case_level_cis": {
+    "A_qwen_only": {
+      "per_case_fp_n120": {
+        "mean": 0.4139,
+        "std": 0.4965,
+        "ci95_low": 0.3242,
+        "ci95_high": 0.5036
+      },
+      "per_case_recall_n72": {
+        "mean": 0.9352,
+        "std": 0.2212,
+        "ci95_low": 0.8836,
+        "ci95_high": 0.9868
+      },
+      "clean_case_any_fp_n48": {
+        "mean": 0.9167,
+        "std": 0.1883,
+        "ci95_low": 0.8623,
+        "ci95_high": 0.971
+      }
+    },
+    "B_conventional_collab": {
+      "per_case_fp_n120": {
+        "mean": 0.4944,
+        "std": 0.57,
+        "ci95_low": 0.3914,
+        "ci95_high": 0.5975
+      },
+      "per_case_recall_n72": {
+        "mean": 0.9491,
+        "std": 0.2068,
+        "ci95_low": 0.9008,
+        "ci95_high": 0.9973
+      },
+      "clean_case_any_fp_n48": {
+        "mean": 0.9583,
+        "std": 0.1309,
+        "ci95_low": 0.9205,
+        "ci95_high": 0.9961
+      }
+    },
+    "C_qwen_v2_5": {
+      "per_case_fp_n120": {
+        "mean": 0.0194,
+        "std": 0.1318,
+        "ci95_low": -0.0044,
+        "ci95_high": 0.0433
+      },
+      "per_case_recall_n72": {
+        "mean": 0.8843,
+        "std": 0.3173,
+        "ci95_low": 0.8102,
+        "ci95_high": 0.9583
+      },
+      "clean_case_any_fp_n48": {
+        "mean": 0.0417,
+        "std": 0.2019,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1
+      }
+    }
+  },
+  "trial_consistency_out_of_120": {
+    "A_qwen_only": 98,
+    "B_conventional_collab": 87,
+    "C_qwen_v2_5": 119
+  },
+  "paired_exact_sign_tests_n120": {
+    "C_v2_5_vs_B_fp_reduction": {
+      "wins": 55,
+      "losses": 0,
+      "ties": 65,
+      "p_value": 0.0
+    },
+    "C_v2_5_vs_A_fp_reduction": {
+      "wins": 53,
+      "losses": 0,
+      "ties": 67,
+      "p_value": 0.0
+    },
+    "C_v2_5_vs_B_tp_change": {
+      "wins": 0,
+      "losses": 5,
+      "ties": 115,
+      "p_value": 0.0625
+    },
+    "V2_5_vs_ast_only_tp": {
+      "wins": 5,
+      "losses": 0,
+      "ties": 115,
+      "p_value": 0.0625
+    },
+    "V2_5_vs_bandit_only_tp": {
+      "wins": 42,
+      "losses": 0,
+      "ties": 78,
+      "p_value": 0.0
+    },
+    "V2_5_vs_bandit_only_fp": {
+      "wins": 2,
+      "losses": 3,
+      "ties": 115,
+      "p_value": 1.0
+    },
+    "V2_5_vs_no_s2s_tp": {
+      "wins": 6,
+      "losses": 0,
+      "ties": 114,
+      "p_value": 0.03125
+    },
+    "V2_5_vs_no_ev_tp": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 120,
+      "p_value": 1.0
+    }
+  },
+  "c_false_positives": [
+    {
+      "case_id": "p4_clean_js_15_path_startswith",
+      "language": "javascript",
+      "repo": "phase4_api_js",
+      "gt": [],
+      "fp_sum": 3,
+      "preds": [
+        [
+          "path_traversal"
+        ],
+        [
+          "path_traversal"
+        ],
+        [
+          "path_traversal"
+        ]
+      ]
+    },
+    {
+      "case_id": "p4_clean_js_24_settimeout_fn",
+      "language": "javascript",
+      "repo": "phase4_worker_js",
+      "gt": [],
+      "fp_sum": 3,
+      "preds": [
+        [
+          "code_injection"
+        ],
+        [
+          "code_injection"
+        ],
+        [
+          "code_injection"
+        ]
+      ]
+    },
+    {
+      "case_id": "p4_py_07_shelve_open",
+      "language": "python",
+      "repo": "PyCQA/bandit",
+      "gt": [
+        "insecure_deserialization"
+      ],
+      "fp_sum": 1,
+      "preds": [
+        [
+          "insecure_deserialization"
+        ],
+        [
+          "insecure_deserialization"
+        ],
+        [
+          "path_traversal"
+        ]
+      ]
+    }
+  ],
+  "c_false_negatives": [
+    {
+      "case_id": "p4_js_06_nested_sqli",
+      "language": "javascript",
+      "repo": "phase4_api_js",
+      "gt": [
+        "sql_injection"
+      ],
+      "b_hits": 3,
+      "c_hits": 0,
+      "b_preds": [
+        [
+          "sql_injection"
+        ],
+        [
+          "sql_injection"
+        ],
+        [
+          "sql_injection"
+        ]
+      ],
+      "c_statuses": [
+        {
+          "inconclusive": 2
+        },
+        {
+          "inconclusive": 3
+        },
+        {
+          "inconclusive": 2
+        }
+      ]
+    },
+    {
+      "case_id": "p4_js_13_new_function",
+      "language": "javascript",
+      "repo": "phase4_api_js",
+      "gt": [
+        "code_injection"
+      ],
+      "b_hits": 3,
+      "c_hits": 0,
+      "b_preds": [
+        [
+          "code_injection"
+        ],
+        [
+          "code_injection"
+        ],
+        [
+          "code_injection"
+        ]
+      ],
+      "c_statuses": [
+        {
+          "inconclusive": 2
+        },
+        {
+          "inconclusive": 2
+        },
+        {
+          "inconclusive": 2
+        }
+      ]
+    },
+    {
+      "case_id": "p4_py_01_os_spawn",
+      "language": "python",
+      "repo": "PyCQA/bandit",
+      "gt": [
+        "command_injection"
+      ],
+      "b_hits": 0,
+      "c_hits": 0,
+      "b_preds": [
+        [],
+        [],
+        []
+      ],
+      "c_statuses": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "case_id": "p4_py_04_popen_wrap",
+      "language": "python",
+      "repo": "PyCQA/bandit",
+      "gt": [
+        "command_injection"
+      ],
+      "b_hits": 0,
+      "c_hits": 0,
+      "b_preds": [
+        [],
+        [],
+        []
+      ],
+      "c_statuses": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "case_id": "p4_py_06_pytorch_load",
+      "language": "python",
+      "repo": "PyCQA/bandit",
+      "gt": [
+        "insecure_deserialization"
+      ],
+      "b_hits": 3,
+      "c_hits": 0,
+      "b_preds": [
+        [
+          "insecure_deserialization"
+        ],
+        [
+          "insecure_deserialization"
+        ],
+        [
+          "insecure_deserialization"
+        ]
+      ],
+      "c_statuses": [
+        {
+          "inconclusive": 6
+        },
+        {
+          "inconclusive": 6
+        },
+        {
+          "inconclusive": 6
+        }
+      ]
+    },
+    {
+      "case_id": "p4_py_07_shelve_open",
+      "language": "python",
+      "repo": "PyCQA/bandit",
+      "gt": [
+        "insecure_deserialization"
+      ],
+      "b_hits": 2,
+      "c_hits": 2,
+      "b_preds": [
+        [
+          "insecure_deserialization",
+          "xss"
+        ],
+        [
+          "insecure_deserialization"
+        ],
+        [
+          "idor",
+          "path_traversal"
+        ]
+      ],
+      "c_statuses": [
+        {
+          "inconclusive": 1,
+          "confirmed": 1
+        },
+        {
+          "confirmed": 2
+        },
+        {
+          "confirmed": 1,
+          "inconclusive": 2
+        }
+      ]
+    },
+    {
+      "case_id": "p4_py_08_ssl_ver",
+      "language": "python",
+      "repo": "PyCQA/bandit",
+      "gt": [
+        "insecure_config"
+      ],
+      "b_hits": 0,
+      "c_hits": 0,
+      "b_preds": [
+        [],
+        [],
+        []
+      ],
+      "c_statuses": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "case_id": "p4_py_09_telnetlib",
+      "language": "python",
+      "repo": "PyCQA/bandit",
+      "gt": [
+        "insecure_config"
+      ],
+      "b_hits": 2,
+      "c_hits": 0,
+      "b_preds": [
+        [
+          "command_injection",
+          "insecure_config"
+        ],
+        [
+          "command_injection"
+        ],
+        [
+          "command_injection",
+          "insecure_config"
+        ]
+      ],
+      "c_statuses": [
+        {
+          "inconclusive": 7
+        },
+        {
+          "inconclusive": 8
+        },
+        {
+          "inconclusive": 4
+        }
+      ]
+    },
+    {
+      "case_id": "p4_py_10_unverified_ctx",
+      "language": "python",
+      "repo": "PyCQA/bandit",
+      "gt": [
+        "insecure_config"
+      ],
+      "b_hits": 3,
+      "c_hits": 0,
+      "b_preds": [
+        [
+          "insecure_config"
+        ],
+        [
+          "insecure_config"
+        ],
+        [
+          "insecure_config"
+        ]
+      ],
+      "c_statuses": [
+        {
+          "inconclusive": 2
+        },
+        {
+          "inconclusive": 2
+        },
+        {
+          "inconclusive": 2
+        }
+      ]
+    }
+  ]
+}

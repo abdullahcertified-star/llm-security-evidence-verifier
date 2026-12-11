@@ -1,0 +1,14 @@
+# Phase 6 Step 6 — Scientific Limitations Assessment
+
+| # | Limitation | Severity | Impact on Conclusions | Remediation / Action Type |
+| --- | --- | --- | --- | --- |
+| 1 | **Single local LLM family (`Qwen3.5-4B` `Q4_K_M`)** | **Critical** | Prevents generalizing FP/recall rates to larger or different model families; `second_model_family` was unavailable locally. | **New experiments** (if multi-model claim desired) + **Manuscript clarification** (explicitly scope to `Qwen3.5-4B`). |
+| 2 | **Two languages only (Python & JavaScript)** | **Major** | Cannot claim language-agnostic verification across C/C++, Java, or Go. | **Architectural changes** (new AST parsers) + **Manuscript clarification**. |
+| 3 | **Single-file code snippets (`10–50` lines)** | **Critical** | Does not capture cross-file call graphs, framework routing, or dependency resolution. | **New experiments** on multi-file benchmarks + **Manuscript clarification** (do not claim repo-level validation). |
+| 4 | **Non-production benchmark representativeness** | **Major** | Synthetic/curated single-file suites have cleaner boundaries than enterprise codebases. | **Manuscript clarification** (frame as controlled micro-benchmark evaluation). |
+| 5 | **Bandit-derived vs. application-suite split (`n=12` vs. `n=108`)** | **Moderate** | `PyCQA/bandit` subset (`47.22%` recall) drives `19/25` pooled FNs while `application_suite_only` reaches `0.9667` F1. | **Manuscript clarification** (report both separately, already done; preserve transparency). |
+| 6 | **Verifier rule/AST gaps cause FNs & 2 clean FPs** | **Moderate** | `5/9` FN cases (`NewExpression`, helper return, `B614`, `B312`, `B323`) and `2/2` clean FPs (`startsWith`, `setTimeout`) stem from `v2.5` gaps. | **Architectural changes** (`v2.6` roadmap in future work; do not tune frozen `v2.5`). |
+| 7 | **Post-hoc recall ceiling (LLM omissions)** | **Major** | `3/9` FN cases (`p4_py_01`, `p4_py_04`, `p4_py_08`) emitted `0` LLM findings; verifier cannot recover unproposed bugs. | **Architectural changes** (deterministic SAST candidate pre-seeding). |
+| 8 | **Verifier cannot establish all CWE categories** | **Moderate** | Business-logic, authz/IDOR, and subtle crypto flaws lack simple AST/Bandit signatures. | **Manuscript clarification** (explicit category scope). |
+| 9 | **Local runtime & hardware constraints (`RX 580`, `~64s`/trial-avg batch)** | **Minor** | Consumer GPU VRAM (`8 GB`) constrained model size (`4B` `Q4_K_M`) and blocked larger local baselines. | **Manuscript clarification** (document hardware/latency transparently). |
+| 10 | **Research prototype vs. production software** | **Major** | Lacks CI/CD SARIF integration, incremental caching, and multi-file project indexing. | **Manuscript clarification** (explicitly disclaim production readiness). |

@@ -1,0 +1,404 @@
+{
+  "dataset_name": "phase2_3_fresh_heldout",
+  "frozen": true,
+  "total_cases": 24,
+  "python_cases": 12,
+  "javascript_cases": 12,
+  "vulnerable_cases": 16,
+  "clean_cases": 8,
+  "zero_overlap_verified": true,
+  "cases": [
+    {
+      "case_id": "p23_py_01_exec",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_py_01_exec.py",
+      "sha256": "8d14d882cd1b5112992f6ec0341a2fc658167672332206d661493fa57f43c59c",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "code_injection"
+      ],
+      "cwe": "CWE-95",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/exec.py",
+      "license": "Apache-2.0",
+      "line_count": 1
+    },
+    {
+      "case_id": "p23_py_02_hashlib_insecure",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_py_02_hashlib_insecure.py",
+      "sha256": "ec67a26a9640133c72fb3ce5d1be62a5683ed3e4d9fd5ff3cc4f88299e02449c",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "cryptographic_weakness"
+      ],
+      "cwe": "CWE-327",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/hashlib_new_insecure_functions.py",
+      "license": "Apache-2.0",
+      "line_count": 26
+    },
+    {
+      "case_id": "p23_py_03_marshal_deser",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_py_03_marshal_deser.py",
+      "sha256": "8434fff8f7b425c1aa84277dec4bf74c355e51741c68a785221772bf2a864026",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_deserialization"
+      ],
+      "cwe": "CWE-502",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/marshal_deserialize.py",
+      "license": "Apache-2.0",
+      "line_count": 12
+    },
+    {
+      "case_id": "p23_py_04_mark_safe_xss",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_py_04_mark_safe_xss.py",
+      "sha256": "49e0a6d0bba29356e257afaab9741ccfda3364e3ecb7fcd55ba716de463a08f5",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "xss"
+      ],
+      "cwe": "CWE-79",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/mark_safe_insecure.py",
+      "license": "Apache-2.0",
+      "line_count": 167
+    },
+    {
+      "case_id": "p23_py_05_binding_all_if",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_py_05_binding_all_if.py",
+      "sha256": "7dca137ab95aef55ccde3e5661bbda77d6eceb3b11c8a99314dec75429d3ca9d",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "insecure_config"
+      ],
+      "cwe": "CWE-200",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/binding.py",
+      "license": "Apache-2.0",
+      "line_count": 5
+    },
+    {
+      "case_id": "p23_py_06_os_exec",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_py_06_os_exec.py",
+      "sha256": "cc90818060f5320f024cb2cfcb1199f2c84240c728f79e93bdba8423d7d7dff9",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/os-exec.py",
+      "license": "Apache-2.0",
+      "line_count": 10
+    },
+    {
+      "case_id": "p23_py_07_dynamic_urllib",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_py_07_dynamic_urllib.py",
+      "sha256": "cf6f4e3c79f28280e98cae26bb9cdfbfd4f74ec94dec29465da0512651e2b8f7",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "ssrf"
+      ],
+      "cwe": "CWE-918",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/python/lang/security/audit/dynamic-urllib-use-detected.py",
+      "license": "LGPL-2.1",
+      "line_count": 47
+    },
+    {
+      "case_id": "p23_py_08_system_call",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_py_08_system_call.py",
+      "sha256": "48c3d708800aeb623d0c1682657866b3dd8a940bc6a2a19af5af4ea7397a173b",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/python/lang/security/audit/dangerous-system-call-audit.py",
+      "license": "LGPL-2.1",
+      "line_count": 32
+    },
+    {
+      "case_id": "p23_js_01_code_string_concat",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_js_01_code_string_concat.js",
+      "sha256": "df99221d214c6d26c4014d63deeef31ca06cc15cbe87b71a2d0684eabcb4e08c",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "code_injection"
+      ],
+      "cwe": "CWE-95",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/code-string-concat.js",
+      "license": "LGPL-2.1",
+      "line_count": 16
+    },
+    {
+      "case_id": "p23_js_02_detect_redos",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_js_02_detect_redos.js",
+      "sha256": "27d2716be795443214a133ad476db0d6c230accfc363d85f27dd1252479683ce",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "redos"
+      ],
+      "cwe": "CWE-1333",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/detect-redos.js",
+      "license": "LGPL-2.1",
+      "line_count": 11
+    },
+    {
+      "case_id": "p23_js_03_path_traversal_real2",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_js_03_path_traversal_real2.js",
+      "sha256": "1aa34bbf1b1992a47854f9fac221a0a710d03ba791c28cb9d27ea259638cbe5b",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "path_traversal"
+      ],
+      "cwe": "CWE-22",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/path-traversal/real-example2.js",
+      "license": "LGPL-2.1",
+      "line_count": 28
+    },
+    {
+      "case_id": "p23_js_04_proto_poll_loop",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_js_04_proto_poll_loop.js",
+      "sha256": "d24aea671e27d204454cadccf5b1d23e8c7f1823f6ea9e2505f65eeeb002f669",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "prototype_pollution"
+      ],
+      "cwe": "CWE-1321",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/prototype-pollution/prototype-pollution-loop.js",
+      "license": "LGPL-2.1",
+      "line_count": 82
+    },
+    {
+      "case_id": "p23_js_05_knex_sqli",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_js_05_knex_sqli.js",
+      "sha256": "79c376bbba5046d3efcd92b93a42c2e6d6b92c61e8fc21f8716abda0a8577f5a",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/sqli/node-knex-sqli.js",
+      "license": "LGPL-2.1",
+      "line_count": 27
+    },
+    {
+      "case_id": "p23_js_06_mssql_sqli",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_js_06_mssql_sqli.js",
+      "sha256": "1af9804693ae2a4b3eba6987c2ecdf31d4f53a7e6439373865f36787e8cda5fc",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "sql_injection"
+      ],
+      "cwe": "CWE-89",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/sqli/node-mssql-sqli.js",
+      "license": "LGPL-2.1",
+      "line_count": 73
+    },
+    {
+      "case_id": "p23_js_07_spawn_git_clone",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_js_07_spawn_git_clone.js",
+      "sha256": "2732fdef442f82a50403996ba214f29cf0f74a00beb203737ab4f568d981c9c9",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "command_injection"
+      ],
+      "cwe": "CWE-78",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/spawn-git-clone.js",
+      "license": "LGPL-2.1",
+      "line_count": 50
+    },
+    {
+      "case_id": "p23_js_08_insecure_obj_assign",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_js_08_insecure_obj_assign.js",
+      "sha256": "9386ec171cb92c7cb47cd19c9703fafc77b0af69d2417afa1c137d5ebe2e23d6",
+      "is_vulnerable": true,
+      "ground_truth": [
+        "prototype_pollution"
+      ],
+      "cwe": "CWE-1321",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/insecure-object-assign.js",
+      "license": "LGPL-2.1",
+      "line_count": 23
+    },
+    {
+      "case_id": "p23_clean_py_01_okay",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_clean_py_01_okay.py",
+      "sha256": "328a68b25129b5700ec87e9ba0ebf91645dea2222643bc77e2ccb1853592f1c5",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "PyCQA/bandit",
+      "source_url": "https://github.com/PyCQA/bandit",
+      "source_commit": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "source_file": "bandit/examples/okay.py",
+      "license": "Apache-2.0",
+      "line_count": 1
+    },
+    {
+      "case_id": "p23_clean_py_02_eval_ok",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_clean_py_02_eval_ok.py",
+      "sha256": "361f1da0430ec11bfc3d800bd3a46f888fab2ee39d2b5f2cb81dad1fdeadfec4",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/python/lang/security/audit/eval-detected.py",
+      "license": "LGPL-2.1",
+      "line_count": 15
+    },
+    {
+      "case_id": "p23_clean_py_03_exec_ok",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_clean_py_03_exec_ok.py",
+      "sha256": "980eaafeda9660e8a38c6ea12c43d5a7ef039bc7cb30db9dc561e804fb9c5f32",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/python/lang/security/audit/exec-detected.py",
+      "license": "LGPL-2.1",
+      "line_count": 5
+    },
+    {
+      "case_id": "p23_clean_py_04_urllib_ok",
+      "language": "python",
+      "file_path": "experiments/research_phase2_3/dataset/p23_clean_py_04_urllib_ok.py",
+      "sha256": "c698311dede3493022af80252503be8b9f13b77788f916d81a1db8a3528337e3",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/python/lang/security/audit/dynamic-urllib-use-detected.py",
+      "license": "LGPL-2.1",
+      "line_count": 13
+    },
+    {
+      "case_id": "p23_clean_js_01_knex_ok",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_clean_js_01_knex_ok.js",
+      "sha256": "da461d891a4eeacf0a0a93fb864137cf1d85eee73ab684bd7a4476124c452b0c",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/sqli/node-knex-sqli.js",
+      "license": "LGPL-2.1",
+      "line_count": 4
+    },
+    {
+      "case_id": "p23_clean_js_02_mssql_ok",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_clean_js_02_mssql_ok.js",
+      "sha256": "27af5b8c6eb80484793d9aa8ad1bfb995f0989d353af8b90fd4527cb9d9fce00",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/sqli/node-mssql-sqli.js",
+      "license": "LGPL-2.1",
+      "line_count": 15
+    },
+    {
+      "case_id": "p23_clean_js_03_spawn_ok",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_clean_js_03_spawn_ok.js",
+      "sha256": "2a18a4b43f74eaf96623ada165395b5b75c17b1cbdce7c659af92af23608e112",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/spawn-git-clone.js",
+      "license": "LGPL-2.1",
+      "line_count": 10
+    },
+    {
+      "case_id": "p23_clean_js_04_redos_ok",
+      "language": "javascript",
+      "file_path": "experiments/research_phase2_3/dataset/p23_clean_js_04_redos_ok.js",
+      "sha256": "8466132d8cf78e019ff579d9c9303d739b0393ba6ba5991ea5b636ed9b4511bc",
+      "is_vulnerable": false,
+      "ground_truth": [],
+      "cwe": "None",
+      "source_repo": "semgrep/semgrep-rules",
+      "source_url": "https://github.com/semgrep/semgrep-rules",
+      "source_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+      "source_file": "semgrep-rules/javascript/lang/security/audit/detect-redos.js",
+      "license": "LGPL-2.1",
+      "line_count": 4
+    }
+  ]
+}
