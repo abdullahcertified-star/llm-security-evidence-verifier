@@ -93,12 +93,25 @@ python -m venv .venv
 - **`PyCQA/bandit` Examples (`51` files across Phases 2 External–4):** `Apache-2.0` (`PyCQA`, commit `cc4f8e86`); `4` files carry inline §4(b) modification headers in this public export ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), [`notices/BANDIT_4B_MODIFICATION_NOTICES.txt`](notices/BANDIT_4B_MODIFICATION_NOTICES.txt)).
 - **Excluded Files:** See [`PUBLIC_RELEASE_EXCLUSIONS.md`](PUBLIC_RELEASE_EXCLUSIONS.md).
 
+### Citation & Zenodo Archival
+
+- **GitHub Repository:** [https://github.com/abdullahcertified-star/llm-security-evidence-verifier](https://github.com/abdullahcertified-star/llm-security-evidence-verifier)
+- **Latest Release (`v1.0.1`):** [https://github.com/abdullahcertified-star/llm-security-evidence-verifier/releases/tag/v1.0.1](https://github.com/abdullahcertified-star/llm-security-evidence-verifier/releases/tag/v1.0.1)
+- **Zenodo Version Record (`v1.0.1`):** [https://zenodo.org/records/25100489](https://zenodo.org/records/25100489)
+- **Concept DOI (all versions — recommended primary citation):** [`10.5281/zenodo.25100488`](https://doi.org/10.5281/zenodo.25100488) *(always resolves to the latest archived version)*
+- **Version DOI (`v1.0.1` exact snapshot):** [`10.5281/zenodo.25100489`](https://doi.org/10.5281/zenodo.25100489) *(permanently resolves to the `v1.0.1` release snapshot)*
+
+See [`CITATION.cff`](CITATION.cff) and [`CITATION.bib`](CITATION.bib):
+
 ```bibtex
-@misc{rashid2026llm_security_evidence_verifier,
-  author = {Rashid, Muhammad Abdullah},
-  title  = {Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection},
-  year   = {2026},
-  url    = {https://github.com/abdullahcertified-star/llm-security-evidence-verifier},
-  note   = {ORCID: 0009-0000-7692-7150; Clean public research release}
+@software{rashid2026llm_security_evidence_verifier,
+  author  = {Rashid, Muhammad Abdullah},
+  title   = {Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection},
+  version = {1.0.1},
+  year    = {2026},
+  url     = {https://github.com/abdullahcertified-star/llm-security-evidence-verifier},
+  doi     = {10.5281/zenodo.25100488},
+  license = {Apache-2.0},
+  note    = {Concept DOI: https://doi.org/10.5281/zenodo.25100488; v1.0.1 Version DOI: https://doi.org/10.5281/zenodo.25100489; ORCID: https://orcid.org/0009-0000-7692-7150}
 }
 ```
