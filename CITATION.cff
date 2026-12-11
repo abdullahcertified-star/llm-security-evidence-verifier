@@ -2,7 +2,8 @@ cff-version: 1.2.0
 type: software
 title: "Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection"
 message: "If you use this research software or benchmark artifact, please cite it using the metadata in this file."
-version: "1.0.0"
+version: "1.0.1"
+date-released: "2026-12-11"
 authors:
   - family-names: "Rashid"
     given-names: "Muhammad Abdullah"
@@ -27,4 +28,3 @@ keywords:
 repository-code: "https://github.com/abdullahcertified-star/llm-security-evidence-verifier"
 url: "https://github.com/abdullahcertified-star/llm-security-evidence-verifier"
 license: Apache-2.0
-commit: "65f0b177ae40f12bf58157c35a4375106718935c"
