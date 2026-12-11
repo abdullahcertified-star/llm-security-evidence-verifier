@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+type: software
+title: "Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection"
+message: "If you use this research software or benchmark artifact, please cite it using the metadata in this file."
+version: "1.0.0"
+authors:
+  - family-names: "Rashid"
+    given-names: "Muhammad Abdullah"
+    orcid: "https://orcid.org/0009-0000-7692-7150"
+    affiliation: "Independent Researcher, Faisalabad, Pakistan"
+abstract: >-
+  Deterministic, zero-LLM post-hoc evidence verification framework (EvidenceVerifier v2.5)
+  combining Python ast and JavaScript esprima sink/guard checks, intra-procedural source-to-sink
+  tracking, and guarded Bandit corroboration to suppress false positives and multi-agent alert
+  amplification in local Qwen3.5-4B (Q4_K_M) single-file vulnerability detection. Third-party
+  PyCQA/bandit examples retain Apache-2.0 attribution (with inline Section 4(b) notices on four
+  modified files), and curated benchmark suites retain MIT terms as documented in NOTICE and
+  THIRD_PARTY_NOTICES.md.
+keywords:
+  - software-vulnerability-detection
+  - large-language-models
+  - false-positive-reduction
+  - static-analysis
+  - abstract-syntax-tree
+  - evidence-verification
+  - empirical-software-engineering
+repository-code: "https://github.com/abdullahcertified-star/llm-security-evidence-verifier"
+url: "https://github.com/abdullahcertified-star/llm-security-evidence-verifier"
+license: Apache-2.0
+commit: "65f0b177ae40f12bf58157c35a4375106718935c"
