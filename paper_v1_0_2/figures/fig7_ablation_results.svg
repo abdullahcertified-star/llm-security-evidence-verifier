@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Arial, Helvetica, sans-serif">
+  <title>Figure 7: Phase 4 Component Ablation Results (n=120, 3 Trials per Config)</title>
+  <rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Figure 7: Phase 4 Component Ablation Results (n=120, 3 Trials per Config)</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="329" text-anchor="end" font-size="11" fill="#4b5563">0.0</text>
+  <line x1="70" y1="275" x2="870" y2="275" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="279" text-anchor="end" font-size="11" fill="#4b5563">0.2</text>
+  <line x1="70" y1="225" x2="870" y2="225" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="229" text-anchor="end" font-size="11" fill="#4b5563">0.4</text>
+  <line x1="70" y1="175" x2="870" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="179" text-anchor="end" font-size="11" fill="#4b5563">0.6</text>
+  <line x1="70" y1="125" x2="870" y2="125" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="129" text-anchor="end" font-size="11" fill="#4b5563">0.8</text>
+  <line x1="70" y1="75" x2="870" y2="75" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="79" text-anchor="end" font-size="11" fill="#4b5563">1.0</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#374151" stroke-width="1.5"/>
+  <text x="20" y="200.0" text-anchor="middle" font-size="11" fill="#374151" transform="rotate(-90 20 200.0)">Score (0.0 - 1.0)</text>
+  <rect x="92.4" y="84" width="26.8" height="241" fill="#2563eb" rx="2"/>
+  <text x="105.8" y="80" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="121.2" y="104" width="26.8" height="221" fill="#059669" rx="2"/>
+  <text x="134.6" y="100" text-anchor="middle" font-size="9" fill="#111827">0.88</text>
+  <rect x="150.0" y="95" width="26.8" height="230" fill="#7c3aed" rx="2"/>
+  <text x="163.4" y="91" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <rect x="178.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="192.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="150.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 Full</text>
+  <rect x="252.4" y="85" width="26.8" height="240" fill="#2563eb" rx="2"/>
+  <text x="265.8" y="81" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="281.2" y="121" width="26.8" height="204" fill="#059669" rx="2"/>
+  <text x="294.6" y="117" text-anchor="middle" font-size="9" fill="#111827">0.82</text>
+  <rect x="310.0" y="104" width="26.8" height="221" fill="#7c3aed" rx="2"/>
+  <text x="323.4" y="100" text-anchor="middle" font-size="9" fill="#111827">0.89</text>
+  <rect x="338.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="352.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="310.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 AST Only</text>
+  <rect x="412.4" y="97" width="26.8" height="228" fill="#2563eb" rx="2"/>
+  <text x="425.8" y="93" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <rect x="441.2" y="250" width="26.8" height="75" fill="#059669" rx="2"/>
+  <text x="454.6" y="246" text-anchor="middle" font-size="9" fill="#111827">0.30</text>
+  <rect x="470.0" y="212" width="26.8" height="113" fill="#7c3aed" rx="2"/>
+  <text x="483.4" y="208" text-anchor="middle" font-size="9" fill="#111827">0.45</text>
+  <rect x="498.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="512.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="470.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 Bandit Only</text>
+  <rect x="572.4" y="85" width="26.8" height="240" fill="#2563eb" rx="2"/>
+  <text x="585.8" y="81" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="601.2" y="125" width="26.8" height="200" fill="#059669" rx="2"/>
+  <text x="614.6" y="121" text-anchor="middle" font-size="9" fill="#111827">0.80</text>
+  <rect x="630.0" y="107" width="26.8" height="218" fill="#7c3aed" rx="2"/>
+  <text x="643.4" y="103" text-anchor="middle" font-size="9" fill="#111827">0.87</text>
+  <rect x="658.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="672.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="630.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 No-S2S</text>
+  <rect x="732.4" y="84" width="26.8" height="241" fill="#2563eb" rx="2"/>
+  <text x="745.8" y="80" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="761.2" y="104" width="26.8" height="221" fill="#059669" rx="2"/>
+  <text x="774.6" y="100" text-anchor="middle" font-size="9" fill="#111827">0.88</text>
+  <rect x="790.0" y="95" width="26.8" height="230" fill="#7c3aed" rx="2"/>
+  <text x="803.4" y="91" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <rect x="818.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="832.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="790.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 No-Fallback</text>
+  <rect x="70" y="362" width="12" height="12" fill="#2563eb" rx="2"/>
+  <text x="86" y="372" font-size="11" fill="#111827">Precision</text>
+  <rect x="230" y="362" width="12" height="12" fill="#059669" rx="2"/>
+  <text x="246" y="372" font-size="11" fill="#111827">Recall</text>
+  <rect x="390" y="362" width="12" height="12" fill="#7c3aed" rx="2"/>
+  <text x="406" y="372" font-size="11" fill="#111827">F1 Score</text>
+  <rect x="550" y="362" width="12" height="12" fill="#dc2626" rx="2"/>
+  <text x="566" y="372" font-size="11" fill="#111827">Clean-Case FPR</text>
+</svg>

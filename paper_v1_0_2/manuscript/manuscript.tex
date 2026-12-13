@@ -1,0 +1,399 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,graphicx,booktabs,hyperref}
+\journal{Information and Software Technology}
+\begin{document}
+\begin{frontmatter}
+\title{Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection}
+\author[indep]{Muhammad Abdullah Rashid\corref{cor1}}
+\ead{abdullah.certified@gmail.com}
+\ead[url]{https://orcid.org/0009-0000-7692-7150}
+\cortext[cor1]{Corresponding author}
+\affiliation[indep]{organization={Independent Researcher}, city={Faisalabad}, country={Pakistan}}
+\begin{abstract}
+\textbf{Context:} Large Language Models (LLMs) emit many false positives on benign code, and multi-agent collaboration can amplify false-positive alert volume.
+
+\textbf{Objective:} Quantify multi-agent false-positive volume amplification and evaluate frozen deterministic verification (\texttt{verifier\_v2\_5}) with a local community ``Uncensored-Aggressive'' fine-tune of \texttt{Qwen3.5-4B} (\texttt{Q4\_K\_M}) on single-file Python/JavaScript modules.
+
+\textbf{Method:} We freeze an AST sink/guard, source-to-sink, and guarded Bandit verifier across 302 cases (0 exact/normalized overlaps), evaluating Phase 3 (n = 40) and Phase 4 (n = 120, 3 trials, 5-config ablation) after freeze, alongside \texttt{Bandit}, \texttt{Semgrep p/default}, standalone \texttt{v2.5} AST, and exploratory \texttt{llama3.2:3b}.
+
+\textbf{Results:} Unverified \texttt{Qwen3.5-4B} yields clean FPR of 0.8958 (Phase 3) and 0.9167 (Phase 4; \texttt{clean\_any\_fp = 1.0000}), while multi-agent collaboration increases clean FP volume (48 $\rightarrow$ 62 Phase 3; 139 $\rightarrow$ 163 Phase 4) and trial-mean clean FPR (0.9375, 0.9583). Frozen \texttt{verifier\_v2\_5} lowers clean FPR to 0.0000 (Phase 3; exact binomial \texttt{p = 3.05e-5} vs. \texttt{A} and \texttt{B}) and 0.0417 (Phase 4; \texttt{p = 2.84e-14}), raising F1 from 0.6911/0.6390 to 0.9001 and from 0.7125/0.6846 to 0.9227 (119/120 consistency; non-significant recall shift -0.0509, 95\% CI \texttt{[-0.1107, +0.0088]}, exact \texttt{p = 0.0781}). Standalone \texttt{v2.5} AST reaches 0.8788 F1 (capturing 79.1\% of the F1 gain, below a pre-specified 80\% threshold). On application suites (n = 108, undocumented provenance), paired binary outcomes showed no statistically significant difference detected between \texttt{C\_qwen\_v2\_5} and standalone \texttt{v2.5} AST (coverage 58/60 vs 56/60, b=2, c=0, p=0.5000; clean any-FP 2/48 vs 1/48, b=1, c=0, p=1.0000; low power, does not establish equivalence), whereas Bandit-derived snippets (n = 12) drop to 0.4722 recall.
+
+\textbf{Conclusions:} Zero-LLM deterministic gating controls 4B local LLM false-positive volume amplification on single-file code; the deterministic analyzer accounts for a substantial share of the gain (79.1\%, below the pre-specified 80\% threshold; standalone \texttt{v2.5} AST reaches 0.8788 F1), the LLM may add a small, model-dependent recall gain (Phase 4 coverage 58/72 vs 64/72, p=0.0703, not statistically significant at the 0.05 level), human review remains essential, and model omissions bound recall.
+
+\textbf{Keywords:} Software vulnerability detection; Large language models; False-positive reduction; Static application security testing; Abstract syntax tree verification; Multi-agent systems
+\end{abstract}
+\begin{highlights}
+\item Multi-agent review amplifies clean FP volume (48->62 P3; 139->163 P4).
+\item Deterministic AST+Bandit gating lowers Qwen3.5-4B clean FPR to 0.0417.
+\item Frozen verifier\_v2\_5 raises Phase 4 F1 from 0.6846-0.7125 to 0.9227.
+\item Standalone AST captures 79.1\% of F1 gain (below 80\% threshold), no LLM.
+\item Single-file Py/JS study (Qwen3.5-4B) plus exploratory llama3.2:3b check.
+\end{highlights}
+\begin{keyword}
+Software vulnerability detection \sep Large language models \sep False-positive reduction \sep Static application security testing \sep Abstract syntax tree verification \sep Multi-agent systems
+\end{keyword}
+\end{frontmatter}
+
+\section{1. Introduction}
+
+Automated software vulnerability detection faces a persistent precision--recall trade-off. Traditional Static Application Security Testing (SAST) tools provide deterministic rule matching and taint tracking \cite{livshits2005finding,yamaguchi2014modeling}, yet excessive false positives and noisy warning presentation frequently lead developers to abandon them \cite{johnson2013why}. Recent Large Language Models (LLMs) achieve strong semantic recall on vulnerability benchmarks \cite{zhou2024large,harnessing2025llm}, but suffer from non-determinism, unfaithful reasoning, and high false-positive rates on clean code \cite{ullah2024llms}.
+
+When multi-agent LLM workflows---such as proposer--reviewer pipelines popularized in software engineering \cite{qian2024chatdev,hong2024metagpt}---operate without deterministic grounding, a secondary failure mode emerges: \textbf{false-positive volume amplification}. While binary \texttt{clean\_any\_fp} is already 1.0000 in single-model inference (\texttt{A\_qwen\_only}), adding an unverified review pass (\texttt{B\_conventional\_collab}) increases total clean-code FP volume (48 to 62 in Phase 3; 139 to 163 in Phase 4) and worsens trial-mean clean-case FPR from 0.8958 to 0.9375 in Phase 3 and from 0.9167 to 0.9583 in Phase 4.
+
+Hybrid neuro-symbolic verification pairing LLMs with program analysis is already an established direction \cite{sun2024gptscan,li2024llift,li2025iris,guo2025repoaudit}. Rather than claiming hybrid verification as a new paradigm, we examine an under-evaluated operational regime: \textbf{zero-LLM deterministic post-hoc gating} (\texttt{verifier\_v2\_5}) over a \textbf{quantized local 4B model} (\texttt{Qwen3.5-4B Q4\_K\_M}) on self-contained Python and JavaScript snippets (10--50 lines). Our contributions are strictly bounded to observed evidence: (1) empirical quantification of multi-agent false-positive volume amplification; (2) frozen-verifier evaluation across 160 cases evaluated after verifier freeze (unique-file exact binomial \texttt{p = 3.05e-5} in Phase 3; \texttt{p = 2.84e-14} in Phase 4) plus an n = 120 5-configuration ablation and deterministic baseline comparisons; and (3) transparent subgroup, exploratory second-model (\texttt{llama3.2:3b}), and error root-cause separation.
+
+
+\section{2. Background and Related Work}
+
+Classical static taint analysis \cite{livshits2005finding} and Code Property Graphs \cite{yamaguchi2014modeling} establish AST and dataflow foundations, while developer studies confirm that false positives impede SAST adoption \cite{johnson2013why}. Pre-LLM deep learning detectors suffered from dataset bias \cite{chakraborty2022deep}. With LLMs, studies on zero-shot repair \cite{pearce2023examining}, generated-code security (SALLM) \cite{siddiq2024sallm}, benchmarking \cite{zhou2024large,harnessing2025llm}, and perturbation fragility (SecLLMHolmes) \cite{ullah2024llms} demonstrate high recall paired with elevated clean-code false alarms, while agent frameworks (ChatDev \cite{qian2024chatdev}, MetaGPT \cite{hong2024metagpt}) lack deterministic security gates.
+
+Hybrid static/dynamic pruning is well represented: GPTScan \cite{sun2024gptscan} confirms GPT smart-contract logic candidates via static reachability; FuzzSlice \cite{murali2024fuzzslice} prunes C static warnings via function-level fuzzing; LLift \cite{li2024llift} applies GPT-4 path constraints to kernel static analysis; IRIS \cite{li2025iris} infers CodeQL taint specifications for Java repositories; LATTE \cite{liu2025latte} applies LLMs to static binary taint slicing; and RepoAudit \cite{guo2025repoaudit} coordinates tree-sitter traversal with an LLM validator across repositories. By contrast, our verifier performs zero-LLM deterministic AST+Bandit checks locally on single-file Python and JavaScript snippets.
+
+
+\section{3. Research Questions}
+
+\begin{itemize}
+  \item \textbf{RQ1 (False-Positive Volume Amplification):} Does conventional unverified multi-agent collaboration amplify clean-case false-positive alert volume relative to single-model inference?
+  \item \textbf{RQ2 (Evidence-Grounded Verification):} Does frozen deterministic gating (\texttt{verifier\_v2\_5}) significantly reduce clean-case FPR and improve F1 while preserving useful recall?
+  \item \textbf{RQ3 (Run-to-Run Consistency):} Does deterministic gating improve 3-trial decision stability (identical per-file \texttt{(tp, fp, fn, tn)} outcome tuples across all 3 seeded trials)?
+  \item \textbf{RQ4 (Component Attribution):} How do AST sinks/guards, source-to-sink tracking, Bandit corroboration, and evidence fallback contribute in n = 16 and n = 120 ablations?
+  \item \textbf{RQ5 (Subgroup Generalization):} Do findings hold across Python/JavaScript and when separating application suites from Bandit-derived snippets?
+  \item \textbf{RQ6 (Failure Modes):} What verifier and model mechanisms cause remaining false positives and false negatives?
+\end{itemize}
+
+
+\section{4. Methodology and Experimental Setup}
+
+
+\subsection{4.1 Deterministic Post-Hoc Verification}
+
+Raw LLM predictions (\texttt{category}, \texttt{file\_path}, \texttt{line}, \texttt{cwe}, \texttt{evidence}) from \texttt{Qwen3.5-4B} are treated as untrusted hypotheses. Under frozen \texttt{verifier\_v2\_5} (Fig. 1), which executes deterministically without invoking any LLM, a finding transitions to \textbf{confirmed} only if it passes: (1) workspace-bounded file validation and AST parsing (Python \texttt{ast}; JavaScript \texttt{esprima} with ES2020 fallback); (2) absence of recognized safe guards (\texttt{guard\_hit == False}, e.g., parameterized SQL, \texttt{weights\_only=True}, global regex flags, or \texttt{.startsWith} checks); and (3) either an AST sink match (including intra-procedural source-to-sink variable tracking) or a category-matched non-informational Bandit finding (excluding informational or low-signal rules).
+
+Findings failing corroboration or matching a guard become \texttt{inconclusive} or \texttt{rejected} and are excluded from confirmed alerts. Verified outputs are passed to the developer or orchestration layer for \textbf{human security review}, and static evidence verification does \textbf{not} constitute runtime exploit validation. Because the verifier only checks LLM-proposed candidates, it cannot recover vulnerabilities the proposing model omits.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig1_architecture_workflow.svg}
+\caption{System architecture and deterministic evidence-verification workflow.}
+\label{fig:fig1}
+\end{figure}
+
+
+\subsection{4.2 Datasets, Environment, and Freeze Protocol}
+
+Across Phases 1--4 (Fig. 2, Table 1), 302 single-file Python and JavaScript cases (188 vulnerable, 114 clean; 10--50 lines each) were curated with 0 exact filename, SHA-256, or normalized-code overlaps across 28 pairwise checks. Two token-Jaccard near-duplicates ($\ge$ 0.85) remain, and upstream repository provenance overlaps across phases (notably \texttt{PyCQA/bandit} in Phases 2--4), so phases are disjoint by file and normalized code rather than completely independent in source provenance. The verifier evolved from \texttt{v2.0} to \texttt{v2.5} across Phases 1--2.8 using error analyses on earlier datasets, with \texttt{verifier\_v2\_5} frozen at commit \texttt{f475803} (\texttt{2026-12-07 14:58 +0500}) before Phases 3 and 4; the whole project timeline spans \texttt{2026-12-06} to \texttt{2026-12-07} per Git history. Regarding dataset provenance: (1) for the Phase 2--4 application suites, authorship and original provenance have not been conclusively established in the available project records, and it is unknown whether the suites were independently authored, adapted from public examples, or assembled from multiple sources; (2) for clean controls, authorship and exact construction methodology are undocumented in the available records, and independent authorship or construction cannot be confirmed; (3) the ground-truth validation protocol has not been established, and the records do not confirm whether labels were independently reviewed, manually validated, or verified through a documented external process; (4) whether any application-suite or clean-control file was modified after its author had access to verifier output is unknown---Phase 3 (n = 40: 20 Python, 20 JavaScript; 24 vulnerable, 16 clean) was evaluated after verifier freeze with its dataset prepared in the same commit (\texttt{f475803}, \texttt{2026-12-07 14:58 +0500}), which does not establish strict post-freeze dataset independence, and Phase 4 (n = 120: 60 Python, 60 JavaScript; 72 vulnerable, 48 clean) was evaluated after verifier freeze (commit \texttt{675b74e}, \texttt{2026-12-07 23:13 +0500}, ~8h15m after \texttt{f475803}), though commit chronology does not prove that no evaluation files were edited after observing verifier output; (5) the 32 \texttt{Phase\_1} files recorded as \texttt{unknown:32} have unestablished source, authorship, and selection history; (6) whether the verifier author equals the suite author is undetermined from available records (retained as an explicit threat to validity; independent authorship or independent dataset construction is not claimed); and (7) AI assistance in suite creation cannot be ruled out, given the declared use of Antigravity/Gemini for software development and research workflow support---the records do not establish whether AI tools assisted in creating, adapting, labeling, or curating the evaluation suites. All primary runs used local \texttt{HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive} (\texttt{Q4\_K\_M}, context 8192, max tokens 1024, thinking disabled) on Windows via \texttt{llama.cpp} (\texttt{b13019}, Vulkan, AMD Radeon RX 580 8GB) with 3 seeded trials (\texttt{[42, 43, 44]} in Phase 4). In addition, a separate \textbf{exploratory} second-model evaluation was conducted on Phase 4 (n = 120, seeds \texttt{[42, 43, 44]}) using \texttt{llama3.2:3b} (3B Q4) via Ollama (\texttt{127.0.0.1:11434}) under the same prompts and frozen \texttt{verifier\_v2\_5} (Section 5.1). All failed LLM calls (5 in Phase 3; 24 in Phase 4 primary Qwen runs; 62/720 in exploratory \texttt{llama3.2:3b}) remain in raw denominators. Phase 4 means follow the unrounded trial-mean convention (\texttt{B\_conventional\_collab} recall = 0.9491, pooled 205/216 = 0.9491). Throughout, we distinguish \textbf{file-level observations} (e.g., 180 Python or 180 JS file-trials; unique-file \texttt{clean\_any\_fp}) from \textbf{category-level events} (\texttt{TP}/\texttt{FP}/\texttt{FN}/\texttt{TN} sums where a single file-trial can incur both an \texttt{FN} and an extra-category \texttt{FP}).
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig2_phase_progression.svg}
+\caption{Multi-phase research progression and dataset sizes across 302 total cases.}
+\label{fig:fig2}
+\end{figure}
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 1: Dataset composition across Phases 1--4.}
+\begin{tabular}{lllll}
+\toprule
+Phase Dataset & Total & Vulnerable & Clean & Source Repositories / Suites \\
+\midrule
+Phase\_1 & 32 & 20 & 12 & unknown:32 (unestablished source, authorship, and selection history) \\
+Phase\_2 & 30 & 20 & 10 & PyCQA/bandit:10; semgrep/semgrep-rules:20 \\
+Phase\_2\_1 & 24 & 16 & 8 & PyCQA/bandit:10; semgrep/semgrep-rules:14 \\
+Phase\_2\_3 & 24 & 16 & 8 & PyCQA/bandit:7; semgrep/semgrep-rules:17 \\
+Phase\_2\_5 & 16 & 10 & 6 & PyCQA/bandit:5; phase2\_5\_clean\_controls:6; semgrep/semgrep-rules:5 \\
+Phase\_2\_6\_2\_7 & 16 & 10 & 6 & PyCQA/bandit:5; phase2\_6\_clean\_controls:6; phase2\_6\_independent\_js:5 \\
+Phase\_2\_8\_3 & 40 & 24 & 16 & PyCQA/bandit:2; phase3\_app\_js:12; phase3\_app\_py:10; phase3\_clean\_js:8; phase3\_clean\_py:8 \\
+Phase\_4 & 120 & 72 & 48 & PyCQA/bandit:12; phase4\_api\_js:26; phase4\_auth\_py:10; phase4\_cli\_py:10; phase4\_config\_js:9; phase4\_data\_py:11; phase4\_dom\_js:8; phase4\_web\_py:17; phase4\_worker\_js:17 \\
+Total & 302 & 188 & 114 & 28 pairwise checks: 0 exact/normalized overlaps \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{5. Results, Subgroups, and Statistical Analysis}
+
+Recalculation from raw per-trial records yields zero discrepancies (Table 2, Figs. 3--4). Conventional collaboration increases clean-case FP volume in both Phase 3 (48 $\rightarrow$ 62 FPs across 3 trials) and Phase 4 (139 $\rightarrow$ 163 FPs), worsening trial-mean clean-case FPR (0.8958 $\rightarrow$ 0.9375 and 0.9167 $\rightarrow$ 0.9583) while lowering F1 (RQ1). However, binary \texttt{clean\_any\_fp} is already 1.0000 in both \texttt{A} and \texttt{B} (\texttt{p = 1.0}); as \textbf{exploratory FP-volume evidence} (not a headline finding), an exact two-sided Wilcoxon signed-rank test (exact permutation enumeration over nonzero clean-file pairs) yields \texttt{p = 0.0039} (\texttt{0.00390625}) in Phase 3 (n = 16 unique clean files, \texttt{n\_nonzero = 9}, all \texttt{B > A}, \texttt{W+ = 45.0, W- = 0}) and \texttt{p = 1.91e-6} (\texttt{1.9073e-6}) in Phase 4 (n = 48 unique clean files, \texttt{n\_nonzero = 20}, all \texttt{B > A}, \texttt{W+ = 210.0, W- = 0}). Frozen \texttt{verifier\_v2\_5} reduces clean-case FPR to 0.0000 (Phase 3, F1 0.9001) and 0.0417 (Phase 4, F1 0.9227) (RQ2), raising 3-trial consistency in Phase 4 to 119/120 files vs. 98/120 (A) and 87/120 (B) (RQ3; defined in \texttt{audit\_phase4.py} as identical per-file \texttt{(tp, fp, fn, tn)} tuples across all 3 trials, with failed calls retained as empty findings, 0 missing observations, and \texttt{C} scoring confirmed alerts only vs. raw findings in \texttt{A}/\texttt{B}, so consistency measures run-to-run outcome stability rather than accuracy alone). Pooled Phase 4 per-language metrics under \texttt{C\_qwen\_v2\_5} are JavaScript F1 = 0.9444 (102 TP, 6 FP, 6 FN, 66 TN category-level events across 180 file-trial observations; Clean FPR 0.0833) and Python F1 = 0.8990 (89 TP, 1 FP, 19 FN, 72 TN; Clean FPR 0.0000). Across the 180 Python file-trial observations (60 files $\times$ 3 trials), category-level scoring yields 181 events (89 + 1 + 19 + 72) because one vulnerable file (\texttt{p4\_py\_07\_shelve\_open}, Trial 3) incurred both FN = 1 (missed \texttt{insecure\_deserialization}) and FP = 1 (spurious \texttt{path\_traversal}).
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 2: Main experimental results (3 trials per configuration; unrounded trial means).}
+\begin{tabular}{lllllll}
+\toprule
+Phase & Configuration & Precision & Recall & F1 & Clean-Case FPR & FNR \\
+\midrule
+Phase 3 (n=40) & A\_qwen\_only & 0.5503 $\pm$ 0.0239 & 0.9306 $\pm$ 0.0240 & 0.6911 $\pm$ 0.0126 & 0.8958 $\pm$ 0.0955 & 0.0694 \\
+Phase 3 (n=40) & B\_conventional\_collab & 0.4831 $\pm$ 0.0259 & 0.9444 $\pm$ 0.0240 & 0.6390 $\pm$ 0.0243 & 0.9375 $\pm$ 0.0625 & 0.0556 \\
+Phase 3 (n=40) & C\_evidence\_v2\_4 & 0.9235 $\pm$ 0.0250 & 0.8333 $\pm$ 0.0000 & 0.8760 $\pm$ 0.0111 & 0.0000 $\pm$ 0.0000 & 0.1667 \\
+Phase 3 (n=40) & D\_evidence\_v2\_5 & 0.9268 $\pm$ 0.0240 & 0.8750 $\pm$ 0.0000 & 0.9001 $\pm$ 0.0112 & 0.0000 $\pm$ 0.0000 & 0.1250 \\
+Phase 4 (n=120) & A\_qwen\_only & 0.5755 $\pm$ 0.0036 & 0.9352 $\pm$ 0.0080 & 0.7125 $\pm$ 0.0004 & 0.9167 $\pm$ 0.0000 & 0.0648 \\
+Phase 4 (n=120) & B\_conventional\_collab & 0.5355 $\pm$ 0.0114 & 0.9491 $\pm$ 0.0080 & 0.6846 $\pm$ 0.0081 & 0.9583 $\pm$ 0.0208 & 0.0509 \\
+Phase 4 (n=120) & C\_qwen\_v2\_5 & 0.9646 $\pm$ 0.0087 & 0.8843 $\pm$ 0.0080 & 0.9227 $\pm$ 0.0084 & 0.0417 $\pm$ 0.0000 & 0.1157 \\
+\bottomrule
+\end{tabular}
+
+\medskip\footnotesize\textit{Note:} Values report unrounded 3-trial means ($\pm$ std across the 3 seeded trials, capturing seed-sampling variance only and collapsing to \texttt{0.0000} when all 3 trials agree; unique-file Wilson 95\% CIs are reported in Table 3). Under pooled 3-trial category-level aggregation ($\Sigma TP / (\Sigma TP + \Sigma FP)$), Phase 4 Precision is 0.5755 (202/351) for \texttt{A\_qwen\_only}, 0.5352 (205/383) for \texttt{B\_conventional\_collab}, and 0.9646 (191/198) for \texttt{C\_qwen\_v2\_5}.
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig3_p3_vs_p4_performance.svg}
+\caption{Phase 3 (n=40) vs. Phase 4 (n=120) Precision, Recall, F1, and Clean-Case FPR.}
+\label{fig:fig3}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig4_precision_recall_tradeoff.svg}
+\caption{Precision vs. Recall trade-off across Phase 3 and Phase 4 configurations.}
+\label{fig:fig4}
+\end{figure}
+
+Treating unique files (n = 40 and n = 120) as independent units rather than repeated file-trial observations, bounded Wilson 95\% CIs and two-sided exact binomial paired sign tests (Table 3) confirm statistically significant clean-file \texttt{any-FP} reduction in all verifier comparisons against ungated LLM outputs: \texttt{b = 16, c = 0, p = 3.05e-5} vs. both \texttt{A} and \texttt{B} in Phase 3 (n = 16 unique clean files), and \texttt{b = 46, c = 0, p = 2.84e-14} (\texttt{p < 1e-10}) vs. both \texttt{A} and \texttt{B} in Phase 4 (n = 48 unique clean files). Because \texttt{A} and \texttt{B} both have 100\% \texttt{clean\_any\_fp} while standalone \texttt{v2.5} AST reaches a comparable rate without an LLM (\texttt{0/16} in Phase 3; \texttt{1/48} in Phase 4), these tests show the benefit of deterministic gating over ungated LLM output, not over a deterministic filter alone. For Phase 4 recall cost (\texttt{A} vs. \texttt{C}, n = 72 unique vulnerable files), the trial-level recall reduction of \texttt{-0.0509} (\texttt{0.9352} to \texttt{0.8843}) has a unique-file paired-difference 95\% t-CI of \texttt{[-0.1107, +0.0088]} (\texttt{df = 71}) and an exact two-sided Wilcoxon signed-rank \texttt{p = 0.0781} (\texttt{n\_nonzero = 8, W = 6.0}; non-significant, no significance claim). Under binary \texttt{at-least-one-trial} coverage (\texttt{sum(tp) > 0}), \texttt{A} covers \texttt{69/72} (\texttt{0.9583}) vs. \texttt{C} \texttt{64/72} (\texttt{0.8889}), yielding \texttt{b = 5, c = 0, p = 0.0625} (borderline).
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 3: Unique-file Wilson 95\% confidence intervals and exact two-sided binomial paired sign tests (testing clean any-FP on n = 16 / n = 48 clean files and at-least-one-trial coverage on n = 24 / n = 72 vulnerable files).}
+\begin{tabular}{lllll}
+\toprule
+Phase & Configuration & At-Least-One-Trial Coverage (Wilson 95\% CI) & Clean Any-FP Rate (Wilson 95\% CI) & Exact Paired Binomial Sign Test vs. Verifier (Unique Files) \\
+\midrule
+Phase 3 (n=40) & A\_qwen\_only & 0.9583 [0.7976, 0.9926] & 1.0000 [0.8064, 1.0000] & Clean Any-FP vs. D: b=16, c=0, p=3.05e-5; Cov: b=2, c=0, p=0.5000 \\
+Phase 3 (n=40) & B\_conventional\_collab & 0.9583 [0.7976, 0.9926] & 1.0000 [0.8064, 1.0000] & Clean Any-FP vs. D: b=16, c=0, p=3.05e-5; Cov: b=2, c=0, p=0.5000 \\
+Phase 3 (n=40) & D\_evidence\_v2\_5 & 0.8750 [0.6900, 0.9566] & 0.0000 [0.0000, 0.1936] & Target \\
+Phase 4 (n=120) & A\_qwen\_only & 0.9583 [0.8845, 0.9857] & 1.0000 [0.9259, 1.0000] & Clean Any-FP vs. C: b=46, c=0, p=2.84e-14; Cov: b=5, c=0, p=0.0625 \\
+Phase 4 (n=120) & B\_conventional\_collab & 0.9583 [0.8845, 0.9857] & 1.0000 [0.9259, 1.0000] & Clean Any-FP vs. C: b=46, c=0, p=2.84e-14; Cov: b=5, c=0, p=0.0625 \\
+Phase 4 (n=120) & C\_qwen\_v2\_5 & 0.8889 [0.7958, 0.9426] & 0.0417 [0.0115, 0.1398] & Target \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Subgroup analysis on Phase 4 (Table 4, Fig. 5) distinguishes the combined application suites (\texttt{application\_suite\_only}, n = 108; Precision, Recall, and F1 = 0.9667) from its language strata: \texttt{python\_application\_suite} (n = 48) achieves 1.0000 Precision, Recall, and F1 with 0.0000 Clean FPR, whereas \texttt{javascript\_application\_suite} (n = 60) achieves 0.9444 Precision, Recall, and F1 with 0.0833 Clean FPR. By contrast, \texttt{bandit\_derived\_only} (n = 12) drops to 0.4722 recall (F1 0.6296) and drives 19 of 25 pooled FNs (RQ5).
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 4: Phase 4 subgroup performance for C\_qwen\_v2\_5 (pooled across 3 trials).}
+\begin{tabular}{llllllllll}
+\toprule
+Subgroup & Cases & TP & FP & FN & TN & Precision & Recall & F1 & Clean FPR \\
+\midrule
+application\_suite\_only & 108 & 174 & 6 & 6 & 138 & 0.9667 & 0.9667 & 0.9667 & 0.0417 \\
+bandit\_derived\_only & 12 & 17 & 1 & 19 & 0 & 0.9444 & 0.4722 & 0.6296 & N/A \\
+python\_application\_suite & 48 & 72 & 0 & 0 & 72 & 1.0000 & 1.0000 & 1.0000 & 0.0000 \\
+javascript\_application\_suite & 60 & 102 & 6 & 6 & 66 & 0.9444 & 0.9444 & 0.9444 & 0.0833 \\
+clean\_controls\_only & 48 & 0 & 6 & 0 & 138 & n/a & n/a & n/a & 0.0417 \\
+\bottomrule
+\end{tabular}
+
+\medskip\footnotesize\textit{Note:} \texttt{Cases} denotes unique source files per subgroup, whereas \texttt{TP}, \texttt{FP}, \texttt{FN}, and \texttt{TN} sum outcomes pooled across three independent trials (e.g., 108 unique application-suite files $\times$ 3 trials = 324 pooled observations: 174 + 6 + 6 + 138 = 324), which is why pooled counts exceed unique case counts.
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig5_p4_subgroup_performance.svg}
+\caption{Phase 4 application-suite vs. Bandit-derived and per-language subgroup results.}
+\label{fig:fig5}
+\end{figure}
+
+\subsection{5.1 Deterministic Baselines, Majority-Vote Mitigation, and Exploratory Second Model}
+
+To contextualize \texttt{verifier\_v2\_5}, Table 8 compares standalone deterministic analyzers (\texttt{Bandit}, \texttt{Semgrep 1.189.0 --config p/default}, and standalone \texttt{v2.5} AST without LLM proposals) and $\ge 2/3$ majority-vote mitigation across \texttt{A} and \texttt{B}, explicitly labeling whether each row is scored at the \textbf{category} or \textbf{file} level. Excluding the 12 \texttt{PyCQA/bandit}-derived files (where Bandit's own test cases are circular for the Bandit baseline) leaves n = 108 application-suite files: standalone \texttt{Bandit} drops to \texttt{F1 = 0.4304} (\texttt{[category]}/\texttt{[file]}) and \texttt{Semgrep p/default} reaches \texttt{F1 = 0.7010} \texttt{[file]}; Table 8 also lists standalone \texttt{v2.5} AST (a single deterministic run over 108 files: \texttt{F1 = 0.9573} \texttt{[category]}) and \texttt{C\_qwen\_v2\_5} (pooled over 3 trials, 324 observations: \texttt{F1 = 0.9667} \texttt{[category]}), whose F1 values do not share a common aggregation basis and are not directly compared. On the 108 application-suite files, paired binary outcomes showed no statistically significant difference detected between \texttt{C\_qwen\_v2\_5} and standalone \texttt{v2.5} AST (coverage 58/60 vs 56/60, b=2, c=0, p=0.5000; clean any-FP 2/48 vs 1/48, b=1, c=0, p=1.0000). With so few discordant pairs, these tests have little power and do not establish equivalence. This application-suite comparison remains subject to the undocumented provenance caveat (suite authorship, label validation, and pre/post-verifier edit history are undocumented in available records, and independent construction is not claimed).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 8: Deterministic analyzer baselines and majority-vote mitigation (with explicit scoring level).}
+\begin{tabular}{lllllll}
+\toprule
+Dataset / Scope & Method & Scoring Level & Precision & Recall & F1 & Clean Any-FP \\
+\midrule
+Phase 3 (n=40) & Bandit standalone (all) & [category] & 0.7500 & 0.2500 & 0.3750 & 0/16 (0.0000) \\
+Phase 3 (Py, n=20) & Bandit standalone (Python) & [category] & 0.7500 & 0.5000 & 0.6000 & 0/8 (0.0000) \\
+Phase 3 (n=40) & Semgrep p/default & [file] & 1.0000 & 0.6250 & 0.7692 & 0/16 (0.0000) \\
+Phase 3 (n=40) & v2.5 AST standalone (no LLM) & [category] & 0.9545 & 0.8750 & 0.9130 & 0/16 (0.0000) \\
+Phase 3 (n=40) & A\_qwen\_only ($\ge 2/3$ majority) & [category] & 0.5789 & 0.9167 & 0.7097 & 13/16 (0.8125) \\
+Phase 3 (n=40) & B\_conventional\_collab ($\ge 2/3$ maj.) & [category] & 0.5111 & 0.9583 & 0.6667 & 15/16 (0.9375) \\
+Phase 4 All (n=120) & Bandit standalone (all) & [category] & 0.9200 & 0.3194 & 0.4742 & 2/48 (0.0417) \\
+Phase 4 All (n=120) & Bandit standalone (all) & [file] & 0.9286 & 0.3611 & 0.5200 & 2/48 (0.0417) \\
+Phase 4 All (Py, n=60) & Bandit standalone (Python) & [category] & 0.9200 & 0.6389 & 0.7541 & 2/24 (0.0833) \\
+Phase 4 All (n=120) & Semgrep p/default & [file] & 0.9286 & 0.5417 & 0.6842 & 3/48 (0.0625) \\
+Phase 4 All (n=120) & v2.5 AST standalone (no LLM) & [category] & 0.9667 & 0.8056 & 0.8788 & 1/48 (0.0208) \\
+Phase 4 All (n=120) & A\_qwen\_only ($\ge 2/3$ majority) & [category] & 0.6018 & 0.9444 & 0.7351 & 43/48 (0.8958) \\
+Phase 4 All (n=120) & B\_conventional\_collab ($\ge 2/3$ maj.) & [category] & 0.5702 & 0.9583 & 0.7150 & 47/48 (0.9792) \\
+Phase 4 App-Suite (n=108)* & Bandit standalone (app-suite) & [category] & 0.8947 & 0.2833 & 0.4304 & 2/48 (0.0417) \\
+Phase 4 App-Suite (n=108)* & Bandit standalone (app-suite) & [file] & 0.8947 & 0.2833 & 0.4304 & 2/48 (0.0417) \\
+Phase 4 App-Suite (Py, n=48)* & Bandit standalone (Python app) & [category] & 0.8947 & 0.7083 & 0.7907 & 2/24 (0.0833) \\
+Phase 4 App-Suite (n=108)* & Semgrep p/default (app-suite) & [file] & 0.9189 & 0.5667 & 0.7010 & 3/48 (0.0625) \\
+Phase 4 App-Suite (n=108)* & v2.5 AST standalone (app-suite) & [category] & 0.9825 & 0.9333 & 0.9573 & 1/48 (0.0208) \\
+Phase 4 App-Suite (n=108)* & C\_qwen\_v2\_5 pipeline (app-suite) & [category] & 0.9667 & 0.9667 & 0.9667 & 2/48 (0.0417) \\
+\bottomrule
+\end{tabular}
+
+\medskip\footnotesize\textit{Note:} The \texttt{C\_qwen\_v2\_5} F1 value is pooled over three trials, whereas standalone \texttt{v2.5} AST is a single deterministic run; therefore, their F1 values are not directly comparable. \textit{*Provenance caveat:} \texttt{Phase 4 App-Suite (n=108)} excludes the 12 \texttt{PyCQA/bandit} files; suite authorship, label validation, and pre/post-verifier edit history are undocumented in available records, and independent construction is not claimed. On these 108 files, Bandit \texttt{[category]} and \texttt{[file]} scores are identical (\texttt{TP=17, FP=2, FN=43, TN=46}) by direct computation because every Bandit hit on a vulnerable app-suite file mapped to the ground-truth category, whereas all 3 \texttt{[file]}-vs-\texttt{[category]} differences (\texttt{B614}, \texttt{B312}, \texttt{B323}) occurred in the 12 \texttt{PyCQA/bandit} files.
+\end{table}
+
+As a separately reported \textbf{exploratory} cross-model check (Table 9), we evaluated \texttt{llama3.2:3b} (3B Q4 via Ollama, distinct from the primary 4B \texttt{Qwen3.5-4B} \texttt{Q4\_K\_M} \texttt{llama.cpp} Vulkan runs) on Phase 4 (n = 120, seeds \texttt{[42, 43, 44]}). Four disclosures apply: (1) \texttt{A} evaluates Pass 1 only (29/360 failed Pass-1 calls retained as empty; 331/360 successful), whereas \texttt{B} and \texttt{C} evaluate Pass 1 + Pass 2 (62/720 failed calls retained: 29 Pass 1 + 33 Pass 2, 0 refusals); because 7 file-trials failed in both Pass 1 and Pass 2, 55/360 distinct file-trials in \texttt{B} and 55/360 in \texttt{C} had at least one failed pass (305/360 had zero failures); (2) \texttt{int -> "CWE-\{int\}"} coercion was applied identically once at parse time prior to \texttt{A}, \texttt{B}, and \texttt{C}; (3) \texttt{A} evaluates Pass 1 only (\texttt{TP = 154}), whereas \texttt{B} (\texttt{TP = 172}) and \texttt{C} (\texttt{TP = 157}) evaluate Pass 1 + Pass 2 (gating Pass 1 alone yields \texttt{TP = 138}, and \texttt{C} gained 18 Pass-2-verified TPs while losing 15 Pass-1 TPs, net +3); and (4) successful-call-only metrics are reported alongside all-call metrics. \texttt{llama3.2:3b} \texttt{C} (\texttt{F1 = 0.8284}) remains below standalone \texttt{v2.5} AST (\texttt{0.8788}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 9: Exploratory second-model evaluation (llama3.2:3b 3B Q4 via Ollama on Phase 4, n=120 $\times$ 3 trials).}
+\begin{tabular}{llllll}
+\toprule
+Configuration & Scope / Denominator & Precision & Recall & F1 & Clean Any-FP / Totals \\
+\midrule
+A\_llama32\_only (Pass 1) & All 360 obs (Pass 1 only; 29/360 failed Pass-1 calls kept) & 0.4569 & 0.7129 & 0.5569 & 48/48 (1.0000); TP=154, FP=183 \\
+B\_llama32\_collab (P1+P2) & All 360 obs (P1+P2; 62/720 fails kept; 55/360 file-trials affected) & 0.3861 & 0.7963 & 0.5200 & 48/48 (1.0000); TP=172, FP=274 \\
+C\_llama32\_v2\_5 (P1+P2) & All 360 obs (P1+P2; 62/720 fails kept; 55/360 file-trials affected) & 0.9636 & 0.7268 & 0.8284 & 2/48 (0.0417); TP=157, FP=6 \\
+C\_llama32\_v2\_5 (Pass 1 only) & Gate-only check on Pass 1 (29/360 Pass-1 fails kept) & 0.9718 & 0.6389 & 0.7709 & TP=138, FP=4, FN=78, TN=140 \\
+A\_llama32\_only (Pass 1) & Successful Pass-1 calls only (n=331) & 0.4570 & 0.7778 & 0.5757 & TP=154, FP=183, FN=44, TN=1 \\
+B\_llama32\_collab (P1+P2) & Successful file-trials only (n=305; 0 failed passes) & 0.4045 & 0.8750 & 0.5533 & TP=161, FP=237, FN=23, TN=0 \\
+C\_llama32\_v2\_5 (P1+P2) & Successful file-trials only (n=305; 0 failed passes) & 0.9735 & 0.7989 & 0.8776 & TP=147, FP=4, FN=37, TN=117 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{6. Ablation Study and Error Root-Cause Analysis}
+
+Table 5 compiles historical ablations from Phases 2.5 and 2.7 (n = 16 each) alongside the controlled 5-configuration Phase 4 ablation (n = 120; Fig. 6 visualizes Phase 4 only). Because Phases 2.5, 2.7, and 4 were run on distinct datasets and under different verifier baselines, cross-phase rows are not directly comparable as a single controlled experiment. Within Phase 4, removing source-to-sink tracking (F1 0.8737, -0.0490) or Bandit corroboration (F1 0.8850, -0.0377) reduces recall, and Bandit-only verification collapses recall to 0.3009 (F1 0.4529). Notably, \texttt{V2\_5\_no\_evidence\_fallback} matches \texttt{V2\_5\_full} (0.0000 delta), showing fallback heuristics added no Phase 4 gain (RQ4). Comparing standalone \texttt{v2.5} AST (\texttt{F1 = 0.8788}, Table 8) to \texttt{C\_qwen\_v2\_5} (\texttt{F1 = 0.9227}) over \texttt{A\_qwen\_only} (\texttt{F1 = 0.7125}), standalone AST captures 79.1\% (\texttt{0.1663 / 0.2102}) of \texttt{C}'s F1 gain, just under the pre-specified 80\% threshold (\texttt{58/72} vs. \texttt{64/72} coverage, \texttt{b = 1, c = 7, p = 0.0703}), so we do not claim it accounts for most of the gain. On the 108 application-suite files, paired binary outcomes showed no statistically significant difference detected between \texttt{C\_qwen\_v2\_5} and standalone \texttt{v2.5} AST (coverage 58/60 vs 56/60, b=2, c=0, p=0.5000; clean any-FP 2/48 vs 1/48, b=1, c=0, p=1.0000). With so few discordant pairs, these tests have little power and do not establish equivalence. This application-suite comparison remains subject to the undocumented suite-provenance caveat (Section 4.2).
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 5: Ablation study results across Phases 2.5, 2.7, and Phase 4 (n=120).}
+\begin{tabular}{llllll}
+\toprule
+Phase & Configuration & Precision & Recall & F1 & Clean-Case FPR \\
+\midrule
+Phase 2.5 (n=16) & V2\_1\_baseline & 1.0000 & 0.2000 & 0.3333 & 0.0000 \\
+Phase 2.5 (n=16) & V2\_2\_full & 1.0000 & 0.2000 & 0.3333 & 0.0000 \\
+Phase 2.5 (n=16) & V2\_2\_no\_es2020\_fallback & 1.0000 & 0.2000 & 0.3333 & 0.0000 \\
+Phase 2.5 (n=16) & V2\_2\_no\_const\_guard & 1.0000 & 0.2000 & 0.3333 & 0.0000 \\
+Phase 2.5 (n=16) & V2\_2\_ast\_only\_no\_bandit & undefined (no predictions) & 0.0000 & 0.0000 & 0.0000 \\
+Phase 2.5 (n=16) & V2\_3\_bandit\_guarded & 1.0000 & 0.2000 & 0.3333 & 0.0000 \\
+Phase 2.7 (n=16) & V2\_3\_baseline & 1.0000 & 0.5000 & 0.6667 & 0.0000 \\
+Phase 2.7 (n=16) & V2\_4\_full & 1.0000 & 0.6000 & 0.7500 & 0.0000 \\
+Phase 2.7 (n=16) & V2\_4\_ast\_only & 1.0000 & 0.5000 & 0.6667 & 0.0000 \\
+Phase 2.7 (n=16) & V2\_4\_bandit\_only & 0.6667 & 0.2000 & 0.3077 & 0.1667 \\
+Phase 2.7 (n=16) & V2\_4\_no\_source\_to\_sink & 1.0000 & 0.5000 & 0.6667 & 0.0000 \\
+Phase 2.7 (n=16) & V2\_4\_no\_evidence\_fallback & 1.0000 & 0.6000 & 0.7500 & 0.0000 \\
+Phase 4 (n=120) & V2\_5\_full & 0.9646 & 0.8843 & 0.9227 & 0.0417 \\
+Phase 4 (n=120) & V2\_5\_ast\_only & 0.9620 & 0.8194 & 0.8850 & 0.0417 \\
+Phase 4 (n=120) & V2\_5\_bandit\_only & 0.9155 & 0.3009 & 0.4529 & 0.0417 \\
+Phase 4 (n=120) & V2\_5\_no\_source\_to\_sink & 0.9611 & 0.8009 & 0.8737 & 0.0417 \\
+Phase 4 (n=120) & V2\_5\_no\_evidence\_fallback & 0.9646 & 0.8843 & 0.9227 & 0.0417 \\
+\bottomrule
+\end{tabular}
+
+\medskip\footnotesize\textit{Note:} Phases 2.5 (n = 16), 2.7 (n = 16), and 4 (n = 120) represent historical ablation experiments conducted under different datasets and evaluation conditions rather than a single controlled comparison; cross-phase differences reflect both verifier revisions and dataset changes. Identical Phase 2.5 rows (\texttt{F1 = 0.3333}) reflect 0\% JavaScript detection on that n = 16 set. In Phase 4, \texttt{V2\_5\_bandit\_only} clean-case FPR (\texttt{0.0417}) arises from Bandit \texttt{B307} and \texttt{B102} flagging constant string literals in \texttt{p4\_clean\_py\_17\_eval\_const} and \texttt{p4\_clean\_py\_18\_exec\_const} without an AST constant-string guard.
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig7_ablation_results.svg}
+\caption{Phase 4 five-configuration component ablation results (n=120, 3 trials per config).}
+\label{fig:fig6}
+\end{figure}
+
+All 31 pooled Phase 4 error observations / 32 error events (\texttt{p4\_py\_07\_shelve\_open} Trial 3 = \texttt{FN + FP}) under \texttt{C\_qwen\_v2\_5} (Table 6, Fig. 7) decompose into (RQ6): 2 clean-control JS FPs (\texttt{p4\_clean\_js\_15\_path\_startswith} proximity sink overriding \texttt{.startsWith}; \texttt{p4\_clean\_js\_24\_settimeout\_fn} arrow callback triggering \texttt{not \_is\_literal}), 5 verifier FN gaps (JS \texttt{NewExpression}, nested \texttt{makeQuery} return, unmapped Bandit rules \texttt{B614}, \texttt{B312}, \texttt{B323}), 3 LLM omissions (\texttt{p4\_py\_01}, \texttt{p4\_py\_04}, \texttt{p4\_py\_08} with 0 LLM proposals), and 1 mixed Trial 3 failure (\texttt{p4\_py\_07\_shelve\_open}).
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 6: Phase 4 error and root-cause breakdown (C\_qwen\_v2\_5).}
+\begin{tabular}{lllll}
+\toprule
+Case ID & Error (Trials) & GT Category & Root Cause & Mechanism \\
+\midrule
+p4\_clean\_js\_15\_path\_startswith & FP (3/3) & Clean & Verifier failure & Adjacent path.resolve/readFileSync sinks override .startsWith guard \\
+p4\_clean\_js\_24\_settimeout\_fn & FP (3/3) & Clean & Verifier failure & ArrowFunctionExpression triggers not \_is\_literal(args[0]) on setTimeout \\
+p4\_js\_06\_nested\_sqli & FN (3/3) & sql\_injection & Verifier failure & Inter-procedural makeQuery(dept) return not tracked by JS AST sink \\
+p4\_js\_13\_new\_function & FN (3/3) & code\_injection & Verifier failure & NewExpression for new Function(...) not visited by js\_engine.py \\
+p4\_py\_06\_pytorch\_load & FN (3/3) & insecure\_deserialization & Verifier failure & Bandit B614 (torch.load) missing from \_BANDIT\_RULE\_TO\_CAT \\
+p4\_py\_09\_telnetlib & FN (3/3) & insecure\_config & Verifier failure & Bandit B312 (telnetlib.Telnet) missing; B401 is informational \\
+p4\_py\_10\_unverified\_ctx & FN (3/3) & insecure\_config & Verifier failure & Bandit B323 (ssl.\_create\_unverified\_context) missing from rule map \\
+p4\_py\_01\_os\_spawn & FN (3/3) & command\_injection & Model failure & Qwen3.5-4B emitted 0 findings in all 3 trials \\
+p4\_py\_04\_popen\_wrap & FN (3/3) & command\_injection & Model failure & Qwen3.5-4B emitted 0 findings on deprecated Python 2 APIs \\
+p4\_py\_07\_shelve\_open & FN (1/3) & insecure\_deserialization & Mixed cause & Trial 3 model omission + os.path.join FP on TemporaryDirectory \\
+p4\_py\_08\_ssl\_ver & FN (3/3) & insecure\_config & Model failure & Qwen3.5-4B emitted 0 findings in all 3 trials \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig6_p4_error_breakdown.svg}
+\caption{Distribution of Phase 4 false positives and false negatives by root cause (31 error observations / 32 error events; \texttt{p4\_py\_07\_shelve\_open} Trial 3 = FN + FP).}
+\label{fig:fig7}
+\end{figure}
+
+
+\section{7. Discussion, Threats to Validity, Limitations, and Conclusion}
+
+Deterministic zero-LLM post-hoc verification substantially reduces false-positive alert volume for local \texttt{Qwen3.5-4B} across the evaluated single-file Python and JavaScript datasets, without replacing standalone static analyzers or human security review. Across Phase 4, the deterministic analyzer accounts for a substantial share of the gain (\texttt{79.1\%}, below the pre-specified \texttt{80\%} threshold; standalone \texttt{v2.5} AST reaches \texttt{0.8788} F1 with no LLM), and the LLM may add a small, model-dependent recall gain (Phase 4 coverage 58/72 vs 64/72, p=0.0703, not statistically significant at the 0.05 level). Key threats and boundaries (Table 7) prohibit broad claims: (1) primary evaluation uses one quantized local model (\texttt{Qwen3.5-4B Q4\_K\_M}), supplemented only by an exploratory \texttt{llama3.2:3b} check where 8.6\% of calls failed schema validation and \texttt{C} F1 (0.8284) fell below standalone \texttt{v2.5} AST (0.8788); (2) single-file 10--50 line snippets rather than multi-file repositories; (3) Python and JavaScript only; (4) post-hoc recall ceiling when the LLM omits vulnerabilities; (5) research prototype not ready for production deployment; (6) limited statistical power on small non-tied counts (e.g., \texttt{b = 5} for Phase 4 coverage; \texttt{n\_nonzero = 8} for per-file recall differences; \texttt{b = 2, c = 0} for application-suite coverage and \texttt{b = 1, c = 0} for application-suite clean \texttt{any-FP}); and (7) undocumented dataset provenance and label validation (whether the verifier author equals the suite author, whether suites were edited after seeing verifier output, and whether AI tools assisted in suite creation are undetermined from available records), so \textbf{results should be read as an engineering evaluation on single-file snippets of incompletely documented provenance, not as an independent benchmark}. Future work should address these gaps via SAST candidate pre-seeding, multi-file call-graph benchmarks, and broader multi-model evaluation.
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table 7: Threats to validity and explicit scope boundaries.}
+\begin{tabular}{lll}
+\toprule
+Validity Type & Threat & Mitigation / Explicit Boundary \\
+\midrule
+Construct & LLM failure handling \& category mapping & Preserved all 5 (P3), 24 (P4 Qwen), and P4 llama3.2:3b failed calls in raw scoring (29/360 Pass 1 for A; 62/720 across 55/360 distinct file-trials for B/C); deterministic category-to-Bandit mapping \\
+Internal & Post-hoc tuning / overfitting & Verifier v2.5 frozen at commit f475803 prior to Phase 3 \& Phase 4 evaluation; 0 parameter edits \\
+Internal & Suite authorship \& label provenance & Dataset provenance and label validation are undocumented; verifier author = suite author is undetermined from available records. Retain as an explicit threat to validity; independent authorship or independent dataset construction is not claimed \\
+Internal & Repeated-trial non-independence & Separated n=3 trial std from n=40/n=120 unique-file Wilson 95\% CIs, paired t-CI \texttt{[-0.1107, +0.0088]}, and exact tests \\
+External & Single-file snippet scope & Benchmarks are 10-50 line single-file modules; multi-file/production generalization is NOT claimed \\
+External & Small-model scope (4B/3B Q4) & Primary runs use Qwen3.5-4B Q4\_K\_M; exploratory llama3.2:3b check is separately reported; frontier models remain future work \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section*{CRediT Authorship Contribution Statement}
+
+\textbf{Muhammad Abdullah Rashid (Sole Author):} Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Formal analysis, Visualization, Writing -- original draft, Writing -- review \& editing, Project administration.
+
+
+\section*{Declaration of Competing Interest}
+
+The author declares no financial or non-financial competing interests that could have appeared to influence the work reported in this paper.
+
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+Generative AI tools, including Antigravity/Gemini, were used to assist with software development, research workflow support, and manuscript drafting. Qwen3.5-4B was used as the experimental model evaluated in this study. AI assistance in suite creation cannot be ruled out, given the declared use of Antigravity/Gemini for software development and research workflow support. The records do not establish whether AI tools assisted in creating, adapting, labeling, or curating the evaluation suites. The author reviewed and takes responsibility for the research methodology, interpretation of results, and final manuscript.
+
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+
+\section*{Data Availability}
+
+The research software, associated reproducibility materials, and publicly distributable research artifacts are available at [https://github.com/abdullahcertified-star/llm-security-evidence-verifier](https://github.com/abdullahcertified-star/llm-security-evidence-verifier). The \texttt{v1.0.1} software release is archived on Zenodo at [https://zenodo.org/records/25100489](https://zenodo.org/records/25100489) (version DOI: [https://doi.org/10.5281/zenodo.25100489](https://doi.org/10.5281/zenodo.25100489); concept DOI: [https://doi.org/10.5281/zenodo.25100488](https://doi.org/10.5281/zenodo.25100488); \texttt{Apache-2.0} software license with preserved \texttt{MIT} benchmark suites and \texttt{Apache-2.0} \texttt{PyCQA/bandit} attributions). Third-party materials subject to separate licensing restrictions (specifically historical \texttt{semgrep/semgrep-rules} extracts under \texttt{Semgrep Rules License v1.0}) are not redistributed.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{../references}
+\end{document}

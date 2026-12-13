@@ -1,0 +1,19 @@
+{
+  "app_suite_n": 108,
+  "vuln_n": 60,
+  "clean_n": 48,
+  "coverage_C_vs_AST": {
+    "C_hits": 58,
+    "AST_hits": 56,
+    "b_C_only": 2,
+    "c_AST_only": 0,
+    "p_exact": 0.5
+  },
+  "clean_any_fp_C_vs_AST": {
+    "C_fps": 2,
+    "AST_fps": 1,
+    "b_C_only_fp": 1,
+    "c_AST_only_fp": 0,
+    "p_exact": 1.0
+  }
+}

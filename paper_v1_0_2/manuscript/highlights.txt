@@ -1,0 +1,5 @@
+- Multi-agent review amplifies clean FP volume (48->62 P3; 139->163 P4).
+- Deterministic AST+Bandit gating lowers Qwen3.5-4B clean FPR to 0.0417.
+- Frozen verifier_v2_5 raises Phase 4 F1 from 0.6846-0.7125 to 0.9227.
+- Standalone AST captures 79.1% of F1 gain (below 80% threshold), no LLM.
+- Single-file Py/JS study (Qwen3.5-4B) plus exploratory llama3.2:3b check.

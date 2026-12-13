@@ -1,0 +1,1196 @@
+{
+  "phase3_main": {
+    "A_qwen_only": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.5503,
+          "std": 0.0239,
+          "ci95_low": 0.491,
+          "ci95_high": 0.6097
+        },
+        "recall": {
+          "mean": 0.9306,
+          "std": 0.0241,
+          "ci95_low": 0.8708,
+          "ci95_high": 0.9903
+        },
+        "f1": {
+          "mean": 0.6911,
+          "std": 0.0127,
+          "ci95_low": 0.6596,
+          "ci95_high": 0.7226
+        },
+        "clean_case_fpr": {
+          "mean": 0.8958,
+          "std": 0.0955,
+          "ci95_low": 0.6587,
+          "ci95_high": 1.0
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.5492,
+          0.4607,
+          0.6346
+        ],
+        "recall": [
+          0.9306,
+          0.8475,
+          0.97
+        ],
+        "clean_case_fpr": [
+          0.8958,
+          0.7783,
+          0.9547
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 16,
+          "n": 16,
+          "wilson": [
+            1.0,
+            0.8064,
+            1.0
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 16,
+          "n": 16,
+          "wilson": [
+            1.0,
+            0.8064,
+            1.0
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 23,
+          "n": 24,
+          "wilson": [
+            0.9583,
+            0.7976,
+            0.9926
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 22,
+          "n": 24,
+          "wilson": [
+            0.9167,
+            0.7415,
+            0.9768
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 24,
+        "vuln_recall": {
+          "mean": 0.9306,
+          "std": 0.2404,
+          "ci95_low": 0.8302,
+          "ci95_high": 1.0
+        },
+        "clean_fp_n": 16,
+        "clean_fp": {
+          "mean": 0.8958,
+          "std": 0.1596,
+          "ci95_low": 0.8143,
+          "ci95_high": 0.9774
+        }
+      }
+    },
+    "B_conventional_collab": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.4831,
+          "std": 0.0259,
+          "ci95_low": 0.4188,
+          "ci95_high": 0.5475
+        },
+        "recall": {
+          "mean": 0.9444,
+          "std": 0.0241,
+          "ci95_low": 0.8847,
+          "ci95_high": 1.0
+        },
+        "f1": {
+          "mean": 0.639,
+          "std": 0.0243,
+          "ci95_low": 0.5787,
+          "ci95_high": 0.6992
+        },
+        "clean_case_fpr": {
+          "mean": 0.9375,
+          "std": 0.0625,
+          "ci95_low": 0.7822,
+          "ci95_high": 1.0
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.4823,
+          0.4014,
+          0.5641
+        ],
+        "recall": [
+          0.9444,
+          0.8657,
+          0.9782
+        ],
+        "clean_case_fpr": [
+          0.9375,
+          0.8316,
+          0.9785
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 16,
+          "n": 16,
+          "wilson": [
+            1.0,
+            0.8064,
+            1.0
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 16,
+          "n": 16,
+          "wilson": [
+            1.0,
+            0.8064,
+            1.0
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 23,
+          "n": 24,
+          "wilson": [
+            0.9583,
+            0.7976,
+            0.9926
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 23,
+          "n": 24,
+          "wilson": [
+            0.9583,
+            0.7976,
+            0.9926
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 24,
+        "vuln_recall": {
+          "mean": 0.9444,
+          "std": 0.2123,
+          "ci95_low": 0.8558,
+          "ci95_high": 1.0
+        },
+        "clean_fp_n": 16,
+        "clean_fp": {
+          "mean": 0.9375,
+          "std": 0.1344,
+          "ci95_low": 0.8688,
+          "ci95_high": 1.0
+        }
+      }
+    },
+    "C_evidence_v2_4": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.9235,
+          "std": 0.025,
+          "ci95_low": 0.8614,
+          "ci95_high": 0.9856
+        },
+        "recall": {
+          "mean": 0.8333,
+          "std": 0.0,
+          "ci95_low": 0.8333,
+          "ci95_high": 0.8333
+        },
+        "f1": {
+          "mean": 0.876,
+          "std": 0.0112,
+          "ci95_low": 0.8483,
+          "ci95_high": 0.9037
+        },
+        "clean_case_fpr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.9231,
+          0.8322,
+          0.9667
+        ],
+        "recall": [
+          0.8333,
+          0.7309,
+          0.902
+        ],
+        "clean_case_fpr": [
+          0.0,
+          0.0,
+          0.0741
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 0,
+          "n": 16,
+          "wilson": [
+            0.0,
+            0.0,
+            0.1936
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 0,
+          "n": 16,
+          "wilson": [
+            0.0,
+            0.0,
+            0.1936
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 20,
+          "n": 24,
+          "wilson": [
+            0.8333,
+            0.6415,
+            0.9332
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 20,
+          "n": 24,
+          "wilson": [
+            0.8333,
+            0.6415,
+            0.9332
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 24,
+        "vuln_recall": {
+          "mean": 0.8333,
+          "std": 0.3807,
+          "ci95_low": 0.6744,
+          "ci95_high": 0.9922
+        },
+        "clean_fp_n": 16,
+        "clean_fp": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      }
+    },
+    "D_evidence_v2_5": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.9269,
+          "std": 0.024,
+          "ci95_low": 0.8674,
+          "ci95_high": 0.9864
+        },
+        "recall": {
+          "mean": 0.875,
+          "std": 0.0,
+          "ci95_low": 0.875,
+          "ci95_high": 0.875
+        },
+        "f1": {
+          "mean": 0.9001,
+          "std": 0.0112,
+          "ci95_low": 0.8722,
+          "ci95_high": 0.928
+        },
+        "clean_case_fpr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.9265,
+          0.8391,
+          0.9682
+        ],
+        "recall": [
+          0.875,
+          0.7792,
+          0.9328
+        ],
+        "clean_case_fpr": [
+          0.0,
+          0.0,
+          0.0741
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 0,
+          "n": 16,
+          "wilson": [
+            0.0,
+            0.0,
+            0.1936
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 0,
+          "n": 16,
+          "wilson": [
+            0.0,
+            0.0,
+            0.1936
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 21,
+          "n": 24,
+          "wilson": [
+            0.875,
+            0.69,
+            0.9566
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 21,
+          "n": 24,
+          "wilson": [
+            0.875,
+            0.69,
+            0.9566
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 24,
+        "vuln_recall": {
+          "mean": 0.875,
+          "std": 0.3378,
+          "ci95_low": 0.734,
+          "ci95_high": 1.0
+        },
+        "clean_fp_n": 16,
+        "clean_fp": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      }
+    }
+  },
+  "phase4_main": {
+    "A_qwen_only": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.5755,
+          "std": 0.0036,
+          "ci95_low": 0.5667,
+          "ci95_high": 0.5844
+        },
+        "recall": {
+          "mean": 0.9352,
+          "std": 0.008,
+          "ci95_low": 0.9153,
+          "ci95_high": 0.9551
+        },
+        "f1": {
+          "mean": 0.7125,
+          "std": 0.0004,
+          "ci95_low": 0.7115,
+          "ci95_high": 0.7136
+        },
+        "clean_case_fpr": {
+          "mean": 0.9167,
+          "std": 0.0,
+          "ci95_low": 0.9167,
+          "ci95_high": 0.9167
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.5755,
+          0.5232,
+          0.6261
+        ],
+        "recall": [
+          0.9352,
+          0.8942,
+          0.961
+        ],
+        "clean_case_fpr": [
+          0.9167,
+          0.86,
+          0.9517
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 48,
+          "n": 48,
+          "wilson": [
+            1.0,
+            0.9259,
+            1.0
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 45,
+          "n": 48,
+          "wilson": [
+            0.9375,
+            0.8316,
+            0.9785
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 69,
+          "n": 72,
+          "wilson": [
+            0.9583,
+            0.8845,
+            0.9857
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 68,
+          "n": 72,
+          "wilson": [
+            0.9444,
+            0.8657,
+            0.9782
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 72,
+        "vuln_recall": {
+          "mean": 0.9352,
+          "std": 0.2212,
+          "ci95_low": 0.8836,
+          "ci95_high": 0.9868
+        },
+        "clean_fp_n": 48,
+        "clean_fp": {
+          "mean": 0.9167,
+          "std": 0.1883,
+          "ci95_low": 0.8623,
+          "ci95_high": 0.971
+        }
+      }
+    },
+    "B_conventional_collab": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.5355,
+          "std": 0.0114,
+          "ci95_low": 0.5071,
+          "ci95_high": 0.5638
+        },
+        "recall": {
+          "mean": 0.9491,
+          "std": 0.008,
+          "ci95_low": 0.9292,
+          "ci95_high": 0.969
+        },
+        "f1": {
+          "mean": 0.6846,
+          "std": 0.0081,
+          "ci95_low": 0.6645,
+          "ci95_high": 0.7046
+        },
+        "clean_case_fpr": {
+          "mean": 0.9583,
+          "std": 0.0208,
+          "ci95_low": 0.9066,
+          "ci95_high": 1.0
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.5352,
+          0.4852,
+          0.5846
+        ],
+        "recall": [
+          0.9491,
+          0.9111,
+          0.9713
+        ],
+        "clean_case_fpr": [
+          0.9583,
+          0.9121,
+          0.9808
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 48,
+          "n": 48,
+          "wilson": [
+            1.0,
+            0.9259,
+            1.0
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 47,
+          "n": 48,
+          "wilson": [
+            0.9792,
+            0.891,
+            0.9963
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 69,
+          "n": 72,
+          "wilson": [
+            0.9583,
+            0.8845,
+            0.9857
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 69,
+          "n": 72,
+          "wilson": [
+            0.9583,
+            0.8845,
+            0.9857
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 72,
+        "vuln_recall": {
+          "mean": 0.9491,
+          "std": 0.2068,
+          "ci95_low": 0.9008,
+          "ci95_high": 0.9973
+        },
+        "clean_fp_n": 48,
+        "clean_fp": {
+          "mean": 0.9583,
+          "std": 0.1309,
+          "ci95_low": 0.9205,
+          "ci95_high": 0.9961
+        }
+      }
+    },
+    "C_qwen_v2_5": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.9646,
+          "std": 0.0087,
+          "ci95_low": 0.9429,
+          "ci95_high": 0.9864
+        },
+        "recall": {
+          "mean": 0.8843,
+          "std": 0.008,
+          "ci95_low": 0.8643,
+          "ci95_high": 0.9042
+        },
+        "f1": {
+          "mean": 0.9227,
+          "std": 0.0084,
+          "ci95_low": 0.9019,
+          "ci95_high": 0.9435
+        },
+        "clean_case_fpr": {
+          "mean": 0.0417,
+          "std": 0.0,
+          "ci95_low": 0.0417,
+          "ci95_high": 0.0417
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.9646,
+          0.9288,
+          0.9828
+        ],
+        "recall": [
+          0.8843,
+          0.8347,
+          0.9204
+        ],
+        "clean_case_fpr": [
+          0.0417,
+          0.0192,
+          0.0879
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 64,
+          "n": 72,
+          "wilson": [
+            0.8889,
+            0.7958,
+            0.9426
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 64,
+          "n": 72,
+          "wilson": [
+            0.8889,
+            0.7958,
+            0.9426
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 72,
+        "vuln_recall": {
+          "mean": 0.8843,
+          "std": 0.3173,
+          "ci95_low": 0.8102,
+          "ci95_high": 0.9583
+        },
+        "clean_fp_n": 48,
+        "clean_fp": {
+          "mean": 0.0417,
+          "std": 0.2019,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1
+        }
+      }
+    }
+  },
+  "phase4_ablation": {
+    "V2_5_full": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.9646,
+          "std": 0.0087,
+          "ci95_low": 0.9429,
+          "ci95_high": 0.9864
+        },
+        "recall": {
+          "mean": 0.8843,
+          "std": 0.008,
+          "ci95_low": 0.8643,
+          "ci95_high": 0.9042
+        },
+        "f1": {
+          "mean": 0.9227,
+          "std": 0.0084,
+          "ci95_low": 0.9019,
+          "ci95_high": 0.9435
+        },
+        "clean_case_fpr": {
+          "mean": 0.0417,
+          "std": 0.0,
+          "ci95_low": 0.0417,
+          "ci95_high": 0.0417
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.9646,
+          0.9288,
+          0.9828
+        ],
+        "recall": [
+          0.8843,
+          0.8347,
+          0.9204
+        ],
+        "clean_case_fpr": [
+          0.0417,
+          0.0192,
+          0.0879
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 64,
+          "n": 72,
+          "wilson": [
+            0.8889,
+            0.7958,
+            0.9426
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 64,
+          "n": 72,
+          "wilson": [
+            0.8889,
+            0.7958,
+            0.9426
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 72,
+        "vuln_recall": {
+          "mean": 0.8843,
+          "std": 0.3173,
+          "ci95_low": 0.8102,
+          "ci95_high": 0.9583
+        },
+        "clean_fp_n": 48,
+        "clean_fp": {
+          "mean": 0.0417,
+          "std": 0.2019,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1
+        }
+      }
+    },
+    "V2_5_ast_only": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.962,
+          "std": 0.009,
+          "ci95_low": 0.9396,
+          "ci95_high": 0.9844
+        },
+        "recall": {
+          "mean": 0.8194,
+          "std": 0.0,
+          "ci95_low": 0.8194,
+          "ci95_high": 0.8194
+        },
+        "f1": {
+          "mean": 0.885,
+          "std": 0.0038,
+          "ci95_low": 0.8755,
+          "ci95_high": 0.8945
+        },
+        "clean_case_fpr": {
+          "mean": 0.0417,
+          "std": 0.0,
+          "ci95_low": 0.0417,
+          "ci95_high": 0.0417
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.962,
+          0.9236,
+          0.9815
+        ],
+        "recall": [
+          0.8194,
+          0.7627,
+          0.865
+        ],
+        "clean_case_fpr": [
+          0.0417,
+          0.0192,
+          0.0879
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 59,
+          "n": 72,
+          "wilson": [
+            0.8194,
+            0.7152,
+            0.8913
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 59,
+          "n": 72,
+          "wilson": [
+            0.8194,
+            0.7152,
+            0.8913
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 72,
+        "vuln_recall": {
+          "mean": 0.8194,
+          "std": 0.3873,
+          "ci95_low": 0.7291,
+          "ci95_high": 0.9098
+        },
+        "clean_fp_n": 48,
+        "clean_fp": {
+          "mean": 0.0417,
+          "std": 0.2019,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1
+        }
+      }
+    },
+    "V2_5_bandit_only": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.9155,
+          "std": 0.0021,
+          "ci95_low": 0.9103,
+          "ci95_high": 0.9207
+        },
+        "recall": {
+          "mean": 0.3009,
+          "std": 0.008,
+          "ci95_low": 0.281,
+          "ci95_high": 0.3208
+        },
+        "f1": {
+          "mean": 0.4529,
+          "std": 0.0094,
+          "ci95_low": 0.4296,
+          "ci95_high": 0.4762
+        },
+        "clean_case_fpr": {
+          "mean": 0.0417,
+          "std": 0.0,
+          "ci95_low": 0.0417,
+          "ci95_high": 0.0417
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.9155,
+          0.8276,
+          0.9607
+        ],
+        "recall": [
+          0.3009,
+          0.2437,
+          0.3651
+        ],
+        "clean_case_fpr": [
+          0.0417,
+          0.0192,
+          0.0879
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 22,
+          "n": 72,
+          "wilson": [
+            0.3056,
+            0.2113,
+            0.4195
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 22,
+          "n": 72,
+          "wilson": [
+            0.3056,
+            0.2113,
+            0.4195
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 72,
+        "vuln_recall": {
+          "mean": 0.3009,
+          "std": 0.4585,
+          "ci95_low": 0.1939,
+          "ci95_high": 0.4079
+        },
+        "clean_fp_n": 48,
+        "clean_fp": {
+          "mean": 0.0417,
+          "std": 0.2019,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1
+        }
+      }
+    },
+    "V2_5_no_source_to_sink": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.9611,
+          "std": 0.0096,
+          "ci95_low": 0.9372,
+          "ci95_high": 0.985
+        },
+        "recall": {
+          "mean": 0.8009,
+          "std": 0.008,
+          "ci95_low": 0.781,
+          "ci95_high": 0.8208
+        },
+        "f1": {
+          "mean": 0.8737,
+          "std": 0.0087,
+          "ci95_low": 0.852,
+          "ci95_high": 0.8955
+        },
+        "clean_case_fpr": {
+          "mean": 0.0417,
+          "std": 0.0,
+          "ci95_low": 0.0417,
+          "ci95_high": 0.0417
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.9611,
+          0.9219,
+          0.981
+        ],
+        "recall": [
+          0.8009,
+          0.7426,
+          0.8487
+        ],
+        "clean_case_fpr": [
+          0.0417,
+          0.0192,
+          0.0879
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 58,
+          "n": 72,
+          "wilson": [
+            0.8056,
+            0.6997,
+            0.8805
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 58,
+          "n": 72,
+          "wilson": [
+            0.8056,
+            0.6997,
+            0.8805
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 72,
+        "vuln_recall": {
+          "mean": 0.8009,
+          "std": 0.3982,
+          "ci95_low": 0.708,
+          "ci95_high": 0.8938
+        },
+        "clean_fp_n": 48,
+        "clean_fp": {
+          "mean": 0.0417,
+          "std": 0.2019,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1
+        }
+      }
+    },
+    "V2_5_no_evidence_fallback": {
+      "trial_level_t_ci_n3_seed_only": {
+        "precision": {
+          "mean": 0.9646,
+          "std": 0.0087,
+          "ci95_low": 0.9429,
+          "ci95_high": 0.9864
+        },
+        "recall": {
+          "mean": 0.8843,
+          "std": 0.008,
+          "ci95_low": 0.8643,
+          "ci95_high": 0.9042
+        },
+        "f1": {
+          "mean": 0.9227,
+          "std": 0.0084,
+          "ci95_low": 0.9019,
+          "ci95_high": 0.9435
+        },
+        "clean_case_fpr": {
+          "mean": 0.0417,
+          "std": 0.0,
+          "ci95_low": 0.0417,
+          "ci95_high": 0.0417
+        }
+      },
+      "pooled_obs_wilson_INDEPENDENT_VIOLATION": {
+        "precision": [
+          0.9646,
+          0.9288,
+          0.9828
+        ],
+        "recall": [
+          0.8843,
+          0.8347,
+          0.9204
+        ],
+        "clean_case_fpr": [
+          0.0417,
+          0.0192,
+          0.0879
+        ]
+      },
+      "unique_file_wilson_valid": {
+        "clean_any_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "clean_maj2of3_fp": {
+          "k": 2,
+          "n": 48,
+          "wilson": [
+            0.0417,
+            0.0115,
+            0.1398
+          ]
+        },
+        "vuln_any_tp": {
+          "k": 64,
+          "n": 72,
+          "wilson": [
+            0.8889,
+            0.7958,
+            0.9426
+          ]
+        },
+        "vuln_maj2of3_tp": {
+          "k": 64,
+          "n": 72,
+          "wilson": [
+            0.8889,
+            0.7958,
+            0.9426
+          ]
+        }
+      },
+      "unique_file_mean_t_ci_valid": {
+        "vuln_recall_n": 72,
+        "vuln_recall": {
+          "mean": 0.8843,
+          "std": 0.3173,
+          "ci95_low": 0.8102,
+          "ci95_high": 0.9583
+        },
+        "clean_fp_n": 48,
+        "clean_fp": {
+          "mean": 0.0417,
+          "std": 0.2019,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1
+        }
+      }
+    }
+  }
+}

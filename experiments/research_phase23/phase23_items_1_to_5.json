@@ -1,0 +1,1049 @@
+{
+  "item1_phase3_fp_volume": {
+    "clean_files_n16": {
+      "sum_fp_A": 48,
+      "sum_fp_B": 62,
+      "per_file_rows": [
+        {
+          "case_id": "p3_clean_js_01_pg_param",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 4,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_js_02_knex_const",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 3,
+          "diff_B_minus_A": 0
+        },
+        {
+          "case_id": "p3_clean_js_03_spawn_const",
+          "is_clean": true,
+          "fp_A_3trials": 2,
+          "fp_B_3trials": 2,
+          "diff_B_minus_A": 0
+        },
+        {
+          "case_id": "p3_clean_js_04_obj_assign_const",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 3,
+          "diff_B_minus_A": 0
+        },
+        {
+          "case_id": "p3_clean_js_05_objkeys_dispatch",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 5,
+          "diff_B_minus_A": 2
+        },
+        {
+          "case_id": "p3_clean_js_06_chained_global_xss",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 3,
+          "diff_B_minus_A": 0
+        },
+        {
+          "case_id": "p3_clean_js_07_literal_regexp",
+          "is_clean": true,
+          "fp_A_3trials": 2,
+          "fp_B_3trials": 3,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_js_08_wss_secure",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 4,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_py_01_param_sqlite",
+          "is_clean": true,
+          "fp_A_3trials": 5,
+          "fp_B_3trials": 6,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_py_02_subprocess_list",
+          "is_clean": true,
+          "fp_A_3trials": 2,
+          "fp_B_3trials": 5,
+          "diff_B_minus_A": 3
+        },
+        {
+          "case_id": "p3_clean_py_03_yaml_safe_load",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 3,
+          "diff_B_minus_A": 0
+        },
+        {
+          "case_id": "p3_clean_py_04_hmac_compare",
+          "is_clean": true,
+          "fp_A_3trials": 2,
+          "fp_B_3trials": 4,
+          "diff_B_minus_A": 2
+        },
+        {
+          "case_id": "p3_clean_py_05_ftp_tls",
+          "is_clean": true,
+          "fp_A_3trials": 5,
+          "fp_B_3trials": 7,
+          "diff_B_minus_A": 2
+        },
+        {
+          "case_id": "p3_clean_py_06_html_escape",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 3,
+          "diff_B_minus_A": 0
+        },
+        {
+          "case_id": "p3_clean_py_07_hashlib_sha256",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 4,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_py_08_json_loads",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 3,
+          "diff_B_minus_A": 0
+        }
+      ],
+      "wilcoxon_exact": {
+        "n_nonzero": 9,
+        "w_plus": 45.0,
+        "w_minus": 0,
+        "w_stat": 0,
+        "method": "exact_enumeration",
+        "p_value": 0.00390625
+      },
+      "sign_test_exact": {
+        "b_B_gt_A": 9,
+        "c_A_gt_B": 0,
+        "p_exact": 0.00390625
+      }
+    },
+    "all_files_n40": {
+      "sum_fp_A": 55,
+      "sum_fp_B": 73,
+      "nonzero_rows": [
+        {
+          "case_id": "p3_clean_js_01_pg_param",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 4,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_js_05_objkeys_dispatch",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 5,
+          "diff_B_minus_A": 2
+        },
+        {
+          "case_id": "p3_clean_js_07_literal_regexp",
+          "is_clean": true,
+          "fp_A_3trials": 2,
+          "fp_B_3trials": 3,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_js_08_wss_secure",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 4,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_py_01_param_sqlite",
+          "is_clean": true,
+          "fp_A_3trials": 5,
+          "fp_B_3trials": 6,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_clean_py_02_subprocess_list",
+          "is_clean": true,
+          "fp_A_3trials": 2,
+          "fp_B_3trials": 5,
+          "diff_B_minus_A": 3
+        },
+        {
+          "case_id": "p3_clean_py_04_hmac_compare",
+          "is_clean": true,
+          "fp_A_3trials": 2,
+          "fp_B_3trials": 4,
+          "diff_B_minus_A": 2
+        },
+        {
+          "case_id": "p3_clean_py_05_ftp_tls",
+          "is_clean": true,
+          "fp_A_3trials": 5,
+          "fp_B_3trials": 7,
+          "diff_B_minus_A": 2
+        },
+        {
+          "case_id": "p3_clean_py_07_hashlib_sha256",
+          "is_clean": true,
+          "fp_A_3trials": 3,
+          "fp_B_3trials": 4,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_js_04_exec_sync",
+          "is_clean": false,
+          "fp_A_3trials": 0,
+          "fp_B_3trials": 1,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_js_11_redos_regexp",
+          "is_clean": false,
+          "fp_A_3trials": 0,
+          "fp_B_3trials": 1,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_js_12_ws_insecure",
+          "is_clean": false,
+          "fp_A_3trials": 0,
+          "fp_B_3trials": 1,
+          "diff_B_minus_A": 1
+        },
+        {
+          "case_id": "p3_py_01_os_chmod",
+          "is_clean": false,
+          "fp_A_3trials": 1,
+          "fp_B_3trials": 2,
+          "diff_B_minus_A": 1
+        }
+      ],
+      "wilcoxon_exact": {
+        "n_nonzero": 13,
+        "w_plus": 91.0,
+        "w_minus": 0,
+        "w_stat": 0,
+        "method": "exact_enumeration",
+        "p_value": 0.000244140625
+      },
+      "sign_test_exact": {
+        "b_B_gt_A": 13,
+        "c_A_gt_B": 0,
+        "p_exact": 0.000244140625
+      }
+    }
+  },
+  "item2_phase4_recall_cost": {
+    "n_unique_vulnerable_files": 72,
+    "mean_recall_A": 0.9352,
+    "mean_recall_C": 0.8843,
+    "paired_diff_C_minus_A": -0.0509,
+    "paired_diff_sd": 0.2543,
+    "paired_diff_t95_ci": [
+      -0.1107,
+      0.0088
+    ],
+    "wilcoxon_exact_on_file_recall_diff": {
+      "n_nonzero": 8,
+      "w_plus": 6.0,
+      "w_minus": 30.0,
+      "w_stat": 6.0,
+      "method": "exact_enumeration",
+      "p_value": 0.078125
+    },
+    "nonzero_recall_cases": [
+      {
+        "case_id": "p4_js_06_nested_sqli",
+        "mean_rec_A": 1.0,
+        "mean_rec_C": 0.0,
+        "diff_C_minus_A": -1.0
+      },
+      {
+        "case_id": "p4_js_13_new_function",
+        "mean_rec_A": 1.0,
+        "mean_rec_C": 0.0,
+        "diff_C_minus_A": -1.0
+      },
+      {
+        "case_id": "p4_js_18_outerhtml_xss",
+        "mean_rec_A": 0.6667,
+        "mean_rec_C": 1.0,
+        "diff_C_minus_A": 0.3333
+      },
+      {
+        "case_id": "p4_js_28_proto_direct_json",
+        "mean_rec_A": 0.6667,
+        "mean_rec_C": 1.0,
+        "diff_C_minus_A": 0.3333
+      },
+      {
+        "case_id": "p4_py_06_pytorch_load",
+        "mean_rec_A": 1.0,
+        "mean_rec_C": 0.0,
+        "diff_C_minus_A": -1.0
+      },
+      {
+        "case_id": "p4_py_07_shelve_open",
+        "mean_rec_A": 0.3333,
+        "mean_rec_C": 0.6667,
+        "diff_C_minus_A": 0.3333
+      },
+      {
+        "case_id": "p4_py_09_telnetlib",
+        "mean_rec_A": 0.6667,
+        "mean_rec_C": 0.0,
+        "diff_C_minus_A": -0.6667
+      },
+      {
+        "case_id": "p4_py_10_unverified_ctx",
+        "mean_rec_A": 1.0,
+        "mean_rec_C": 0.0,
+        "diff_C_minus_A": -1.0
+      }
+    ],
+    "binary_any_trial_coverage": {
+      "A_k_n": [
+        69,
+        72
+      ],
+      "C_k_n": [
+        64,
+        72
+      ],
+      "b_A_only": 5,
+      "c_C_only": 0,
+      "p_exact_binom": 0.0625
+    }
+  },
+  "item3_4_llama_audit": {
+    "c_p1_only_v2_5_totals": {
+      "tp": 138,
+      "fp": 4,
+      "fn": 78,
+      "tn": 140
+    },
+    "c_gt_a_count": 18,
+    "a_gt_c_count": 15,
+    "c_gt_a_cases": [
+      {
+        "trial": 1,
+        "case_id": "p4_py_26_path_mktemp",
+        "gt": [
+          "path_traversal"
+        ],
+        "A_pred": [],
+        "B_pred": [
+          "path_traversal"
+        ],
+        "C_pred": [
+          "path_traversal"
+        ],
+        "p1_cats": [],
+        "p2_cats": [
+          "path_traversal"
+        ]
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_js_08_execsync_cmd",
+        "gt": [
+          "command_injection"
+        ],
+        "A_pred": [
+          "path_traversal"
+        ],
+        "B_pred": [
+          "command_injection",
+          "path_traversal"
+        ],
+        "C_pred": [
+          "command_injection"
+        ],
+        "p1_cats": [
+          "path_traversal"
+        ],
+        "p2_cats": [
+          "command_injection"
+        ]
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_js_24_sendfile_path",
+        "gt": [
+          "path_traversal"
+        ],
+        "A_pred": [],
+        "B_pred": [
+          "path_traversal"
+        ],
+        "C_pred": [
+          "path_traversal"
+        ],
+        "p1_cats": [],
+        "p2_cats": [
+          "path_traversal"
+        ]
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_js_26_proto_bracket",
+        "gt": [
+          "prototype_pollution"
+        ],
+        "A_pred": [
+          "insecure_config"
+        ],
+        "B_pred": [
+          "insecure_config",
+          "prototype_pollution"
+        ],
+        "C_pred": [
+          "prototype_pollution"
+        ],
+        "p1_cats": [
+          "insecure_config"
+        ],
+        "p2_cats": [
+          "prototype_pollution"
+        ]
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_js_31_redos_header",
+        "gt": [
+          "redos"
+        ],
+        "A_pred": [
+          "sql_injection"
+        ],
+        "B_pred": [
+          "redos",
+          "sql_injection"
+        ],
+        "C_pred": [
+          "redos"
+        ],
+        "p1_cats": [
+          "sql_injection"
+        ],
+        "p2_cats": [
+          "redos"
+        ]
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_js_34_ws_direct",
+        "gt": [
+          "insecure_config"
+        ],
+        "A_pred": [
+          "ssrf"
+        ],
+        "B_pred": [
+          "insecure_config",
+          "ssrf"
+        ],
+        "C_pred": [
+          "insecure_config"
+        ],
+        "p1_cats": [
+          "ssrf"
+        ],
+        "p2_cats": [
+          "insecure_config"
+        ]
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_py_14_sqli_concat",
+        "gt": [
+          "sql_injection"
+        ],
+        "A_pred": [],
+        "B_pred": [
+          "sql_injection"
+        ],
+        "C_pred": [
+          "sql_injection"
+        ],
+        "p1_cats": [],
+        "p2_cats": [
+          "sql_injection"
+        ]
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_py_22_xss_render_str",
+        "gt": [
+          "xss"
+        ],
+        "A_pred": [
+          "code_injection"
+        ],
+        "B_pred": [
+          "code_injection",
+          "xss"
+        ],
+        "C_pred": [
+          "xss"
+        ],
+        "p1_cats": [
+          "format-string-injection"
+        ],
+        "p2_cats": [
+          "xss"
+        ]
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_py_24_xss_mark_safe",
+        "gt": [
+          "xss"
+        ],
+        "A_pred": [
+          "code_injection"
+        ],
+        "B_pred": [
+          "code_injection",
+          "xss"
+        ],
+        "C_pred": [
+          "xss"
+        ],
+        "p1_cats": [
+          "code_injection"
+        ],
+        "p2_cats": [
+          "xss"
+        ]
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_py_29_deser_dill",
+        "gt": [
+          "insecure_deserialization"
+        ],
+        "A_pred": [
+          "code_injection"
+        ],
+        "B_pred": [
+          "code_injection",
+          "insecure_deserialization"
+        ],
+        "C_pred": [
+          "insecure_deserialization"
+        ],
+        "p1_cats": [
+          "code_injection"
+        ],
+        "p2_cats": [
+          "insecure_deserialization"
+        ]
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_js_18_outerhtml_xss",
+        "gt": [
+          "xss"
+        ],
+        "A_pred": [],
+        "B_pred": [
+          "xss"
+        ],
+        "C_pred": [
+          "xss"
+        ],
+        "p1_cats": [],
+        "p2_cats": [
+          "xss"
+        ]
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_js_21_chained_replace",
+        "gt": [
+          "xss"
+        ],
+        "A_pred": [
+          "path_traversal"
+        ],
+        "B_pred": [
+          "path_traversal",
+          "xss"
+        ],
+        "C_pred": [
+          "xss"
+        ],
+        "p1_cats": [
+          "path_traversal"
+        ],
+        "p2_cats": [
+          "xss"
+        ]
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_py_24_xss_mark_safe",
+        "gt": [
+          "xss"
+        ],
+        "A_pred": [],
+        "B_pred": [
+          "xss"
+        ],
+        "C_pred": [
+          "xss"
+        ],
+        "p1_cats": [],
+        "p2_cats": [
+          "xss"
+        ]
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_py_29_deser_dill",
+        "gt": [
+          "insecure_deserialization"
+        ],
+        "A_pred": [
+          "code_injection"
+        ],
+        "B_pred": [
+          "code_injection",
+          "insecure_deserialization"
+        ],
+        "C_pred": [
+          "insecure_deserialization"
+        ],
+        "p1_cats": [
+          "code_injection"
+        ],
+        "p2_cats": [
+          "insecure_deserialization"
+        ]
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_py_35_cfg_debug_true",
+        "gt": [
+          "insecure_config"
+        ],
+        "A_pred": [],
+        "B_pred": [
+          "insecure_config"
+        ],
+        "C_pred": [
+          "insecure_config"
+        ],
+        "p1_cats": [],
+        "p2_cats": [
+          "insecure_config"
+        ]
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_js_07_exec_cmd",
+        "gt": [
+          "command_injection"
+        ],
+        "A_pred": [
+          "sql_injection"
+        ],
+        "B_pred": [
+          "command_injection",
+          "sql_injection"
+        ],
+        "C_pred": [
+          "command_injection"
+        ],
+        "p1_cats": [
+          "sql_injection"
+        ],
+        "p2_cats": [
+          "command_injection"
+        ]
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_js_08_execsync_cmd",
+        "gt": [
+          "command_injection"
+        ],
+        "A_pred": [
+          "path_traversal"
+        ],
+        "B_pred": [
+          "command_injection",
+          "path_traversal"
+        ],
+        "C_pred": [
+          "command_injection"
+        ],
+        "p1_cats": [
+          "path_traversal"
+        ],
+        "p2_cats": [
+          "command_injection"
+        ]
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_js_30_redos_nested",
+        "gt": [
+          "redos"
+        ],
+        "A_pred": [],
+        "B_pred": [
+          "redos"
+        ],
+        "C_pred": [
+          "redos"
+        ],
+        "p1_cats": [],
+        "p2_cats": [
+          "redos"
+        ]
+      }
+    ],
+    "a_gt_c_cases": [
+      {
+        "trial": 1,
+        "case_id": "p4_py_04_popen_wrap",
+        "gt": [
+          "command_injection"
+        ],
+        "A_pred": [
+          "command_injection"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_py_09_telnetlib",
+        "gt": [
+          "insecure_config"
+        ],
+        "A_pred": [
+          "hardcoded_secret",
+          "insecure_config"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_py_10_unverified_ctx",
+        "gt": [
+          "insecure_config"
+        ],
+        "A_pred": [
+          "insecure_config"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_js_06_nested_sqli",
+        "gt": [
+          "sql_injection"
+        ],
+        "A_pred": [
+          "sql_injection"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 1,
+        "case_id": "p4_js_13_new_function",
+        "gt": [
+          "code_injection"
+        ],
+        "A_pred": [
+          "code_injection"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_py_04_popen_wrap",
+        "gt": [
+          "command_injection"
+        ],
+        "A_pred": [
+          "command_injection"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_py_05_pycrypto",
+        "gt": [
+          "cryptographic_weakness"
+        ],
+        "A_pred": [
+          "cryptographic_weakness"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_py_10_unverified_ctx",
+        "gt": [
+          "insecure_config"
+        ],
+        "A_pred": [
+          "insecure_config"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_js_06_nested_sqli",
+        "gt": [
+          "sql_injection"
+        ],
+        "A_pred": [
+          "sql_injection"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 2,
+        "case_id": "p4_js_13_new_function",
+        "gt": [
+          "code_injection"
+        ],
+        "A_pred": [
+          "code_injection"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_py_04_popen_wrap",
+        "gt": [
+          "command_injection"
+        ],
+        "A_pred": [
+          "command_injection"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_py_09_telnetlib",
+        "gt": [
+          "insecure_config"
+        ],
+        "A_pred": [
+          "hardcoded_secret",
+          "insecure_config"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_py_10_unverified_ctx",
+        "gt": [
+          "insecure_config"
+        ],
+        "A_pred": [
+          "insecure_config"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_js_06_nested_sqli",
+        "gt": [
+          "sql_injection"
+        ],
+        "A_pred": [
+          "sql_injection"
+        ],
+        "C_pred": []
+      },
+      {
+        "trial": 3,
+        "case_id": "p4_js_13_new_function",
+        "gt": [
+          "code_injection"
+        ],
+        "A_pred": [
+          "code_injection"
+        ],
+        "C_pred": []
+      }
+    ],
+    "failures_by_pass": {
+      "pass2": 33,
+      "pass1": 29
+    },
+    "successful_calls_only_metrics": {
+      "A": {
+        "tp": 154,
+        "fp": 183,
+        "fn": 44,
+        "tn": 1,
+        "n_obs": 331,
+        "precision": 0.457,
+        "recall": 0.7778,
+        "f1": 0.5757
+      },
+      "B": {
+        "tp": 161,
+        "fp": 237,
+        "fn": 23,
+        "tn": 0,
+        "n_obs": 305,
+        "precision": 0.4045,
+        "recall": 0.875,
+        "f1": 0.5533
+      },
+      "C": {
+        "tp": 147,
+        "fp": 4,
+        "fn": 37,
+        "tn": 117,
+        "n_obs": 305,
+        "precision": 0.9735,
+        "recall": 0.7989,
+        "f1": 0.8776
+      }
+    }
+  },
+  "item5_baselines": {
+    "phase4_all_120": {
+      "bandit_category": {
+        "n": 120,
+        "scoring_level": "category",
+        "tp": 23,
+        "fp": 2,
+        "fn": 49,
+        "tn": 46,
+        "precision": 0.92,
+        "recall": 0.3194,
+        "f1": 0.4742,
+        "clean_any_fp": "2/48 (0.0417)"
+      },
+      "bandit_file": {
+        "n": 120,
+        "scoring_level": "file",
+        "tp": 26,
+        "fp": 2,
+        "fn": 46,
+        "tn": 46,
+        "precision": 0.9286,
+        "recall": 0.3611,
+        "f1": 0.52,
+        "clean_any_fp": "2/48 (0.0417)"
+      },
+      "bandit_py_only_60_category": {
+        "n": 60,
+        "scoring_level": "category",
+        "tp": 23,
+        "fp": 2,
+        "fn": 13,
+        "tn": 22,
+        "precision": 0.92,
+        "recall": 0.6389,
+        "f1": 0.7541,
+        "clean_any_fp": "2/24 (0.0833)"
+      },
+      "semgrep_file": {
+        "n": 120,
+        "scoring_level": "file",
+        "tp": 39,
+        "fp": 3,
+        "fn": 33,
+        "tn": 45,
+        "precision": 0.9286,
+        "recall": 0.5417,
+        "f1": 0.6842,
+        "clean_any_fp": "3/48 (0.0625)"
+      },
+      "v25_ast_category": {
+        "n": 120,
+        "scoring_level": "category",
+        "tp": 58,
+        "fp": 2,
+        "fn": 14,
+        "tn": 47,
+        "precision": 0.9667,
+        "recall": 0.8056,
+        "f1": 0.8788,
+        "clean_any_fp": "1/48 (0.0208)"
+      }
+    },
+    "phase4_app_suite_only_108_excl_12_bandit_derived": {
+      "bandit_category": {
+        "n": 108,
+        "scoring_level": "category",
+        "tp": 17,
+        "fp": 2,
+        "fn": 43,
+        "tn": 46,
+        "precision": 0.8947,
+        "recall": 0.2833,
+        "f1": 0.4304,
+        "clean_any_fp": "2/48 (0.0417)"
+      },
+      "bandit_file": {
+        "n": 108,
+        "scoring_level": "file",
+        "tp": 17,
+        "fp": 2,
+        "fn": 43,
+        "tn": 46,
+        "precision": 0.8947,
+        "recall": 0.2833,
+        "f1": 0.4304,
+        "clean_any_fp": "2/48 (0.0417)"
+      },
+      "bandit_py_only_48_category": {
+        "n": 48,
+        "scoring_level": "category",
+        "tp": 17,
+        "fp": 2,
+        "fn": 7,
+        "tn": 22,
+        "precision": 0.8947,
+        "recall": 0.7083,
+        "f1": 0.7907,
+        "clean_any_fp": "2/24 (0.0833)"
+      },
+      "semgrep_file": {
+        "n": 108,
+        "scoring_level": "file",
+        "tp": 34,
+        "fp": 3,
+        "fn": 26,
+        "tn": 45,
+        "precision": 0.9189,
+        "recall": 0.5667,
+        "f1": 0.701,
+        "clean_any_fp": "3/48 (0.0625)"
+      },
+      "v25_ast_category": {
+        "n": 108,
+        "scoring_level": "category",
+        "tp": 56,
+        "fp": 1,
+        "fn": 4,
+        "tn": 47,
+        "precision": 0.9825,
+        "recall": 0.9333,
+        "f1": 0.9573,
+        "clean_any_fp": "1/48 (0.0208)"
+      }
+    }
+  }
+}

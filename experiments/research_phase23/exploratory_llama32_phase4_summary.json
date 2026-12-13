@@ -1,0 +1,100 @@
+{
+  "model": "llama3.2:3b",
+  "total_wall_sec": 6243.21,
+  "llm_failures_count": 62,
+  "configs": {
+    "A_llama32_only": {
+      "precision": {
+        "mean": 0.4569,
+        "std": 0.0029,
+        "ci95_low": 0.4496,
+        "ci95_high": 0.4642
+      },
+      "recall": {
+        "mean": 0.7129,
+        "std": 0.0161,
+        "ci95_low": 0.6731,
+        "ci95_high": 0.7528
+      },
+      "f1": {
+        "mean": 0.5569,
+        "std": 0.0066,
+        "ci95_low": 0.5405,
+        "ci95_high": 0.5734
+      },
+      "clean_case_fpr": {
+        "mean": 0.9167,
+        "std": 0.0417,
+        "ci95_low": 0.8132,
+        "ci95_high": 1.0
+      },
+      "clean_any_fp": "48/48 (1.0)",
+      "total_tp": 154,
+      "total_fp": 183,
+      "total_fn": 62,
+      "total_tn": 12
+    },
+    "B_llama32_conventional": {
+      "precision": {
+        "mean": 0.3861,
+        "std": 0.0202,
+        "ci95_low": 0.3358,
+        "ci95_high": 0.4364
+      },
+      "recall": {
+        "mean": 0.7963,
+        "std": 0.0161,
+        "ci95_low": 0.7565,
+        "ci95_high": 0.8362
+      },
+      "f1": {
+        "mean": 0.52,
+        "std": 0.0217,
+        "ci95_low": 0.4662,
+        "ci95_high": 0.5738
+      },
+      "clean_case_fpr": {
+        "mean": 0.9861,
+        "std": 0.0241,
+        "ci95_low": 0.9263,
+        "ci95_high": 1.0
+      },
+      "clean_any_fp": "48/48 (1.0)",
+      "total_tp": 172,
+      "total_fp": 274,
+      "total_fn": 44,
+      "total_tn": 2
+    },
+    "C_llama32_v2_5": {
+      "precision": {
+        "mean": 0.9636,
+        "std": 0.0172,
+        "ci95_low": 0.9209,
+        "ci95_high": 1.0
+      },
+      "recall": {
+        "mean": 0.7268,
+        "std": 0.0161,
+        "ci95_low": 0.687,
+        "ci95_high": 0.7667
+      },
+      "f1": {
+        "mean": 0.8284,
+        "std": 0.006,
+        "ci95_low": 0.8135,
+        "ci95_high": 0.8434
+      },
+      "clean_case_fpr": {
+        "mean": 0.0347,
+        "std": 0.0121,
+        "ci95_low": 0.0048,
+        "ci95_high": 0.0647
+      },
+      "clean_any_fp": "2/48 (0.0417)",
+      "total_tp": 157,
+      "total_fp": 6,
+      "total_fn": 59,
+      "total_tn": 139
+    }
+  }
+}

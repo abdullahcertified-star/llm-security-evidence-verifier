@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Arial, Helvetica, sans-serif">
+  <title>Figure 3: Phase 3 (n=40) vs. Phase 4 (n=120) Performance Comparison</title>
+  <rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Figure 3: Phase 3 (n=40) vs. Phase 4 (n=120) Performance Comparison</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="329" text-anchor="end" font-size="11" fill="#4b5563">0.0</text>
+  <line x1="70" y1="275" x2="870" y2="275" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="279" text-anchor="end" font-size="11" fill="#4b5563">0.2</text>
+  <line x1="70" y1="225" x2="870" y2="225" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="229" text-anchor="end" font-size="11" fill="#4b5563">0.4</text>
+  <line x1="70" y1="175" x2="870" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="179" text-anchor="end" font-size="11" fill="#4b5563">0.6</text>
+  <line x1="70" y1="125" x2="870" y2="125" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="129" text-anchor="end" font-size="11" fill="#4b5563">0.8</text>
+  <line x1="70" y1="75" x2="870" y2="75" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="79" text-anchor="end" font-size="11" fill="#4b5563">1.0</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#374151" stroke-width="1.5"/>
+  <text x="20" y="200.0" text-anchor="middle" font-size="11" fill="#374151" transform="rotate(-90 20 200.0)">Score (0.0 - 1.0)</text>
+  <rect x="88.7" y="188" width="22.0" height="137" fill="#2563eb" rx="2"/>
+  <text x="99.7" y="184" text-anchor="middle" font-size="9" fill="#111827">0.55</text>
+  <rect x="112.7" y="93" width="22.0" height="232" fill="#059669" rx="2"/>
+  <text x="123.7" y="89" text-anchor="middle" font-size="9" fill="#111827">0.93</text>
+  <rect x="136.7" y="153" width="22.0" height="172" fill="#7c3aed" rx="2"/>
+  <text x="147.7" y="149" text-anchor="middle" font-size="9" fill="#111827">0.69</text>
+  <rect x="160.7" y="102" width="22.0" height="223" fill="#dc2626" rx="2"/>
+  <text x="171.7" y="98" text-anchor="middle" font-size="9" fill="#111827">0.90</text>
+  <text x="136.7" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P3: Qwen Only</text>
+  <rect x="222.0" y="205" width="22.0" height="120" fill="#2563eb" rx="2"/>
+  <text x="233.0" y="201" text-anchor="middle" font-size="9" fill="#111827">0.48</text>
+  <rect x="246.0" y="89" width="22.0" height="236" fill="#059669" rx="2"/>
+  <text x="257.0" y="85" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <rect x="270.0" y="166" width="22.0" height="159" fill="#7c3aed" rx="2"/>
+  <text x="281.0" y="162" text-anchor="middle" font-size="9" fill="#111827">0.64</text>
+  <rect x="294.0" y="91" width="22.0" height="234" fill="#dc2626" rx="2"/>
+  <text x="305.0" y="87" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <text x="270.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P3: Conv Collab</text>
+  <rect x="355.3" y="94" width="22.0" height="231" fill="#2563eb" rx="2"/>
+  <text x="366.3" y="90" text-anchor="middle" font-size="9" fill="#111827">0.93</text>
+  <rect x="379.3" y="107" width="22.0" height="218" fill="#059669" rx="2"/>
+  <text x="390.3" y="103" text-anchor="middle" font-size="9" fill="#111827">0.88</text>
+  <rect x="403.3" y="100" width="22.0" height="225" fill="#7c3aed" rx="2"/>
+  <text x="414.3" y="96" text-anchor="middle" font-size="9" fill="#111827">0.90</text>
+  <rect x="427.3" y="325" width="22.0" height="0" fill="#dc2626" rx="2"/>
+  <text x="438.3" y="321" text-anchor="middle" font-size="9" fill="#111827">0.00</text>
+  <text x="403.3" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P3: v2.5</text>
+  <rect x="488.7" y="182" width="22.0" height="143" fill="#2563eb" rx="2"/>
+  <text x="499.7" y="178" text-anchor="middle" font-size="9" fill="#111827">0.58</text>
+  <rect x="512.7" y="92" width="22.0" height="233" fill="#059669" rx="2"/>
+  <text x="523.7" y="88" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <rect x="536.7" y="147" width="22.0" height="178" fill="#7c3aed" rx="2"/>
+  <text x="547.7" y="143" text-anchor="middle" font-size="9" fill="#111827">0.71</text>
+  <rect x="560.7" y="96" width="22.0" height="229" fill="#dc2626" rx="2"/>
+  <text x="571.7" y="92" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <text x="536.7" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P4: Qwen Only</text>
+  <rect x="622.0" y="192" width="22.0" height="133" fill="#2563eb" rx="2"/>
+  <text x="633.0" y="188" text-anchor="middle" font-size="9" fill="#111827">0.54</text>
+  <rect x="646.0" y="88" width="22.0" height="237" fill="#059669" rx="2"/>
+  <text x="657.0" y="84" text-anchor="middle" font-size="9" fill="#111827">0.95</text>
+  <rect x="670.0" y="154" width="22.0" height="171" fill="#7c3aed" rx="2"/>
+  <text x="681.0" y="150" text-anchor="middle" font-size="9" fill="#111827">0.68</text>
+  <rect x="694.0" y="86" width="22.0" height="239" fill="#dc2626" rx="2"/>
+  <text x="705.0" y="82" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <text x="670.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P4: Conv Collab</text>
+  <rect x="755.3" y="84" width="22.0" height="241" fill="#2563eb" rx="2"/>
+  <text x="766.3" y="80" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="779.3" y="104" width="22.0" height="221" fill="#059669" rx="2"/>
+  <text x="790.3" y="100" text-anchor="middle" font-size="9" fill="#111827">0.88</text>
+  <rect x="803.3" y="95" width="22.0" height="230" fill="#7c3aed" rx="2"/>
+  <text x="814.3" y="91" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <rect x="827.3" y="315" width="22.0" height="10" fill="#dc2626" rx="2"/>
+  <text x="838.3" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="803.3" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P4: v2.5</text>
+  <rect x="70" y="362" width="12" height="12" fill="#2563eb" rx="2"/>
+  <text x="86" y="372" font-size="11" fill="#111827">Precision</text>
+  <rect x="230" y="362" width="12" height="12" fill="#059669" rx="2"/>
+  <text x="246" y="372" font-size="11" fill="#111827">Recall</text>
+  <rect x="390" y="362" width="12" height="12" fill="#7c3aed" rx="2"/>
+  <text x="406" y="372" font-size="11" fill="#111827">F1 Score</text>
+  <rect x="550" y="362" width="12" height="12" fill="#dc2626" rx="2"/>
+  <text x="566" y="372" font-size="11" fill="#111827">Clean-Case FPR</text>
+</svg>

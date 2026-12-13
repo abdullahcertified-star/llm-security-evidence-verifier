@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 type: software
 title: "Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection"
-message: "If you use this research software or benchmark artifact, please cite it using the metadata in this file (Concept DOI: 10.5281/zenodo.25100488; v1.0.1 Version DOI: 10.5281/zenodo.25100489)."
-version: "1.0.1"
-date-released: "2026-12-11"
+message: "If you use this research software or benchmark artifact, please cite it using the metadata in this file (Concept DOI: 10.5281/zenodo.25100488; see the Zenodo version list for the v1.0.2 Version DOI; prior v1.0.1 Version DOI: 10.5281/zenodo.25100489)."
+version: "1.0.2"
+date-released: "2026-12-13"
 doi: "10.5281/zenodo.25100488"
 authors:
   - family-names: "Rashid"
@@ -13,9 +13,11 @@ authors:
 abstract: >-
   Deterministic, zero-LLM post-hoc evidence verification framework (EvidenceVerifier v2.5)
   combining Python ast and JavaScript esprima sink/guard checks, intra-procedural source-to-sink
-  tracking, and guarded Bandit corroboration to suppress false positives and multi-agent alert
-  amplification in local Qwen3.5-4B (Q4_K_M) single-file vulnerability detection. Archived on
-  Zenodo (Concept DOI: 10.5281/zenodo.25100488; v1.0.1 Version DOI: 10.5281/zenodo.25100489).
+  tracking, and guarded Bandit corroboration to suppress false-positive volume amplification in
+  local Qwen3.5-4B (Q4_K_M) single-file vulnerability detection, accompanied by deterministic
+  SAST baselines (Bandit, Semgrep p/default, standalone v2.5 AST), exploratory llama3.2:3b checks,
+  and Phase 23 statistical reconciliation. Archived on Zenodo (Concept DOI: 10.5281/zenodo.25100488;
+  v1.0.1 Version DOI: 10.5281/zenodo.25100489; see the Zenodo version list for the v1.0.2 Version DOI).
   Third-party PyCQA/bandit examples retain Apache-2.0 attribution (with inline Section 4(b)
   notices on four modified files), and curated benchmark suites retain MIT terms as documented
   in NOTICE and THIRD_PARTY_NOTICES.md.

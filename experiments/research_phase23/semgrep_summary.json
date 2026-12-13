@@ -1,0 +1,167 @@
+{
+  "phase3": {
+    "label": "Phase 3 (n=40)",
+    "overall": {
+      "n_files": 40,
+      "raw_findings": 27,
+      "tp": 15,
+      "fp": 0,
+      "fn": 9,
+      "tn": 16,
+      "precision_wilson": [
+        1.0,
+        0.7961,
+        1.0
+      ],
+      "recall_wilson": [
+        0.625,
+        0.4271,
+        0.7884
+      ],
+      "f1": 0.7692,
+      "clean_any_fp_wilson": [
+        0.0,
+        0.0,
+        0.1936
+      ],
+      "fp_files": []
+    },
+    "python": {
+      "n_files": 20,
+      "raw_findings": 17,
+      "tp": 7,
+      "fp": 0,
+      "fn": 5,
+      "tn": 8,
+      "precision_wilson": [
+        1.0,
+        0.6457,
+        1.0
+      ],
+      "recall_wilson": [
+        0.5833,
+        0.3195,
+        0.8067
+      ],
+      "f1": 0.7368,
+      "clean_any_fp_wilson": [
+        0.0,
+        0.0,
+        0.3244
+      ],
+      "fp_files": []
+    },
+    "javascript": {
+      "n_files": 20,
+      "raw_findings": 10,
+      "tp": 8,
+      "fp": 0,
+      "fn": 4,
+      "tn": 8,
+      "precision_wilson": [
+        1.0,
+        0.6756,
+        1.0
+      ],
+      "recall_wilson": [
+        0.6667,
+        0.3906,
+        0.8619
+      ],
+      "f1": 0.8,
+      "clean_any_fp_wilson": [
+        0.0,
+        0.0,
+        0.3244
+      ],
+      "fp_files": []
+    }
+  },
+  "phase4": {
+    "label": "Phase 4 (n=120)",
+    "overall": {
+      "n_files": 120,
+      "raw_findings": 76,
+      "tp": 39,
+      "fp": 3,
+      "fn": 33,
+      "tn": 45,
+      "precision_wilson": [
+        0.9286,
+        0.8099,
+        0.9754
+      ],
+      "recall_wilson": [
+        0.5417,
+        0.4274,
+        0.6517
+      ],
+      "f1": 0.6842,
+      "clean_any_fp_wilson": [
+        0.0625,
+        0.0215,
+        0.1684
+      ],
+      "fp_files": [
+        "p4_clean_py_10_jinja_autoesc",
+        "p4_clean_py_18_exec_const",
+        "p4_clean_js_15_path_startswith"
+      ]
+    },
+    "python": {
+      "n_files": 60,
+      "raw_findings": 49,
+      "tp": 18,
+      "fp": 2,
+      "fn": 18,
+      "tn": 22,
+      "precision_wilson": [
+        0.9,
+        0.699,
+        0.9721
+      ],
+      "recall_wilson": [
+        0.5,
+        0.3447,
+        0.6553
+      ],
+      "f1": 0.6429,
+      "clean_any_fp_wilson": [
+        0.0833,
+        0.0232,
+        0.2585
+      ],
+      "fp_files": [
+        "p4_clean_py_10_jinja_autoesc",
+        "p4_clean_py_18_exec_const"
+      ]
+    },
+    "javascript": {
+      "n_files": 60,
+      "raw_findings": 27,
+      "tp": 21,
+      "fp": 1,
+      "fn": 15,
+      "tn": 23,
+      "precision_wilson": [
+        0.9545,
+        0.782,
+        0.9919
+      ],
+      "recall_wilson": [
+        0.5833,
+        0.422,
+        0.7286
+      ],
+      "f1": 0.7241,
+      "clean_any_fp_wilson": [
+        0.0417,
+        0.0074,
+        0.2024
+      ],
+      "fp_files": [
+        "p4_clean_js_15_path_startswith"
+      ]
+    }
+  }
+}

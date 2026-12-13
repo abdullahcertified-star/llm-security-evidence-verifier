@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.76in 0.85in 0.82in 0.85in;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 9pt;
+      color: #4b5563;
+    }
+  }
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 10.3pt;
+    line-height: 1.42;
+    color: #111827;
+    max-width: 100%;
+    margin: 0;
+  }
+  h1.title {
+    font-size: 15.5pt;
+    line-height: 1.22;
+    margin-top: 0;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .author-block {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    margin-bottom: 7px;
+    font-size: 9.5pt;
+  }
+  h2 {
+    font-size: 12pt;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 2px;
+    margin-top: 11px;
+    margin-bottom: 5px;
+    color: #0f172a;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 10.8pt;
+    margin-top: 11px;
+    margin-bottom: 4px;
+    break-after: avoid;
+  }
+  p, li {
+    text-align: justify;
+    margin-top: 3px;
+    margin-bottom: 5px;
+  }
+  ul {
+    margin-top: 3px;
+    margin-bottom: 6px;
+  }
+  .abstract-box {
+    background: #f9fafb;
+    border-left: 3px solid #1e40af;
+    padding: 5px 11px;
+    margin: 5px 0 7px 0;
+  }
+  .abstract-box p {
+    margin: 2.5px 0;
+  }
+  .table-wrap {
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .table-note {
+    font-size: 8.5pt;
+    color: #334155;
+    margin-top: 5px;
+    text-align: left;
+  }
+  .caption {
+    font-size: 9.5pt;
+    margin-bottom: 4px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.3pt;
+    line-height: 1.3;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 5px;
+    text-align: left;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: bold;
+  }
+  figure.fig-wrap {
+    margin: 10px 0;
+    text-align: center;
+    break-inside: avoid;
+    border: 1px solid #e2e8f0;
+    padding: 6px;
+    background: #ffffff;
+  }
+  figure.fig-wrap svg {
+    max-height: 235px !important;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    font-size: 9pt;
+    color: #334155;
+    margin-top: 5px;
+    text-align: left;
+  }
+  .refs p {
+    font-size: 9pt;
+    line-height: 1.35;
+    padding-left: 22px;
+    text-indent: -22px;
+    text-align: left;
+    margin: 4px 0;
+    break-inside: avoid;
+    overflow-wrap: anywhere;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #f1f5f9;
+    padding: 0 2px;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="title">Evidence-Grounded Verification for Reducing False Positives in LLM-Based Software Vulnerability Detection</h1>
+
+<div class="author-block">
+  <strong>Sole &amp; Corresponding Author:</strong> Muhammad Abdullah Rashid &nbsp;|&nbsp;
+  <strong>ORCID:</strong> <a href="https://orcid.org/0009-0000-7692-7150">0009-0000-7692-7150</a><br>
+  <strong>Affiliation:</strong> Independent Researcher, Faisalabad, Pakistan &nbsp;|&nbsp;
+  <strong>Corresponding Email:</strong> abdullah.certified@gmail.com
+</div>
+
+<h2>Abstract (Structured)</h2>
+<div class="abstract-box">
+  <p><strong>Context:</strong> Large Language Models (LLMs) emit many false positives on benign code, and multi-agent collaboration can amplify false-positive alert volume.</p>
+  <p><strong>Objective:</strong> Quantify multi-agent false-positive volume amplification and evaluate frozen deterministic verification (<code>verifier_v2_5</code>) with a local community &ldquo;Uncensored-Aggressive&rdquo; fine-tune of <code>Qwen3.5-4B</code> (<code>Q4_K_M</code>) on single-file Python/JavaScript modules.</p>
+  <p><strong>Method:</strong> We freeze an AST sink/guard, source-to-sink, and guarded Bandit verifier across 302 cases (0 exact/normalized overlaps), evaluating Phase 3 (n = 40) and Phase 4 (n = 120, 3 trials, 5-config ablation) after freeze, alongside <code>Bandit</code>, <code>Semgrep p/default</code>, standalone <code>v2.5</code> AST, and exploratory <code>llama3.2:3b</code>.</p>
+  <p><strong>Results:</strong> Unverified <code>Qwen3.5-4B</code> yields clean FPR of 0.8958 (Phase 3) and 0.9167 (Phase 4; <code>clean_any_fp = 1.0000</code>), while multi-agent collaboration increases clean FP volume (<code>48 -&gt; 62</code> Phase 3; <code>139 -&gt; 163</code> Phase 4) and trial-mean clean FPR (0.9375, 0.9583). Frozen <code>verifier_v2_5</code> lowers clean FPR to 0.0000 (Phase 3; exact binomial <code>p = 3.05e-5</code> vs. <code>A</code> and <code>B</code>) and 0.0417 (Phase 4; <code>p = 2.84e-14</code>), raising F1 from 0.6911/0.6390 to 0.9001 and from 0.7125/0.6846 to 0.9227 (119/120 consistency; non-significant recall shift -0.0509, 95% CI <code>[-0.1107, +0.0088]</code>, exact <code>p = 0.0781</code>). Standalone <code>v2.5</code> AST reaches 0.8788 F1 (capturing 79.1% of the F1 gain, below a pre-specified 80% threshold). On the 108 application-suite files (undocumented provenance), paired binary outcomes showed no statistically significant difference detected between <code>C_qwen_v2_5</code> and standalone <code>v2.5</code> AST (coverage 58/60 vs 56/60, b=2, c=0, p=0.5000; clean any-FP 2/48 vs 1/48, b=1, c=0, p=1.0000; low power, does not establish equivalence), whereas Bandit-derived snippets (n = 12) drop to 0.4722 recall.</p>
+  <p><strong>Conclusions:</strong> Zero-LLM deterministic gating controls 4B local LLM false-positive volume amplification on single-file code; the deterministic analyzer accounts for a substantial share of the gain (79.1%, below the pre-specified 80% threshold; standalone <code>v2.5</code> AST reaches 0.8788 F1), the LLM may add a small, model-dependent recall gain (Phase 4 coverage 58/72 vs 64/72, p=0.0703, not statistically significant at the 0.05 level), human review remains essential, and model omissions bound recall.</p>
+</div>
+
+<p><strong>Keywords:</strong> Software vulnerability detection; Large language models; False-positive reduction; Static application security testing; Abstract syntax tree verification; Multi-agent systems</p>
+
+<h2>Highlights (Author Summary &mdash; &le; 85 characters per bullet)</h2>
+<ul>
+  <li>Multi-agent review amplifies clean FP volume (48-&gt;62 P3; 139-&gt;163 P4).</li><li>Deterministic AST+Bandit gating lowers Qwen3.5-4B clean FPR to 0.0417.</li><li>Frozen verifier_v2_5 raises Phase 4 F1 from 0.6846-0.7125 to 0.9227.</li><li>Standalone AST captures 79.1% of F1 gain (below 80% threshold), no LLM.</li><li>Single-file Py/JS study (Qwen3.5-4B) plus exploratory llama3.2:3b check.</li>
+</ul>
+
+<h2>1. Introduction</h2>
+<p>Automated software vulnerability detection faces a persistent precision&ndash;recall trade-off. Traditional Static Application Security Testing (SAST) tools provide deterministic rule matching and taint tracking [1, 2], yet excessive false positives and noisy warning presentation frequently lead developers to abandon them [3]. Recent Large Language Models (LLMs) achieve strong semantic recall on vulnerability benchmarks [4, 5], but suffer from non-determinism, unfaithful reasoning, and high false-positive rates on clean code [6].</p>
+<p>When multi-agent LLM workflows&mdash;such as proposer&ndash;reviewer pipelines popularized in software engineering [7, 8]&mdash;operate without deterministic grounding, a secondary failure mode emerges: <strong>false-positive volume amplification</strong>. While binary <code>clean_any_fp</code> is already 1.0000 in single-model inference (<code>A_qwen_only</code>), adding an unverified review pass (<code>B_conventional_collab</code>) increases total clean-code FP volume (48 to 62 in Phase 3; 139 to 163 in Phase 4) and worsens trial-mean clean-case FPR from 0.8958 to 0.9375 in Phase 3 and from 0.9167 to 0.9583 in Phase 4.</p>
+<p>Hybrid neuro-symbolic verification pairing LLMs with program analysis is already an established direction [9, 10, 11, 12]. Rather than claiming hybrid verification as a new paradigm, we examine an under-evaluated operational regime: <strong>zero-LLM deterministic post-hoc gating</strong> (<code>verifier_v2_5</code>) over a <strong>quantized local 4B model</strong> (<code>Qwen3.5-4B Q4_K_M</code>) on self-contained Python and JavaScript snippets (10&ndash;50 lines). Our contributions are strictly bounded to observed evidence: (1) empirical quantification of multi-agent false-positive volume amplification; (2) frozen-verifier evaluation across 160 cases evaluated after verifier freeze (unique-file exact binomial <code>p = 3.05e-5</code> in Phase 3; <code>p = 2.84e-14</code> in Phase 4) plus an n = 120 5-configuration ablation and deterministic baseline comparisons; and (3) transparent subgroup, exploratory second-model (<code>llama3.2:3b</code>), and error root-cause separation.</p>
+
+<h2>2. Background and Related Work</h2>
+<p>Classical static taint analysis [1] and Code Property Graphs [2] establish AST and dataflow foundations, while developer studies confirm that false positives impede SAST adoption [3]. Pre-LLM deep learning detectors suffered from dataset bias [13]. With LLMs, studies on zero-shot repair [14], generated-code security (SALLM) [15], benchmarking [4, 5], and perturbation fragility (SecLLMHolmes) [6] demonstrate high recall paired with elevated clean-code false alarms, while agent frameworks (ChatDev [7], MetaGPT [8]) lack deterministic security gates.</p>
+<p>Hybrid static/dynamic pruning is well represented: GPTScan [9] confirms GPT smart-contract logic candidates via static reachability; FuzzSlice [16] prunes C static warnings via function-level fuzzing; LLift [10] applies GPT-4 path constraints to kernel static analysis; IRIS [11] infers CodeQL taint specifications for Java repositories; LATTE [17] applies LLMs to static binary taint slicing; and RepoAudit [12] coordinates tree-sitter traversal with an LLM validator across repositories. By contrast, our verifier performs zero-LLM deterministic AST+Bandit checks locally on single-file Python and JavaScript snippets.</p>
+
+<h2>3. Research Questions</h2>
+<ul>
+  <li><strong>RQ1 (False-Positive Volume Amplification):</strong> Does conventional unverified multi-agent collaboration amplify clean-case false-positive alert volume relative to single-model inference?</li>
+  <li><strong>RQ2 (Evidence-Grounded Verification):</strong> Does frozen deterministic gating (<code>verifier_v2_5</code>) significantly reduce clean-case FPR and improve F1 while preserving useful recall?</li>
+  <li><strong>RQ3 (Run-to-Run Consistency):</strong> Does deterministic gating improve 3-trial decision stability (identical per-file <code>(tp, fp, fn, tn)</code> outcome tuples across all 3 seeded trials)?</li>
+  <li><strong>RQ4 (Component Attribution):</strong> How do AST sinks/guards, source-to-sink tracking, Bandit corroboration, and evidence fallback contribute in n = 16 and n = 120 ablations?</li>
+  <li><strong>RQ5 (Subgroup Generalization):</strong> Do findings hold across Python/JavaScript and when separating application suites from Bandit-derived snippets?</li>
+  <li><strong>RQ6 (Failure Modes):</strong> What verifier and model mechanisms cause remaining false positives and false negatives?</li>
+</ul>
+
+<h2>4. Methodology and Experimental Setup</h2>
+<h3>4.1 Deterministic Post-Hoc Verification</h3>
+<p>Raw LLM predictions (<code>category</code>, <code>file_path</code>, <code>line</code>, <code>cwe</code>, <code>evidence</code>) from <code>Qwen3.5-4B</code> are treated as untrusted hypotheses. Under frozen <code>verifier_v2_5</code> (Fig. 1), which executes deterministically without invoking any LLM, a finding transitions to <strong>confirmed</strong> only if it passes: (1) workspace-bounded file validation and AST parsing (Python <code>ast</code>; JavaScript <code>esprima</code> with ES2020 fallback); (2) absence of recognized safe guards (<code>guard_hit == False</code>, e.g., parameterized SQL, <code>weights_only=True</code>, global regex flags, or <code>.startsWith</code> checks); and (3) either an AST sink match (including intra-procedural source-to-sink variable tracking) or a category-matched non-informational Bandit finding (excluding informational or low-signal rules).</p>
+<p>Findings failing corroboration or matching a guard become <code>inconclusive</code> or <code>rejected</code> and are excluded from confirmed alerts. Verified outputs are passed to the developer or orchestration layer for <strong>human security review</strong>, and static evidence verification does <strong>not</strong> constitute runtime exploit validation. Because the verifier only checks LLM-proposed candidates, it cannot recover vulnerabilities the proposing model omits.</p>
+<figure class="fig-wrap" id="fig1"><svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:330px;" viewBox="0 0 920 360" font-family="Arial, Helvetica, sans-serif">
+  <title>Evidence-Grounded Verification Architecture</title>
+  <rect x="0" y="0" width="920" height="360" fill="#ffffff"/>
+  <text x="460" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Figure 1: System Architecture and Deterministic Evidence-Verification Workflow</text>
+  <rect x="30" y="80" width="165" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="112.5" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">1. Source Input</text>
+  <text x="112.5" y="124" text-anchor="middle" font-size="11" fill="#374151">Single-file Python/JS</text>
+  <text x="112.5" y="141" text-anchor="middle" font-size="11" fill="#374151">Module (10-50 lines)</text>
+  <rect x="235" y="80" width="185" height="90" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="327.5" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">2. Untrusted LLM Proposer</text>
+  <text x="327.5" y="124" text-anchor="middle" font-size="11" fill="#374151">Qwen3.5-4B (local)</text>
+  <text x="327.5" y="141" text-anchor="middle" font-size="11" fill="#374151">Candidate findings + lines</text>
+  <rect x="460" y="60" width="215" height="130" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="567.5" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">3. Deterministic Verifier v2.5</text>
+  <text x="567.5" y="104" text-anchor="middle" font-size="11" fill="#374151">File &amp; line validation</text>
+  <text x="567.5" y="121" text-anchor="middle" font-size="11" fill="#374151">Python/JS AST sink + guard</text>
+  <text x="567.5" y="138" text-anchor="middle" font-size="11" fill="#374151">Source-to-sink tracking</text>
+  <text x="567.5" y="155" text-anchor="middle" font-size="11" fill="#374151">Guarded Bandit (B-rule map)</text>
+  <rect x="720" y="60" width="170" height="55" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="805.0" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">Confirmed Finding</text>
+  <text x="805.0" y="104" text-anchor="middle" font-size="11" fill="#374151">Corroborated &amp; unguarded</text>
+  <rect x="720" y="135" width="170" height="55" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="805.0" y="159" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">Rejected / Inconclusive</text>
+  <text x="805.0" y="179" text-anchor="middle" font-size="11" fill="#374151">Guard hit or no sink/rule</text>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#374151"/></marker></defs>
+  <line x1="195" y1="125" x2="235" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="420" y1="125" x2="460" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="675" y1="95" x2="720" y2="88" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="675" y1="155" x2="720" y2="162" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="30" y="225" width="860" height="105" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="50" y="250" font-size="12" font-weight="bold" fill="#111827">Baselines Compared Under Identical Inputs:</text>
+  <text x="50" y="272" font-size="11" fill="#374151">• Config A (Qwen Only): Raw Qwen3.5-4B predictions scored directly without deterministic verification.</text>
+  <text x="50" y="292" font-size="11" fill="#374151">• Config B (Conventional Multi-Agent Collab): Unverified multi-agent pass/review workflow (amplifies clean-case FPR to 0.9375-0.9583).</text>
+  <text x="50" y="312" font-size="11" fill="#374151">• Config C/D (Evidence-Grounded v2.4 / v2.5): Frozen deterministic AST + Guard + Bandit gate (clean-case FPR 0.0000 in P3, 0.0417 in P4).</text>
+</svg><figcaption><strong>Fig. 1.</strong> System architecture and deterministic evidence-verification workflow.</figcaption></figure>
+
+<h3>4.2 Datasets, Environment, and Freeze Protocol</h3>
+<p>Across Phases 1&ndash;4 (Fig. 2, Table 1), 302 single-file Python and JavaScript cases (188 vulnerable, 114 clean; 10&ndash;50 lines each) were curated with 0 exact filename, SHA-256, or normalized-code overlaps across 28 pairwise checks. Two token-Jaccard near-duplicates (&ge; 0.85) remain, and upstream repository provenance overlaps across phases (notably <code>PyCQA/bandit</code> in Phases 2&ndash;4), so phases are disjoint by file and normalized code rather than completely independent in source provenance. The verifier evolved from <code>v2.0</code> to <code>v2.5</code> across Phases 1&ndash;2.8 using error analyses on earlier datasets, with <code>verifier_v2_5</code> frozen at commit <code>f475803</code> (<code>2026-12-07 14:58 +0500</code>) before Phases 3 and 4; the whole project timeline spans <code>2026-12-06</code> to <code>2026-12-07</code> per Git history. Regarding dataset provenance: (1) for the Phase 2&ndash;4 application suites, authorship and original provenance have not been conclusively established in the available project records, and it is unknown whether the suites were independently authored, adapted from public examples, or assembled from multiple sources; (2) for clean controls, authorship and exact construction methodology are undocumented in the available records, and independent authorship or construction cannot be confirmed; (3) the ground-truth validation protocol has not been established, and the records do not confirm whether labels were independently reviewed, manually validated, or verified through a documented external process; (4) whether any application-suite or clean-control file was modified after its author had access to verifier output is unknown&mdash;Phase 3 (n = 40: 20 Python, 20 JavaScript; 24 vulnerable, 16 clean) was evaluated after verifier freeze with its dataset prepared in the same commit (<code>f475803</code>, <code>2026-12-07 14:58 +0500</code>), which does not establish strict post-freeze dataset independence, and Phase 4 (n = 120: 60 Python, 60 JavaScript; 72 vulnerable, 48 clean) was evaluated after verifier freeze (commit <code>675b74e</code>, <code>2026-12-07 23:13 +0500</code>, ~8h15m after <code>f475803</code>), though commit chronology does not prove that no evaluation files were edited after observing verifier output; (5) the 32 <code>Phase_1</code> files recorded as <code>unknown:32</code> have unestablished source, authorship, and selection history; (6) whether the verifier author equals the suite author is undetermined from available records (retained as an explicit threat to validity; independent authorship or independent dataset construction is not claimed); and (7) AI assistance in suite creation cannot be ruled out, given the declared use of Antigravity/Gemini for software development and research workflow support&mdash;the records do not establish whether AI tools assisted in creating, adapting, labeling, or curating the evaluation suites. All primary runs used local <code>HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive</code> (<code>Q4_K_M</code>, context 8192, max tokens 1024, thinking disabled) on Windows via <code>llama.cpp</code> (<code>b13019</code>, Vulkan, AMD Radeon RX 580 8GB) with 3 seeded trials (<code>[42, 43, 44]</code> in Phase 4). In addition, a separate <strong>exploratory</strong> second-model evaluation was conducted on Phase 4 (n = 120, seeds <code>[42, 43, 44]</code>) using <code>llama3.2:3b</code> (3B Q4) via Ollama (<code>127.0.0.1:11434</code>) under the same prompts and frozen <code>verifier_v2_5</code> (Section 5.1). All failed LLM calls (5 in Phase 3; 24 in Phase 4 primary Qwen runs; 62/720 in exploratory <code>llama3.2:3b</code>) remain in raw denominators. Phase 4 means follow the unrounded trial-mean convention (<code>B_conventional_collab</code> recall = 0.9491, pooled 205/216 = 0.9491). Throughout, we distinguish <strong>file-level observations</strong> (e.g., 180 Python or 180 JS file-trials; unique-file <code>clean_any_fp</code>) from <strong>category-level events</strong> (<code>TP</code>/<code>FP</code>/<code>FN</code>/<code>TN</code> sums where a single file-trial can incur both an <code>FN</code> and an extra-category <code>FP</code>).</p>
+<figure class="fig-wrap" id="fig2"><svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:330px;" viewBox="0 0 920 320" font-family="Arial, Helvetica, sans-serif">
+  <title>Phase-Wise Experimental Progression</title>
+  <rect x="0" y="0" width="920" height="320" fill="#ffffff"/>
+  <text x="460" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Figure 2: Phase-Wise Experimental Design and Dataset Progression (302 Total Cases)</text>
+  <rect x="65" y="206" width="72" height="44" rx="4" fill="#3b82f6"/>
+  <text x="101.0" y="200" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">n=32</text>
+  <text x="101.0" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Phase 1</text>
+  <text x="101.0" y="284" text-anchor="middle" font-size="9.5" fill="#4b5563">Baseline discovery</text>
+  <rect x="169" y="209" width="72" height="41" rx="4" fill="#3b82f6"/>
+  <text x="205.0" y="203" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">n=30</text>
+  <text x="205.0" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Phase 2</text>
+  <text x="205.0" y="284" text-anchor="middle" font-size="9.5" fill="#4b5563">v2.0-v2.1 dev</text>
+  <rect x="273" y="217" width="72" height="33" rx="4" fill="#3b82f6"/>
+  <text x="309.0" y="211" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">n=24</text>
+  <text x="309.0" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Phase 2.1</text>
+  <text x="309.0" y="284" text-anchor="middle" font-size="9.5" fill="#4b5563">v2.2 dev</text>
+  <rect x="377" y="217" width="72" height="33" rx="4" fill="#3b82f6"/>
+  <text x="413.0" y="211" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">n=24</text>
+  <text x="413.0" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Phase 2.3</text>
+  <text x="413.0" y="284" text-anchor="middle" font-size="9.5" fill="#4b5563">v2.2 reg. check</text>
+  <rect x="481" y="228" width="72" height="22" rx="4" fill="#3b82f6"/>
+  <text x="517.0" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">n=16</text>
+  <text x="517.0" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Phase 2.5</text>
+  <text x="517.0" y="284" text-anchor="middle" font-size="9.5" fill="#4b5563">v2.3 ablation</text>
+  <rect x="585" y="228" width="72" height="22" rx="4" fill="#3b82f6"/>
+  <text x="621.0" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">n=16</text>
+  <text x="621.0" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Phase 2.6-2.7</text>
+  <text x="621.0" y="284" text-anchor="middle" font-size="9.5" fill="#4b5563">v2.4 ablation</text>
+  <rect x="689" y="195" width="72" height="55" rx="4" fill="#059669"/>
+  <text x="725.0" y="189" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">n=40</text>
+  <text x="725.0" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Phase 2.8-3</text>
+  <text x="725.0" y="284" text-anchor="middle" font-size="9.5" fill="#4b5563">Frozen v2.5 (n=40)</text>
+  <rect x="793" y="85" width="72" height="165" rx="4" fill="#059669"/>
+  <text x="829.0" y="79" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">n=120</text>
+  <text x="829.0" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Phase 4</text>
+  <text x="829.0" y="284" text-anchor="middle" font-size="9.5" fill="#4b5563">Frozen v2.5 (n=120)</text>
+  <line x1="45" y1="250" x2="890" y2="250" stroke="#374151" stroke-width="1.5"/>
+</svg><figcaption><strong>Fig. 2.</strong> Multi-phase research progression and dataset sizes across 302 total cases.</figcaption></figure>
+<div class="table-wrap" id="tab1"><p class="caption"><strong>Table 1: Dataset composition across Phases 1–4.</strong></p><table><thead><tr><th>Phase Dataset</th><th>Total</th><th>Vulnerable</th><th>Clean</th><th>Source Repositories / Suites</th></tr></thead><tbody><tr><td>Phase_1</td><td>32</td><td>20</td><td>12</td><td>unknown:32 (unestablished source, authorship, and selection history)</td></tr><tr><td>Phase_2</td><td>30</td><td>20</td><td>10</td><td>PyCQA/bandit:10; semgrep/semgrep-rules:20</td></tr><tr><td>Phase_2_1</td><td>24</td><td>16</td><td>8</td><td>PyCQA/bandit:10; semgrep/semgrep-rules:14</td></tr><tr><td>Phase_2_3</td><td>24</td><td>16</td><td>8</td><td>PyCQA/bandit:7; semgrep/semgrep-rules:17</td></tr><tr><td>Phase_2_5</td><td>16</td><td>10</td><td>6</td><td>PyCQA/bandit:5; phase2_5_clean_controls:6; semgrep/semgrep-rules:5</td></tr><tr><td>Phase_2_6_2_7</td><td>16</td><td>10</td><td>6</td><td>PyCQA/bandit:5; phase2_6_clean_controls:6; phase2_6_independent_js:5</td></tr><tr><td>Phase_2_8_3</td><td>40</td><td>24</td><td>16</td><td>PyCQA/bandit:2; phase3_app_js:12; phase3_app_py:10; phase3_clean_js:8; phase3_clean_py:8</td></tr><tr><td>Phase_4</td><td>120</td><td>72</td><td>48</td><td>PyCQA/bandit:12; phase4_api_js:26; phase4_auth_py:10; phase4_cli_py:10; phase4_config_js:9; phase4_data_py:11; phase4_dom_js:8; phase4_web_py:17; phase4_worker_js:17</td></tr><tr><td>Total</td><td>302</td><td>188</td><td>114</td><td>28 pairwise checks: 0 exact/normalized overlaps</td></tr></tbody></table></div>
+
+<h2>5. Results, Subgroups, and Statistical Analysis</h2>
+<p>Recalculation from raw per-trial records yields zero discrepancies (Table 2, Figs. 3&ndash;4). Conventional collaboration increases clean-case FP volume in both Phase 3 (48 &rarr; 62 FPs across 3 trials) and Phase 4 (139 &rarr; 163 FPs), worsening trial-mean clean-case FPR (0.8958 &rarr; 0.9375 and 0.9167 &rarr; 0.9583) while lowering F1 (RQ1). However, binary <code>clean_any_fp</code> is already 1.0000 in both <code>A</code> and <code>B</code> (<code>p = 1.0</code>); as <strong>exploratory FP-volume evidence</strong> (not a headline finding), an exact two-sided Wilcoxon signed-rank test (exact permutation enumeration over nonzero clean-file pairs) yields <code>p = 0.0039</code> (<code>0.00390625</code>) in Phase 3 (n = 16 unique clean files, <code>n_nonzero = 9</code>, all <code>B &gt; A</code>, <code>W+ = 45.0, W- = 0</code>) and <code>p = 1.91e-6</code> (<code>1.9073e-6</code>) in Phase 4 (n = 48 unique clean files, <code>n_nonzero = 20</code>, all <code>B &gt; A</code>, <code>W+ = 210.0, W- = 0</code>). Frozen <code>verifier_v2_5</code> reduces clean-case FPR to 0.0000 (Phase 3, F1 0.9001) and 0.0417 (Phase 4, F1 0.9227) (RQ2), raising 3-trial consistency in Phase 4 to 119/120 files vs. 98/120 (A) and 87/120 (B) (RQ3; defined in <code>audit_phase4.py</code> as identical per-file <code>(tp, fp, fn, tn)</code> tuples across all 3 trials, with failed calls retained as empty findings, 0 missing observations, and <code>C</code> scoring confirmed alerts only vs. raw findings in <code>A</code>/<code>B</code>, so consistency measures run-to-run outcome stability rather than accuracy alone). Pooled Phase 4 per-language metrics under <code>C_qwen_v2_5</code> are JavaScript F1 = 0.9444 (102 TP, 6 FP, 6 FN, 66 TN category-level events across 180 file-trial observations; Clean FPR 0.0833) and Python F1 = 0.8990 (89 TP, 1 FP, 19 FN, 72 TN; Clean FPR 0.0000). Across the 180 Python file-trial observations (60 files &times; 3 trials), category-level scoring yields 181 events (89 + 1 + 19 + 72) because one vulnerable file (<code>p4_py_07_shelve_open</code>, Trial 3) incurred both FN = 1 (missed <code>insecure_deserialization</code>) and FP = 1 (spurious <code>path_traversal</code>).</p>
+<div class="table-wrap" id="tab2"><p class="caption"><strong>Table 2: Main experimental results (3 trials per configuration; unrounded trial means).</strong></p><table><thead><tr><th>Phase</th><th>Configuration</th><th>Precision</th><th>Recall</th><th>F1</th><th>Clean-Case FPR</th><th>FNR</th></tr></thead><tbody><tr><td>Phase 3 (n=40)</td><td>A_qwen_only</td><td>0.5503 ± 0.0239</td><td>0.9306 ± 0.0240</td><td>0.6911 ± 0.0126</td><td>0.8958 ± 0.0955</td><td>0.0694</td></tr><tr><td>Phase 3 (n=40)</td><td>B_conventional_collab</td><td>0.4831 ± 0.0259</td><td>0.9444 ± 0.0240</td><td>0.6390 ± 0.0243</td><td>0.9375 ± 0.0625</td><td>0.0556</td></tr><tr><td>Phase 3 (n=40)</td><td>C_evidence_v2_4</td><td>0.9235 ± 0.0250</td><td>0.8333 ± 0.0000</td><td>0.8760 ± 0.0111</td><td>0.0000 ± 0.0000</td><td>0.1667</td></tr><tr><td>Phase 3 (n=40)</td><td>D_evidence_v2_5</td><td>0.9268 ± 0.0240</td><td>0.8750 ± 0.0000</td><td>0.9001 ± 0.0112</td><td>0.0000 ± 0.0000</td><td>0.1250</td></tr><tr><td>Phase 4 (n=120)</td><td>A_qwen_only</td><td>0.5755 ± 0.0036</td><td>0.9352 ± 0.0080</td><td>0.7125 ± 0.0004</td><td>0.9167 ± 0.0000</td><td>0.0648</td></tr><tr><td>Phase 4 (n=120)</td><td>B_conventional_collab</td><td>0.5355 ± 0.0114</td><td>0.9491 ± 0.0080</td><td>0.6846 ± 0.0081</td><td>0.9583 ± 0.0208</td><td>0.0509</td></tr><tr><td>Phase 4 (n=120)</td><td>C_qwen_v2_5</td><td>0.9646 ± 0.0087</td><td>0.8843 ± 0.0080</td><td>0.9227 ± 0.0084</td><td>0.0417 ± 0.0000</td><td>0.1157</td></tr></tbody></table><p class="table-note"><em>Note:</em> Values report unrounded 3-trial means (&plusmn; std across the 3 seeded trials, capturing seed-sampling variance only and collapsing to <code>0.0000</code> when all 3 trials agree; unique-file Wilson 95% CIs are reported in Table 3). Under pooled 3-trial category-level aggregation (<code>&Sigma;TP / (&Sigma;TP + &Sigma;FP)</code>), Phase 4 Precision is 0.5755 (202/351) for <code>A_qwen_only</code>, 0.5352 (205/383) for <code>B_conventional_collab</code>, and 0.9646 (191/198) for <code>C_qwen_v2_5</code>.</p></div>
+<figure class="fig-wrap" id="fig3"><svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:330px;" viewBox="0 0 900 400" font-family="Arial, Helvetica, sans-serif">
+  <title>Figure 3: Phase 3 (n=40) vs. Phase 4 (n=120) Performance Comparison</title>
+  <rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Figure 3: Phase 3 (n=40) vs. Phase 4 (n=120) Performance Comparison</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="329" text-anchor="end" font-size="11" fill="#4b5563">0.0</text>
+  <line x1="70" y1="275" x2="870" y2="275" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="279" text-anchor="end" font-size="11" fill="#4b5563">0.2</text>
+  <line x1="70" y1="225" x2="870" y2="225" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="229" text-anchor="end" font-size="11" fill="#4b5563">0.4</text>
+  <line x1="70" y1="175" x2="870" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="179" text-anchor="end" font-size="11" fill="#4b5563">0.6</text>
+  <line x1="70" y1="125" x2="870" y2="125" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="129" text-anchor="end" font-size="11" fill="#4b5563">0.8</text>
+  <line x1="70" y1="75" x2="870" y2="75" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="79" text-anchor="end" font-size="11" fill="#4b5563">1.0</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#374151" stroke-width="1.5"/>
+  <text x="20" y="200.0" text-anchor="middle" font-size="11" fill="#374151" transform="rotate(-90 20 200.0)">Score (0.0 - 1.0)</text>
+  <rect x="88.7" y="188" width="22.0" height="137" fill="#2563eb" rx="2"/>
+  <text x="99.7" y="184" text-anchor="middle" font-size="9" fill="#111827">0.55</text>
+  <rect x="112.7" y="93" width="22.0" height="232" fill="#059669" rx="2"/>
+  <text x="123.7" y="89" text-anchor="middle" font-size="9" fill="#111827">0.93</text>
+  <rect x="136.7" y="153" width="22.0" height="172" fill="#7c3aed" rx="2"/>
+  <text x="147.7" y="149" text-anchor="middle" font-size="9" fill="#111827">0.69</text>
+  <rect x="160.7" y="102" width="22.0" height="223" fill="#dc2626" rx="2"/>
+  <text x="171.7" y="98" text-anchor="middle" font-size="9" fill="#111827">0.90</text>
+  <text x="136.7" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P3: Qwen Only</text>
+  <rect x="222.0" y="205" width="22.0" height="120" fill="#2563eb" rx="2"/>
+  <text x="233.0" y="201" text-anchor="middle" font-size="9" fill="#111827">0.48</text>
+  <rect x="246.0" y="89" width="22.0" height="236" fill="#059669" rx="2"/>
+  <text x="257.0" y="85" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <rect x="270.0" y="166" width="22.0" height="159" fill="#7c3aed" rx="2"/>
+  <text x="281.0" y="162" text-anchor="middle" font-size="9" fill="#111827">0.64</text>
+  <rect x="294.0" y="91" width="22.0" height="234" fill="#dc2626" rx="2"/>
+  <text x="305.0" y="87" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <text x="270.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P3: Conv Collab</text>
+  <rect x="355.3" y="94" width="22.0" height="231" fill="#2563eb" rx="2"/>
+  <text x="366.3" y="90" text-anchor="middle" font-size="9" fill="#111827">0.93</text>
+  <rect x="379.3" y="107" width="22.0" height="218" fill="#059669" rx="2"/>
+  <text x="390.3" y="103" text-anchor="middle" font-size="9" fill="#111827">0.88</text>
+  <rect x="403.3" y="100" width="22.0" height="225" fill="#7c3aed" rx="2"/>
+  <text x="414.3" y="96" text-anchor="middle" font-size="9" fill="#111827">0.90</text>
+  <rect x="427.3" y="325" width="22.0" height="0" fill="#dc2626" rx="2"/>
+  <text x="438.3" y="321" text-anchor="middle" font-size="9" fill="#111827">0.00</text>
+  <text x="403.3" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P3: v2.5</text>
+  <rect x="488.7" y="182" width="22.0" height="143" fill="#2563eb" rx="2"/>
+  <text x="499.7" y="178" text-anchor="middle" font-size="9" fill="#111827">0.58</text>
+  <rect x="512.7" y="92" width="22.0" height="233" fill="#059669" rx="2"/>
+  <text x="523.7" y="88" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <rect x="536.7" y="147" width="22.0" height="178" fill="#7c3aed" rx="2"/>
+  <text x="547.7" y="143" text-anchor="middle" font-size="9" fill="#111827">0.71</text>
+  <rect x="560.7" y="96" width="22.0" height="229" fill="#dc2626" rx="2"/>
+  <text x="571.7" y="92" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <text x="536.7" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P4: Qwen Only</text>
+  <rect x="622.0" y="192" width="22.0" height="133" fill="#2563eb" rx="2"/>
+  <text x="633.0" y="188" text-anchor="middle" font-size="9" fill="#111827">0.54</text>
+  <rect x="646.0" y="88" width="22.0" height="237" fill="#059669" rx="2"/>
+  <text x="657.0" y="84" text-anchor="middle" font-size="9" fill="#111827">0.95</text>
+  <rect x="670.0" y="154" width="22.0" height="171" fill="#7c3aed" rx="2"/>
+  <text x="681.0" y="150" text-anchor="middle" font-size="9" fill="#111827">0.68</text>
+  <rect x="694.0" y="86" width="22.0" height="239" fill="#dc2626" rx="2"/>
+  <text x="705.0" y="82" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <text x="670.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P4: Conv Collab</text>
+  <rect x="755.3" y="84" width="22.0" height="241" fill="#2563eb" rx="2"/>
+  <text x="766.3" y="80" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="779.3" y="104" width="22.0" height="221" fill="#059669" rx="2"/>
+  <text x="790.3" y="100" text-anchor="middle" font-size="9" fill="#111827">0.88</text>
+  <rect x="803.3" y="95" width="22.0" height="230" fill="#7c3aed" rx="2"/>
+  <text x="814.3" y="91" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <rect x="827.3" y="315" width="22.0" height="10" fill="#dc2626" rx="2"/>
+  <text x="838.3" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="803.3" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">P4: v2.5</text>
+  <rect x="70" y="362" width="12" height="12" fill="#2563eb" rx="2"/>
+  <text x="86" y="372" font-size="11" fill="#111827">Precision</text>
+  <rect x="230" y="362" width="12" height="12" fill="#059669" rx="2"/>
+  <text x="246" y="372" font-size="11" fill="#111827">Recall</text>
+  <rect x="390" y="362" width="12" height="12" fill="#7c3aed" rx="2"/>
+  <text x="406" y="372" font-size="11" fill="#111827">F1 Score</text>
+  <rect x="550" y="362" width="12" height="12" fill="#dc2626" rx="2"/>
+  <text x="566" y="372" font-size="11" fill="#111827">Clean-Case FPR</text>
+</svg><figcaption><strong>Fig. 3.</strong> Phase 3 (n=40) vs. Phase 4 (n=120) Precision, Recall, F1, and Clean-Case FPR.</figcaption></figure>
+<figure class="fig-wrap" id="fig4"><svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:330px;" viewBox="0 0 760 450" font-family="Arial, Helvetica, sans-serif">
+  <title>Precision-Recall Trade-off</title>
+  <rect x="0" y="0" width="760" height="450" fill="#ffffff"/>
+  <text x="380" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Figure 4: Precision vs. Recall Trade-Off (Color Encodes Clean-Case FPR)</text>
+  <line x1="80.0" y1="70" x2="80.0" y2="385" stroke="#e5e7eb"/>
+  <line x1="80" y1="385.0" x2="715" y2="385.0" stroke="#e5e7eb"/>
+  <text x="80.0" y="403" text-anchor="middle" font-size="11" fill="#4b5563">0.4</text>
+  <text x="72" y="389.0" text-anchor="end" font-size="11" fill="#4b5563">0.4</text>
+  <line x1="179.2" y1="70" x2="179.2" y2="385" stroke="#e5e7eb"/>
+  <line x1="80" y1="336.5" x2="715" y2="336.5" stroke="#e5e7eb"/>
+  <text x="179.2" y="403" text-anchor="middle" font-size="11" fill="#4b5563">0.5</text>
+  <text x="72" y="340.5" text-anchor="end" font-size="11" fill="#4b5563">0.5</text>
+  <line x1="278.4" y1="70" x2="278.4" y2="385" stroke="#e5e7eb"/>
+  <line x1="80" y1="288.1" x2="715" y2="288.1" stroke="#e5e7eb"/>
+  <text x="278.4" y="403" text-anchor="middle" font-size="11" fill="#4b5563">0.6</text>
+  <text x="72" y="292.1" text-anchor="end" font-size="11" fill="#4b5563">0.6</text>
+  <line x1="377.7" y1="70" x2="377.7" y2="385" stroke="#e5e7eb"/>
+  <line x1="80" y1="239.6" x2="715" y2="239.6" stroke="#e5e7eb"/>
+  <text x="377.7" y="403" text-anchor="middle" font-size="11" fill="#4b5563">0.7</text>
+  <text x="72" y="243.6" text-anchor="end" font-size="11" fill="#4b5563">0.7</text>
+  <line x1="476.9" y1="70" x2="476.9" y2="385" stroke="#e5e7eb"/>
+  <line x1="80" y1="191.2" x2="715" y2="191.2" stroke="#e5e7eb"/>
+  <text x="476.9" y="403" text-anchor="middle" font-size="11" fill="#4b5563">0.8</text>
+  <text x="72" y="195.2" text-anchor="end" font-size="11" fill="#4b5563">0.8</text>
+  <line x1="576.1" y1="70" x2="576.1" y2="385" stroke="#e5e7eb"/>
+  <line x1="80" y1="142.7" x2="715" y2="142.7" stroke="#e5e7eb"/>
+  <text x="576.1" y="403" text-anchor="middle" font-size="11" fill="#4b5563">0.9</text>
+  <text x="72" y="146.7" text-anchor="end" font-size="11" fill="#4b5563">0.9</text>
+  <line x1="675.3" y1="70" x2="675.3" y2="385" stroke="#e5e7eb"/>
+  <line x1="80" y1="94.2" x2="715" y2="94.2" stroke="#e5e7eb"/>
+  <text x="675.3" y="403" text-anchor="middle" font-size="11" fill="#4b5563">1.0</text>
+  <text x="72" y="98.2" text-anchor="end" font-size="11" fill="#4b5563">1.0</text>
+  <rect x="80" y="70" width="635" height="315" fill="none" stroke="#374151" stroke-width="1.5"/>
+  <text x="397.5" y="427" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">Recall (Unrounded Trial Mean)</text>
+  <text x="24" y="227.5" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827" transform="rotate(-90 24 227.5)">Precision</text>
+  <circle cx="509.9" cy="131.3" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="497.9" y="121.3" text-anchor="end" font-size="10.5" font-weight="bold" fill="#111827">P3 C v2.4 (FPR=0.00)</text>
+  <circle cx="551.3" cy="129.7" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="539.3" y="145.7" text-anchor="end" font-size="10.5" font-weight="bold" fill="#111827">P3 D v2.5 (FPR=0.00)</text>
+  <circle cx="560.5" cy="111.4" r="6.5" fill="#047857" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="548.5" y="99.4" text-anchor="end" font-size="10.5" font-weight="bold" fill="#111827">P4 C v2.5 (FPR=0.04)</text>
+  <circle cx="611.0" cy="300.0" r="6.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="599.0" y="284.0" text-anchor="end" font-size="10.5" font-weight="bold" fill="#111827">P4 A (FPR=0.92)</text>
+  <line x1="606.5" y1="312.2" x2="559.7" y2="309.2" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="606.5" cy="312.2" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="551.5" y="312.2" text-anchor="end" font-size="10.5" font-weight="bold" fill="#111827">P3 A (FPR=0.90)</text>
+  <line x1="624.8" y1="319.3" x2="578.1" y2="332.3" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="624.8" cy="319.3" r="6.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="569.8" y="335.3" text-anchor="end" font-size="10.5" font-weight="bold" fill="#111827">P4 B (FPR=0.96)</text>
+  <circle cx="620.1" cy="344.7" r="6.5" fill="#991b1b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="608.1" y="366.7" text-anchor="end" font-size="10.5" font-weight="bold" fill="#111827">P3 B (FPR=0.94)</text>
+</svg><figcaption><strong>Fig. 4.</strong> Precision vs. Recall trade-off across Phase 3 and Phase 4 configurations.</figcaption></figure>
+
+<p>Treating unique files (n = 40 and n = 120) as independent units rather than repeated file-trial observations, bounded Wilson 95% CIs and two-sided exact binomial paired sign tests (Table 3) confirm statistically significant clean-file <code>any-FP</code> reduction in all verifier comparisons against ungated LLM outputs: <code>b = 16, c = 0, p = 3.05e-5</code> vs. both <code>A</code> and <code>B</code> in Phase 3 (n = 16 unique clean files), and <code>b = 46, c = 0, p = 2.84e-14</code> (<code>p &lt; 1e-10</code>) vs. both <code>A</code> and <code>B</code> in Phase 4 (n = 48 unique clean files). Because <code>A</code> and <code>B</code> both have 100% <code>clean_any_fp</code> while standalone <code>v2.5</code> AST reaches a comparable rate without an LLM (<code>0/16</code> in Phase 3; <code>1/48</code> in Phase 4), these tests show the benefit of deterministic gating over ungated LLM output, not over a deterministic filter alone. For Phase 4 recall cost (<code>A</code> vs. <code>C</code>, n = 72 unique vulnerable files), the trial-level recall reduction of <code>-0.0509</code> (<code>0.9352</code> to <code>0.8843</code>) has a unique-file paired-difference 95% t-CI of <code>[-0.1107, +0.0088]</code> (<code>df = 71</code>) and an exact two-sided Wilcoxon signed-rank <code>p = 0.0781</code> (<code>n_nonzero = 8, W = 6.0</code>; non-significant, no significance claim). Under binary <code>at-least-one-trial</code> coverage (<code>sum(tp) &gt; 0</code>), <code>A</code> covers <code>69/72</code> (<code>0.9583</code>) vs. <code>C</code> <code>64/72</code> (<code>0.8889</code>), yielding <code>b = 5, c = 0, p = 0.0625</code> (borderline).</p>
+<div class="table-wrap" id="tab3"><p class="caption"><strong>Table 3: Unique-file Wilson 95% confidence intervals and exact two-sided binomial paired sign tests (testing clean any-FP on n = 16 / n = 48 clean files and at-least-one-trial coverage on n = 24 / n = 72 vulnerable files).</strong></p><table><thead><tr><th>Phase</th><th>Configuration</th><th>At-Least-One-Trial Coverage (Wilson 95% CI)</th><th>Clean Any-FP Rate (Wilson 95% CI)</th><th>Exact Paired Binomial Sign Test vs. Verifier (Unique Files)</th></tr></thead><tbody><tr><td>Phase 3 (n=40)</td><td>A_qwen_only</td><td>0.9583 [0.7976, 0.9926]</td><td>1.0000 [0.8064, 1.0000]</td><td>Clean Any-FP vs. D: b=16, c=0, p=3.05e-5; Cov: b=2, c=0, p=0.5000</td></tr><tr><td>Phase 3 (n=40)</td><td>B_conventional_collab</td><td>0.9583 [0.7976, 0.9926]</td><td>1.0000 [0.8064, 1.0000]</td><td>Clean Any-FP vs. D: b=16, c=0, p=3.05e-5; Cov: b=2, c=0, p=0.5000</td></tr><tr><td>Phase 3 (n=40)</td><td>D_evidence_v2_5</td><td>0.8750 [0.6900, 0.9566]</td><td>0.0000 [0.0000, 0.1936]</td><td>Target</td></tr><tr><td>Phase 4 (n=120)</td><td>A_qwen_only</td><td>0.9583 [0.8845, 0.9857]</td><td>1.0000 [0.9259, 1.0000]</td><td>Clean Any-FP vs. C: b=46, c=0, p=2.84e-14; Cov: b=5, c=0, p=0.0625</td></tr><tr><td>Phase 4 (n=120)</td><td>B_conventional_collab</td><td>0.9583 [0.8845, 0.9857]</td><td>1.0000 [0.9259, 1.0000]</td><td>Clean Any-FP vs. C: b=46, c=0, p=2.84e-14; Cov: b=5, c=0, p=0.0625</td></tr><tr><td>Phase 4 (n=120)</td><td>C_qwen_v2_5</td><td>0.8889 [0.7958, 0.9426]</td><td>0.0417 [0.0115, 0.1398]</td><td>Target</td></tr></tbody></table></div>
+
+<p>Subgroup analysis on Phase 4 (Table 4, Fig. 5) distinguishes the combined application suites (<code>application_suite_only</code>, n = 108; Precision, Recall, and F1 = 0.9667) from its language strata: <code>python_application_suite</code> (n = 48) achieves 1.0000 Precision, Recall, and F1 with 0.0000 Clean FPR, whereas <code>javascript_application_suite</code> (n = 60) achieves 0.9444 Precision, Recall, and F1 with 0.0833 Clean FPR. By contrast, <code>bandit_derived_only</code> (n = 12) drops to 0.4722 recall (F1 0.6296) and drives 19 of 25 pooled FNs (RQ5).</p>
+<div class="table-wrap" id="tab4"><p class="caption"><strong>Table 4: Phase 4 subgroup performance for C_qwen_v2_5 (pooled across 3 trials).</strong></p><table><thead><tr><th>Subgroup</th><th>Cases</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>Precision</th><th>Recall</th><th>F1</th><th>Clean FPR</th></tr></thead><tbody><tr><td>application_suite_only</td><td>108</td><td>174</td><td>6</td><td>6</td><td>138</td><td>0.9667</td><td>0.9667</td><td>0.9667</td><td>0.0417</td></tr><tr><td>bandit_derived_only</td><td>12</td><td>17</td><td>1</td><td>19</td><td>0</td><td>0.9444</td><td>0.4722</td><td>0.6296</td><td>N/A</td></tr><tr><td>python_application_suite</td><td>48</td><td>72</td><td>0</td><td>0</td><td>72</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>0.0000</td></tr><tr><td>javascript_application_suite</td><td>60</td><td>102</td><td>6</td><td>6</td><td>66</td><td>0.9444</td><td>0.9444</td><td>0.9444</td><td>0.0833</td></tr><tr><td>clean_controls_only</td><td>48</td><td>0</td><td>6</td><td>0</td><td>138</td><td>n/a</td><td>n/a</td><td>n/a</td><td>0.0417</td></tr></tbody></table><p class="table-note"><em>Note:</em> <code>Cases</code> denotes unique source files per subgroup, whereas <code>TP</code>, <code>FP</code>, <code>FN</code>, and <code>TN</code> sum outcomes pooled across three independent trials (e.g., 108 unique application-suite files &times; 3 trials = 324 pooled observations: 174 + 6 + 6 + 138 = 324), which is why pooled counts exceed unique case counts.</p></div>
+<figure class="fig-wrap" id="fig5"><svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:330px;" viewBox="0 0 900 400" font-family="Arial, Helvetica, sans-serif">
+  <title>Figure 5: Phase 4 Subgroup Performance (C_qwen_v2_5, Pooled Across 3 Trials)</title>
+  <rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Figure 5: Phase 4 Subgroup Performance (C_qwen_v2_5, Pooled Across 3 Trials)</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="329" text-anchor="end" font-size="11" fill="#4b5563">0.0</text>
+  <line x1="70" y1="275" x2="870" y2="275" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="279" text-anchor="end" font-size="11" fill="#4b5563">0.2</text>
+  <line x1="70" y1="225" x2="870" y2="225" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="229" text-anchor="end" font-size="11" fill="#4b5563">0.4</text>
+  <line x1="70" y1="175" x2="870" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="179" text-anchor="end" font-size="11" fill="#4b5563">0.6</text>
+  <line x1="70" y1="125" x2="870" y2="125" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="129" text-anchor="end" font-size="11" fill="#4b5563">0.8</text>
+  <line x1="70" y1="75" x2="870" y2="75" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="79" text-anchor="end" font-size="11" fill="#4b5563">1.0</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#374151" stroke-width="1.5"/>
+  <text x="20" y="200.0" text-anchor="middle" font-size="11" fill="#374151" transform="rotate(-90 20 200.0)">Score (0.0 - 1.0)</text>
+  <rect x="106.0" y="84" width="30.0" height="241" fill="#2563eb" rx="2"/>
+  <text x="121.0" y="80" text-anchor="middle" font-size="9" fill="#111827">0.97</text>
+  <rect x="138.0" y="84" width="30.0" height="241" fill="#059669" rx="2"/>
+  <text x="153.0" y="80" text-anchor="middle" font-size="9" fill="#111827">0.97</text>
+  <rect x="170.0" y="84" width="30.0" height="241" fill="#7c3aed" rx="2"/>
+  <text x="185.0" y="80" text-anchor="middle" font-size="9" fill="#111827">0.97</text>
+  <rect x="202.0" y="315" width="30.0" height="10" fill="#dc2626" rx="2"/>
+  <text x="217.0" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="170.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">App Suite (n=108)</text>
+  <rect x="306.0" y="89" width="30.0" height="236" fill="#2563eb" rx="2"/>
+  <text x="321.0" y="85" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <rect x="338.0" y="207" width="30.0" height="118" fill="#059669" rx="2"/>
+  <text x="353.0" y="203" text-anchor="middle" font-size="9" fill="#111827">0.47</text>
+  <rect x="370.0" y="168" width="30.0" height="157" fill="#7c3aed" rx="2"/>
+  <text x="385.0" y="164" text-anchor="middle" font-size="9" fill="#111827">0.63</text>
+  <rect x="402.0" y="325" width="30.0" height="0" fill="#dc2626" rx="2"/>
+  <text x="417.0" y="321" text-anchor="middle" font-size="9" fill="#111827">0.00</text>
+  <text x="370.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Bandit-Derived (n=12)</text>
+  <rect x="506.0" y="75" width="30.0" height="250" fill="#2563eb" rx="2"/>
+  <text x="521.0" y="71" text-anchor="middle" font-size="9" fill="#111827">1.00</text>
+  <rect x="538.0" y="75" width="30.0" height="250" fill="#059669" rx="2"/>
+  <text x="553.0" y="71" text-anchor="middle" font-size="9" fill="#111827">1.00</text>
+  <rect x="570.0" y="75" width="30.0" height="250" fill="#7c3aed" rx="2"/>
+  <text x="585.0" y="71" text-anchor="middle" font-size="9" fill="#111827">1.00</text>
+  <rect x="602.0" y="325" width="30.0" height="0" fill="#dc2626" rx="2"/>
+  <text x="617.0" y="321" text-anchor="middle" font-size="9" fill="#111827">0.00</text>
+  <text x="570.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Python App (n=48)</text>
+  <rect x="706.0" y="89" width="30.0" height="236" fill="#2563eb" rx="2"/>
+  <text x="721.0" y="85" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <rect x="738.0" y="89" width="30.0" height="236" fill="#059669" rx="2"/>
+  <text x="753.0" y="85" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <rect x="770.0" y="89" width="30.0" height="236" fill="#7c3aed" rx="2"/>
+  <text x="785.0" y="85" text-anchor="middle" font-size="9" fill="#111827">0.94</text>
+  <rect x="802.0" y="305" width="30.0" height="20" fill="#dc2626" rx="2"/>
+  <text x="817.0" y="301" text-anchor="middle" font-size="9" fill="#111827">0.08</text>
+  <text x="770.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">JS App (n=60)</text>
+  <rect x="70" y="362" width="12" height="12" fill="#2563eb" rx="2"/>
+  <text x="86" y="372" font-size="11" fill="#111827">Precision</text>
+  <rect x="230" y="362" width="12" height="12" fill="#059669" rx="2"/>
+  <text x="246" y="372" font-size="11" fill="#111827">Recall</text>
+  <rect x="390" y="362" width="12" height="12" fill="#7c3aed" rx="2"/>
+  <text x="406" y="372" font-size="11" fill="#111827">F1 Score</text>
+  <rect x="550" y="362" width="12" height="12" fill="#dc2626" rx="2"/>
+  <text x="566" y="372" font-size="11" fill="#111827">Clean-Case FPR</text>
+</svg><figcaption><strong>Fig. 5.</strong> Phase 4 application-suite vs. Bandit-derived and per-language subgroup results.</figcaption></figure>
+
+<h3>5.1 Deterministic Baselines, Majority-Vote Mitigation, and Exploratory Second Model</h3>
+<p>To contextualize <code>verifier_v2_5</code>, Table 8 compares standalone deterministic analyzers (<code>Bandit</code>, <code>Semgrep 1.189.0 --config p/default</code>, and standalone <code>v2.5</code> AST without LLM proposals) and <code>&ge;2/3</code> majority-vote mitigation across <code>A</code> and <code>B</code>, explicitly labeling whether each row is scored at the <strong>category</strong> or <strong>file</strong> level. Standalone <code>Bandit</code> covers Python only (<code>F1 = 0.4742</code> <code>[category]</code> / <code>0.5200</code> <code>[file]</code> on all 120 Phase 4 files; <code>F1 = 0.7541</code> <code>[category]</code> on the 60 Python files), while <code>Semgrep p/default</code> reaches <code>F1 = 0.7692</code> <code>[file]</code> in Phase 3 and <code>0.6842</code> <code>[file]</code> in Phase 4 (<code>clean_any_fp = 3/48 = 0.0625</code>). Majority voting (<code>&ge;2/3</code> trials) leaves <code>clean_any_fp</code> high (<code>0.8958</code> for <code>A</code>, <code>0.9792</code> for <code>B</code> in Phase 4). Excluding the 12 <code>PyCQA/bandit</code>-derived files (where Bandit&rsquo;s own test cases are circular for the Bandit baseline) leaves n = 108 application-suite files: standalone <code>Bandit</code> drops to <code>F1 = 0.4304</code> (<code>[category]</code>/<code>[file]</code>) and <code>Semgrep p/default</code> reaches <code>F1 = 0.7010</code> <code>[file]</code>; Table 8 also lists standalone <code>v2.5</code> AST (a single deterministic run over 108 files: <code>F1 = 0.9573</code> <code>[category]</code>) and <code>C_qwen_v2_5</code> (pooled over 3 trials, 324 observations: <code>F1 = 0.9667</code> <code>[category]</code>), whose F1 values do not share a common aggregation basis and are not directly compared. On the 108 application-suite files, paired binary outcomes showed no statistically significant difference detected between <code>C_qwen_v2_5</code> and standalone <code>v2.5</code> AST (coverage 58/60 vs 56/60, b=2, c=0, p=0.5000; clean any-FP 2/48 vs 1/48, b=1, c=0, p=1.0000). With so few discordant pairs, these tests have little power and do not establish equivalence. Moreover, these app-suite-only results carry an explicit <strong>provenance caveat</strong>: suite authorship, label validation, and whether any files were edited after observing verifier output are undocumented in available records, and independent authorship or construction is not claimed.</p>
+<div class="table-wrap" id="tab8"><p class="caption"><strong>Table 8: Deterministic analyzer baselines and majority-vote mitigation (with explicit scoring level).</strong></p><table><thead><tr><th>Dataset / Scope</th><th>Method</th><th>Scoring Level</th><th>Precision</th><th>Recall</th><th>F1</th><th>Clean Any-FP</th></tr></thead><tbody><tr><td>Phase 3 (n=40)</td><td>Bandit standalone (all)</td><td>[category]</td><td>0.7500</td><td>0.2500</td><td>0.3750</td><td>0/16 (0.0000)</td></tr><tr><td>Phase 3 (Py, n=20)</td><td>Bandit standalone (Python)</td><td>[category]</td><td>0.7500</td><td>0.5000</td><td>0.6000</td><td>0/8 (0.0000)</td></tr><tr><td>Phase 3 (n=40)</td><td>Semgrep p/default</td><td>[file]</td><td>1.0000</td><td>0.6250</td><td>0.7692</td><td>0/16 (0.0000)</td></tr><tr><td>Phase 3 (n=40)</td><td>v2.5 AST standalone (no LLM)</td><td>[category]</td><td>0.9545</td><td>0.8750</td><td>0.9130</td><td>0/16 (0.0000)</td></tr><tr><td>Phase 3 (n=40)</td><td>A_qwen_only (&ge;2/3 majority)</td><td>[category]</td><td>0.5789</td><td>0.9167</td><td>0.7097</td><td>13/16 (0.8125)</td></tr><tr><td>Phase 3 (n=40)</td><td>B_conventional_collab (&ge;2/3 maj.)</td><td>[category]</td><td>0.5111</td><td>0.9583</td><td>0.6667</td><td>15/16 (0.9375)</td></tr><tr><td>Phase 4 All (n=120)</td><td>Bandit standalone (all)</td><td>[category]</td><td>0.9200</td><td>0.3194</td><td>0.4742</td><td>2/48 (0.0417)</td></tr><tr><td>Phase 4 All (n=120)</td><td>Bandit standalone (all)</td><td>[file]</td><td>0.9286</td><td>0.3611</td><td>0.5200</td><td>2/48 (0.0417)</td></tr><tr><td>Phase 4 All (Py, n=60)</td><td>Bandit standalone (Python)</td><td>[category]</td><td>0.9200</td><td>0.6389</td><td>0.7541</td><td>2/24 (0.0833)</td></tr><tr><td>Phase 4 All (n=120)</td><td>Semgrep p/default</td><td>[file]</td><td>0.9286</td><td>0.5417</td><td>0.6842</td><td>3/48 (0.0625)</td></tr><tr><td>Phase 4 All (n=120)</td><td>v2.5 AST standalone (no LLM)</td><td>[category]</td><td>0.9667</td><td>0.8056</td><td>0.8788</td><td>1/48 (0.0208)</td></tr><tr><td>Phase 4 All (n=120)</td><td>A_qwen_only (&ge;2/3 majority)</td><td>[category]</td><td>0.6018</td><td>0.9444</td><td>0.7351</td><td>43/48 (0.8958)</td></tr><tr><td>Phase 4 All (n=120)</td><td>B_conventional_collab (&ge;2/3 maj.)</td><td>[category]</td><td>0.5702</td><td>0.9583</td><td>0.7150</td><td>47/48 (0.9792)</td></tr><tr><td>Phase 4 App-Suite (n=108)*</td><td>Bandit standalone (app-suite)</td><td>[category]</td><td>0.8947</td><td>0.2833</td><td>0.4304</td><td>2/48 (0.0417)</td></tr><tr><td>Phase 4 App-Suite (n=108)*</td><td>Bandit standalone (app-suite)</td><td>[file]</td><td>0.8947</td><td>0.2833</td><td>0.4304</td><td>2/48 (0.0417)</td></tr><tr><td>Phase 4 App-Suite (Py, n=48)*</td><td>Bandit standalone (Python app)</td><td>[category]</td><td>0.8947</td><td>0.7083</td><td>0.7907</td><td>2/24 (0.0833)</td></tr><tr><td>Phase 4 App-Suite (n=108)*</td><td>Semgrep p/default (app-suite)</td><td>[file]</td><td>0.9189</td><td>0.5667</td><td>0.7010</td><td>3/48 (0.0625)</td></tr><tr><td>Phase 4 App-Suite (n=108)*</td><td>v2.5 AST standalone (app-suite)</td><td>[category]</td><td>0.9825</td><td>0.9333</td><td>0.9573</td><td>1/48 (0.0208)</td></tr><tr><td>Phase 4 App-Suite (n=108)*</td><td>C_qwen_v2_5 pipeline (app-suite)</td><td>[category]</td><td>0.9667</td><td>0.9667</td><td>0.9667</td><td>2/48 (0.0417)</td></tr></tbody></table><p class="table-note"><em>Note:</em> The <code>C_qwen_v2_5</code> F1 value is pooled over three trials, whereas standalone <code>v2.5</code> AST is a single deterministic run; therefore, their F1 values are not directly comparable. <em>*Provenance caveat:</em> <code>Phase 4 App-Suite (n=108)</code> excludes the 12 <code>PyCQA/bandit</code> files; suite authorship, label validation, and pre/post-verifier edit history are undocumented in available records, and independent construction is not claimed. On these 108 files, Bandit <code>[category]</code> and <code>[file]</code> scores are identical (<code>TP=17, FP=2, FN=43, TN=46</code>) by direct computation because every Bandit hit on a vulnerable app-suite file mapped to the ground-truth category, whereas all 3 <code>[file]</code>-vs-<code>[category]</code> differences (<code>B614</code>, <code>B312</code>, <code>B323</code>) occurred in the 12 <code>PyCQA/bandit</code> files.</p></div>
+<p>As a separately reported <strong>exploratory</strong> cross-model check (Table 9), we evaluated <code>llama3.2:3b</code> (3B Q4 via Ollama, distinct from the primary 4B <code>Qwen3.5-4B</code> <code>Q4_K_M</code> <code>llama.cpp</code> Vulkan runs) on Phase 4 (n = 120, seeds <code>[42, 43, 44]</code>, identical prompts and frozen <code>verifier_v2_5</code>). Four methodological disclosures apply: (1) <code>A</code> evaluates Pass 1 only (<code>29/360</code> failed Pass-1 calls retained as empty; <code>331/360</code> successful), whereas <code>B</code> and <code>C</code> evaluate Pass 1 + Pass 2 (<code>62/720</code> failed calls retained: 29 Pass 1 + 33 Pass 2, 0 refusals); because 7 file-trials failed in both Pass 1 and Pass 2, <code>29 + 33 - 7 = 55/360</code> distinct file-trials in <code>B</code> and <code>55/360</code> distinct file-trials in <code>C</code> had at least one failed pass (<code>305/360</code> file-trials had zero failures in either pass); (2) because <code>llama3.2:3b</code> frequently emitted integer CWEs (e.g., <code>89</code>), <code>int -&gt; &quot;CWE-{int}&quot;</code> coercion was applied identically once at parse time prior to <code>A</code>, <code>B</code>, and <code>C</code>; (3) <code>A</code> evaluates <strong>Pass 1 only</strong> (<code>TP = 154</code>), whereas <code>B</code> (<code>TP = 172</code>) and <code>C</code> (<code>TP = 157</code>) evaluate <strong>Pass 1 + Pass 2</strong>&mdash;gating Pass 1 alone with <code>verifier_v2_5</code> yields <code>TP = 138 &le; 154</code> (<code>FP = 4, FN = 78, TN = 140</code>), and <code>C</code> gained 18 Pass-2-verified TPs while losing 15 Pass-1 TPs (net +3, <code>154 + 18 - 15 = 157</code>); and (4) successful-call-only metrics are reported alongside all-call metrics. Consistent with <code>Qwen3.5-4B</code>, <code>B</code> increases clean FP volume (<code>132 -&gt; 188</code>) and <code>C</code> reduces <code>clean_any_fp</code> from <code>48/48</code> (<code>1.0000</code>) to <code>2/48</code> (<code>0.0417</code>, <code>p = 2.84e-14</code>), raising all-call F1 from <code>0.5569</code> (<code>A</code>) / <code>0.5200</code> (<code>B</code>) to <code>0.8284</code> (<code>C</code>)&mdash;though <code>llama3.2:3b</code> <code>C</code> (<code>0.8284</code>) remains below standalone <code>v2.5</code> AST (<code>0.8788</code>).</p>
+<div class="table-wrap" id="tab9"><p class="caption"><strong>Table 9: Exploratory second-model evaluation (llama3.2:3b 3B Q4 via Ollama on Phase 4, n=120 &times; 3 trials).</strong></p><table><thead><tr><th>Configuration</th><th>Scope / Denominator</th><th>Precision</th><th>Recall</th><th>F1</th><th>Clean Any-FP / Totals</th></tr></thead><tbody><tr><td>A_llama32_only (Pass 1)</td><td>All 360 obs (Pass 1 only; 29/360 failed Pass-1 calls kept)</td><td>0.4569</td><td>0.7129</td><td>0.5569</td><td>48/48 (1.0000); TP=154, FP=183</td></tr><tr><td>B_llama32_collab (P1+P2)</td><td>All 360 obs (P1+P2; 62/720 fails kept; 55/360 file-trials affected)</td><td>0.3861</td><td>0.7963</td><td>0.5200</td><td>48/48 (1.0000); TP=172, FP=274</td></tr><tr><td>C_llama32_v2_5 (P1+P2)</td><td>All 360 obs (P1+P2; 62/720 fails kept; 55/360 file-trials affected)</td><td>0.9636</td><td>0.7268</td><td>0.8284</td><td>2/48 (0.0417); TP=157, FP=6</td></tr><tr><td>C_llama32_v2_5 (Pass 1 only)</td><td>Gate-only check on Pass 1 (29/360 Pass-1 fails kept)</td><td>0.9718</td><td>0.6389</td><td>0.7709</td><td>TP=138, FP=4, FN=78, TN=140</td></tr><tr><td>A_llama32_only (Pass 1)</td><td>Successful Pass-1 calls only (n=331)</td><td>0.4570</td><td>0.7778</td><td>0.5757</td><td>TP=154, FP=183, FN=44, TN=1</td></tr><tr><td>B_llama32_collab (P1+P2)</td><td>Successful file-trials only (n=305; 0 failed passes)</td><td>0.4045</td><td>0.8750</td><td>0.5533</td><td>TP=161, FP=237, FN=23, TN=0</td></tr><tr><td>C_llama32_v2_5 (P1+P2)</td><td>Successful file-trials only (n=305; 0 failed passes)</td><td>0.9735</td><td>0.7989</td><td>0.8776</td><td>TP=147, FP=4, FN=37, TN=117</td></tr></tbody></table></div>
+
+<h2>6. Ablation Study and Error Root-Cause Analysis</h2>
+<p>Table 5 compiles historical ablations from Phases 2.5 and 2.7 (n = 16 each) alongside the controlled 5-configuration Phase 4 ablation (n = 120; Fig. 6 visualizes Phase 4 only). Because Phases 2.5, 2.7, and 4 were run on distinct datasets and under different verifier baselines, cross-phase rows are not directly comparable as a single controlled experiment. Within Phase 4, removing source-to-sink tracking (F1 0.8737, -0.0490) or Bandit corroboration (F1 0.8850, -0.0377) reduces recall, and Bandit-only verification collapses recall to 0.3009 (F1 0.4529). Notably, <code>V2_5_no_evidence_fallback</code> matches <code>V2_5_full</code> (0.0000 delta), showing fallback heuristics added no Phase 4 gain (RQ4). Comparing standalone <code>v2.5</code> AST (<code>F1 = 0.8788</code>, Table 8) to <code>C_qwen_v2_5</code> (<code>F1 = 0.9227</code>) over <code>A_qwen_only</code> (<code>F1 = 0.7125</code>), standalone AST captures <code>79.1%</code> (<code>0.1663 / 0.2102</code>) of <code>C</code>&rsquo;s F1 gain, just under the pre-specified <code>80%</code> threshold (<code>58/72</code> vs. <code>64/72</code> coverage, <code>b = 1, c = 7, p = 0.0703</code>), so we do not claim it accounts for most of the gain. On the 108 application-suite files, paired binary outcomes showed no statistically significant difference detected between <code>C_qwen_v2_5</code> and standalone <code>v2.5</code> AST (coverage 58/60 vs 56/60, b=2, c=0, p=0.5000; clean any-FP 2/48 vs 1/48, b=1, c=0, p=1.0000). With so few discordant pairs, these tests have little power and do not establish equivalence. This application-suite comparison remains subject to the undocumented suite-provenance caveat (Section 4.2).</p>
+<div class="table-wrap" id="tab5"><p class="caption"><strong>Table 5: Ablation study results across Phases 2.5, 2.7, and Phase 4 (n=120).</strong></p><table><thead><tr><th>Phase</th><th>Configuration</th><th>Precision</th><th>Recall</th><th>F1</th><th>Clean-Case FPR</th></tr></thead><tbody><tr><td>Phase 2.5 (n=16)</td><td>V2_1_baseline</td><td>1.0000</td><td>0.2000</td><td>0.3333</td><td>0.0000</td></tr><tr><td>Phase 2.5 (n=16)</td><td>V2_2_full</td><td>1.0000</td><td>0.2000</td><td>0.3333</td><td>0.0000</td></tr><tr><td>Phase 2.5 (n=16)</td><td>V2_2_no_es2020_fallback</td><td>1.0000</td><td>0.2000</td><td>0.3333</td><td>0.0000</td></tr><tr><td>Phase 2.5 (n=16)</td><td>V2_2_no_const_guard</td><td>1.0000</td><td>0.2000</td><td>0.3333</td><td>0.0000</td></tr><tr><td>Phase 2.5 (n=16)</td><td>V2_2_ast_only_no_bandit</td><td>undefined (no predictions)</td><td>0.0000</td><td>0.0000</td><td>0.0000</td></tr><tr><td>Phase 2.5 (n=16)</td><td>V2_3_bandit_guarded</td><td>1.0000</td><td>0.2000</td><td>0.3333</td><td>0.0000</td></tr><tr><td>Phase 2.7 (n=16)</td><td>V2_3_baseline</td><td>1.0000</td><td>0.5000</td><td>0.6667</td><td>0.0000</td></tr><tr><td>Phase 2.7 (n=16)</td><td>V2_4_full</td><td>1.0000</td><td>0.6000</td><td>0.7500</td><td>0.0000</td></tr><tr><td>Phase 2.7 (n=16)</td><td>V2_4_ast_only</td><td>1.0000</td><td>0.5000</td><td>0.6667</td><td>0.0000</td></tr><tr><td>Phase 2.7 (n=16)</td><td>V2_4_bandit_only</td><td>0.6667</td><td>0.2000</td><td>0.3077</td><td>0.1667</td></tr><tr><td>Phase 2.7 (n=16)</td><td>V2_4_no_source_to_sink</td><td>1.0000</td><td>0.5000</td><td>0.6667</td><td>0.0000</td></tr><tr><td>Phase 2.7 (n=16)</td><td>V2_4_no_evidence_fallback</td><td>1.0000</td><td>0.6000</td><td>0.7500</td><td>0.0000</td></tr><tr><td>Phase 4 (n=120)</td><td>V2_5_full</td><td>0.9646</td><td>0.8843</td><td>0.9227</td><td>0.0417</td></tr><tr><td>Phase 4 (n=120)</td><td>V2_5_ast_only</td><td>0.9620</td><td>0.8194</td><td>0.8850</td><td>0.0417</td></tr><tr><td>Phase 4 (n=120)</td><td>V2_5_bandit_only</td><td>0.9155</td><td>0.3009</td><td>0.4529</td><td>0.0417</td></tr><tr><td>Phase 4 (n=120)</td><td>V2_5_no_source_to_sink</td><td>0.9611</td><td>0.8009</td><td>0.8737</td><td>0.0417</td></tr><tr><td>Phase 4 (n=120)</td><td>V2_5_no_evidence_fallback</td><td>0.9646</td><td>0.8843</td><td>0.9227</td><td>0.0417</td></tr></tbody></table><p class="table-note"><em>*Note:</em> Phases 2.5 (n = 16), 2.7 (n = 16), and 4 (n = 120) represent historical ablation experiments conducted under different datasets and evaluation conditions rather than a single controlled comparison; cross-phase differences reflect both verifier revisions and dataset changes. Identical Phase 2.5 rows (<code>F1 = 0.3333</code>) reflect 0% JavaScript detection on that n = 16 set. In Phase 4, <code>V2_5_bandit_only</code> clean-case FPR (<code>0.0417</code>) arises from Bandit <code>B307</code> and <code>B102</code> flagging constant string literals in <code>p4_clean_py_17_eval_const</code> and <code>p4_clean_py_18_exec_const</code> without an AST constant-string guard.</p></div>
+<figure class="fig-wrap" id="fig7"><svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:330px;" viewBox="0 0 900 400" font-family="Arial, Helvetica, sans-serif">
+  <title>Figure 6: Phase 4 Component Ablation Results (n=120, 3 Trials per Config)</title>
+  <rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Figure 6: Phase 4 Component Ablation Results (n=120, 3 Trials per Config)</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="329" text-anchor="end" font-size="11" fill="#4b5563">0.0</text>
+  <line x1="70" y1="275" x2="870" y2="275" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="279" text-anchor="end" font-size="11" fill="#4b5563">0.2</text>
+  <line x1="70" y1="225" x2="870" y2="225" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="229" text-anchor="end" font-size="11" fill="#4b5563">0.4</text>
+  <line x1="70" y1="175" x2="870" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="179" text-anchor="end" font-size="11" fill="#4b5563">0.6</text>
+  <line x1="70" y1="125" x2="870" y2="125" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="129" text-anchor="end" font-size="11" fill="#4b5563">0.8</text>
+  <line x1="70" y1="75" x2="870" y2="75" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="62" y="79" text-anchor="end" font-size="11" fill="#4b5563">1.0</text>
+  <line x1="70" y1="325" x2="870" y2="325" stroke="#374151" stroke-width="1.5"/>
+  <text x="20" y="200.0" text-anchor="middle" font-size="11" fill="#374151" transform="rotate(-90 20 200.0)">Score (0.0 - 1.0)</text>
+  <rect x="92.4" y="84" width="26.8" height="241" fill="#2563eb" rx="2"/>
+  <text x="105.8" y="80" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="121.2" y="104" width="26.8" height="221" fill="#059669" rx="2"/>
+  <text x="134.6" y="100" text-anchor="middle" font-size="9" fill="#111827">0.88</text>
+  <rect x="150.0" y="95" width="26.8" height="230" fill="#7c3aed" rx="2"/>
+  <text x="163.4" y="91" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <rect x="178.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="192.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="150.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 Full</text>
+  <rect x="252.4" y="85" width="26.8" height="240" fill="#2563eb" rx="2"/>
+  <text x="265.8" y="81" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="281.2" y="121" width="26.8" height="204" fill="#059669" rx="2"/>
+  <text x="294.6" y="117" text-anchor="middle" font-size="9" fill="#111827">0.82</text>
+  <rect x="310.0" y="104" width="26.8" height="221" fill="#7c3aed" rx="2"/>
+  <text x="323.4" y="100" text-anchor="middle" font-size="9" fill="#111827">0.89</text>
+  <rect x="338.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="352.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="310.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 AST Only</text>
+  <rect x="412.4" y="97" width="26.8" height="228" fill="#2563eb" rx="2"/>
+  <text x="425.8" y="93" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <rect x="441.2" y="250" width="26.8" height="75" fill="#059669" rx="2"/>
+  <text x="454.6" y="246" text-anchor="middle" font-size="9" fill="#111827">0.30</text>
+  <rect x="470.0" y="212" width="26.8" height="113" fill="#7c3aed" rx="2"/>
+  <text x="483.4" y="208" text-anchor="middle" font-size="9" fill="#111827">0.45</text>
+  <rect x="498.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="512.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="470.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 Bandit Only</text>
+  <rect x="572.4" y="85" width="26.8" height="240" fill="#2563eb" rx="2"/>
+  <text x="585.8" y="81" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="601.2" y="125" width="26.8" height="200" fill="#059669" rx="2"/>
+  <text x="614.6" y="121" text-anchor="middle" font-size="9" fill="#111827">0.80</text>
+  <rect x="630.0" y="107" width="26.8" height="218" fill="#7c3aed" rx="2"/>
+  <text x="643.4" y="103" text-anchor="middle" font-size="9" fill="#111827">0.87</text>
+  <rect x="658.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="672.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="630.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 No-S2S</text>
+  <rect x="732.4" y="84" width="26.8" height="241" fill="#2563eb" rx="2"/>
+  <text x="745.8" y="80" text-anchor="middle" font-size="9" fill="#111827">0.96</text>
+  <rect x="761.2" y="104" width="26.8" height="221" fill="#059669" rx="2"/>
+  <text x="774.6" y="100" text-anchor="middle" font-size="9" fill="#111827">0.88</text>
+  <rect x="790.0" y="95" width="26.8" height="230" fill="#7c3aed" rx="2"/>
+  <text x="803.4" y="91" text-anchor="middle" font-size="9" fill="#111827">0.92</text>
+  <rect x="818.8" y="315" width="26.8" height="10" fill="#dc2626" rx="2"/>
+  <text x="832.2" y="311" text-anchor="middle" font-size="9" fill="#111827">0.04</text>
+  <text x="790.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">V2.5 No-Fallback</text>
+  <rect x="70" y="362" width="12" height="12" fill="#2563eb" rx="2"/>
+  <text x="86" y="372" font-size="11" fill="#111827">Precision</text>
+  <rect x="230" y="362" width="12" height="12" fill="#059669" rx="2"/>
+  <text x="246" y="372" font-size="11" fill="#111827">Recall</text>
+  <rect x="390" y="362" width="12" height="12" fill="#7c3aed" rx="2"/>
+  <text x="406" y="372" font-size="11" fill="#111827">F1 Score</text>
+  <rect x="550" y="362" width="12" height="12" fill="#dc2626" rx="2"/>
+  <text x="566" y="372" font-size="11" fill="#111827">Clean-Case FPR</text>
+</svg><figcaption><strong>Fig. 6.</strong> Phase 4 five-configuration component ablation results (n=120, 3 trials per config).</figcaption></figure>
+
+<p>All 31 pooled Phase 4 error observations / 32 error events (<code>p4_py_07_shelve_open</code> Trial 3 = <code>FN + FP</code>) under <code>C_qwen_v2_5</code> (Table 6, Fig. 7) decompose into (RQ6): 2 clean-control JS FPs (<code>p4_clean_js_15_path_startswith</code> proximity sink overriding <code>.startsWith</code>; <code>p4_clean_js_24_settimeout_fn</code> arrow callback triggering <code>not _is_literal</code>), 5 verifier FN gaps (JS <code>NewExpression</code>, nested <code>makeQuery</code> return, unmapped Bandit rules <code>B614</code>, <code>B312</code>, <code>B323</code>), 3 LLM omissions (<code>p4_py_01</code>, <code>p4_py_04</code>, <code>p4_py_08</code> with 0 LLM proposals), and 1 mixed Trial 3 failure (<code>p4_py_07_shelve_open</code>).</p>
+<div class="table-wrap" id="tab6"><p class="caption"><strong>Table 6: Phase 4 error and root-cause breakdown (C_qwen_v2_5).</strong></p><table><thead><tr><th>Case ID</th><th>Error (Trials)</th><th>GT Category</th><th>Root Cause</th><th>Mechanism</th></tr></thead><tbody><tr><td>p4_clean_js_15_path_startswith</td><td>FP (3/3)</td><td>Clean</td><td>Verifier failure</td><td>Adjacent path.resolve/readFileSync sinks override .startsWith guard</td></tr><tr><td>p4_clean_js_24_settimeout_fn</td><td>FP (3/3)</td><td>Clean</td><td>Verifier failure</td><td>ArrowFunctionExpression triggers not _is_literal(args[0]) on setTimeout</td></tr><tr><td>p4_js_06_nested_sqli</td><td>FN (3/3)</td><td>sql_injection</td><td>Verifier failure</td><td>Inter-procedural makeQuery(dept) return not tracked by JS AST sink</td></tr><tr><td>p4_js_13_new_function</td><td>FN (3/3)</td><td>code_injection</td><td>Verifier failure</td><td>NewExpression for new Function(...) not visited by js_engine.py</td></tr><tr><td>p4_py_06_pytorch_load</td><td>FN (3/3)</td><td>insecure_deserialization</td><td>Verifier failure</td><td>Bandit B614 (torch.load) missing from _BANDIT_RULE_TO_CAT</td></tr><tr><td>p4_py_09_telnetlib</td><td>FN (3/3)</td><td>insecure_config</td><td>Verifier failure</td><td>Bandit B312 (telnetlib.Telnet) missing; B401 is informational</td></tr><tr><td>p4_py_10_unverified_ctx</td><td>FN (3/3)</td><td>insecure_config</td><td>Verifier failure</td><td>Bandit B323 (ssl._create_unverified_context) missing from rule map</td></tr><tr><td>p4_py_01_os_spawn</td><td>FN (3/3)</td><td>command_injection</td><td>Model failure</td><td>Qwen3.5-4B emitted 0 findings in all 3 trials</td></tr><tr><td>p4_py_04_popen_wrap</td><td>FN (3/3)</td><td>command_injection</td><td>Model failure</td><td>Qwen3.5-4B emitted 0 findings on deprecated Python 2 APIs</td></tr><tr><td>p4_py_07_shelve_open</td><td>FN (1/3)</td><td>insecure_deserialization</td><td>Mixed cause</td><td>Trial 3 model omission + os.path.join FP on TemporaryDirectory</td></tr><tr><td>p4_py_08_ssl_ver</td><td>FN (3/3)</td><td>insecure_config</td><td>Model failure</td><td>Qwen3.5-4B emitted 0 findings in all 3 trials</td></tr></tbody></table></div>
+<figure class="fig-wrap" id="fig6"><svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:330px;" viewBox="0 0 820 340" font-family="Arial, Helvetica, sans-serif">
+  <title>Phase 4 Error Root-Cause Breakdown</title>
+  <rect x="0" y="0" width="820" height="340" fill="#ffffff"/>
+  <text x="410" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">Figure 7: Phase 4 Error Breakdown (31 Error Obs. / 32 Events; shelve Trial 3 = FN + FP)</text>
+  <text x="380" y="93" text-anchor="end" font-size="11.5" fill="#111827">Clean-Control FPs — Verifier JS Guard/Callback (2 cases)</text>
+  <rect x="390" y="75" width="204" height="26" rx="4" fill="#dc2626"/>
+  <text x="602" y="93" font-size="11.5" font-weight="bold" fill="#111827">6 obs.</text>
+  <text x="380" y="141" text-anchor="end" font-size="11.5" fill="#111827">False Negatives — Verifier JS AST Gaps (2 cases)</text>
+  <rect x="390" y="123" width="204" height="26" rx="4" fill="#d97706"/>
+  <text x="602" y="141" font-size="11.5" font-weight="bold" fill="#111827">6 obs.</text>
+  <text x="380" y="189" text-anchor="end" font-size="11.5" fill="#111827">False Negatives — Verifier Missing Bandit Rules (3 cases)</text>
+  <rect x="390" y="171" width="306" height="26" rx="4" fill="#f59e0b"/>
+  <text x="704" y="189" font-size="11.5" font-weight="bold" fill="#111827">9 obs.</text>
+  <text x="380" y="237" text-anchor="end" font-size="11.5" fill="#111827">False Negatives — Model Recall Omissions (3 cases)</text>
+  <rect x="390" y="219" width="306" height="26" rx="4" fill="#2563eb"/>
+  <text x="704" y="237" font-size="11.5" font-weight="bold" fill="#111827">9 obs.</text>
+  <text x="380" y="285" text-anchor="end" font-size="11.5" fill="#111827">False Negatives — Mixed Model + Verifier (1 case, Trial 3)</text>
+  <rect x="390" y="267" width="34" height="26" rx="4" fill="#7c3aed"/>
+  <text x="432" y="285" font-size="11.5" font-weight="bold" fill="#111827">1 obs.</text>
+</svg><figcaption><strong>Fig. 7.</strong> Distribution of Phase 4 false positives and false negatives by root cause (31 error observations / 32 error events; <code>p4_py_07_shelve_open</code> Trial 3 = FN + FP).</figcaption></figure>
+
+<h2>7. Discussion, Threats to Validity, Limitations, and Conclusion</h2>
+<p>Deterministic zero-LLM post-hoc verification substantially reduces false-positive alert volume for local <code>Qwen3.5-4B</code> across the evaluated single-file Python and JavaScript datasets, without replacing standalone static analyzers or human security review. Across Phase 4, the deterministic analyzer accounts for a substantial share of the gain (<code>79.1%</code>, below the pre-specified <code>80%</code> threshold; standalone <code>v2.5</code> AST reaches <code>0.8788</code> F1 with no LLM), and the LLM may add a small, model-dependent recall gain (Phase 4 coverage 58/72 vs 64/72, p=0.0703, not statistically significant at the 0.05 level). Key threats and boundaries (Table 7) prohibit broad claims: (1) primary evaluation uses one quantized local model (<code>Qwen3.5-4B Q4_K_M</code>), supplemented only by an exploratory <code>llama3.2:3b</code> check where <code>8.6%</code> of calls failed schema validation and <code>C</code> F1 (<code>0.8284</code>) fell below standalone <code>v2.5</code> AST (<code>0.8788</code>); (2) single-file 10&ndash;50 line snippets rather than multi-file repositories; (3) Python and JavaScript only; (4) post-hoc recall ceiling when the LLM omits vulnerabilities; (5) research prototype not ready for production deployment; (6) limited statistical power on small non-tied counts (e.g., <code>b = 5</code> for Phase 4 coverage; <code>n_nonzero = 8</code> for per-file recall differences; <code>b = 2, c = 0</code> for application-suite coverage and <code>b = 1, c = 0</code> for application-suite clean <code>any-FP</code>); and (7) undocumented dataset provenance and label validation (whether the verifier author equals the suite author, whether suites were edited after seeing verifier output, and whether AI tools assisted in suite creation are undetermined from available records), so <strong>results should be read as an engineering evaluation on single-file snippets of incompletely documented provenance, not as an independent benchmark</strong>. Future work should address these gaps via SAST candidate pre-seeding, multi-file call-graph benchmarks, and broader multi-model evaluation.</p>
+<div class="table-wrap" id="tab7"><p class="caption"><strong>Table 7: Threats to validity and explicit scope boundaries.</strong></p><table><thead><tr><th>Validity Type</th><th>Threat</th><th>Mitigation / Explicit Boundary</th></tr></thead><tbody><tr><td>Construct</td><td>LLM failure handling &amp; category mapping</td><td>Preserved all 5 (P3), 24 (P4 Qwen), and P4 llama3.2:3b failed calls in raw scoring (29/360 Pass 1 for A; 62/720 across 55/360 distinct file-trials for B/C); deterministic category-to-Bandit mapping</td></tr><tr><td>Internal</td><td>Post-hoc tuning / overfitting</td><td>Verifier v2.5 frozen at commit f475803 prior to Phase 3 &amp; Phase 4 evaluation; 0 parameter edits</td></tr><tr><td>Internal</td><td>Suite authorship &amp; label provenance</td><td>Dataset provenance and label validation are undocumented; verifier author = suite author is undetermined from available records. Retain as an explicit threat to validity; independent authorship or independent dataset construction is not claimed</td></tr><tr><td>Internal</td><td>Repeated-trial non-independence</td><td>Separated n=3 trial std from n=40/n=120 unique-file Wilson 95% CIs, paired t-CI <code>[-0.1107, +0.0088]</code>, and exact tests</td></tr><tr><td>External</td><td>Single-file snippet scope</td><td>Benchmarks are 10-50 line single-file modules; multi-file/production generalization is NOT claimed</td></tr><tr><td>External</td><td>Small-model scope (4B/3B Q4)</td><td>Primary runs use Qwen3.5-4B Q4_K_M; exploratory llama3.2:3b check is separately reported; frontier models remain future work</td></tr></tbody></table></div>
+
+<h2>CRediT Authorship Contribution Statement</h2>
+<p><strong>Muhammad Abdullah Rashid (Sole Author):</strong> Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Formal analysis, Visualization, Writing &ndash; original draft, Writing &ndash; review &amp; editing, Project administration.</p>
+
+<h2>Declaration of Competing Interest</h2>
+<p>The author declares no financial or non-financial competing interests that could have appeared to influence the work reported in this paper.</p>
+
+<h2>Declaration of generative AI and AI-assisted technologies in the writing process</h2>
+<p>Generative AI tools, including Antigravity/Gemini, were used to assist with software development, research workflow support, and manuscript drafting. Qwen3.5-4B was used as the experimental model evaluated in this study. AI assistance in suite creation cannot be ruled out, given the declared use of Antigravity/Gemini for software development and research workflow support. The records do not establish whether AI tools assisted in creating, adapting, labeling, or curating the evaluation suites. The author reviewed and takes responsibility for the research methodology, interpretation of results, and final manuscript.</p>
+
+<h2>Funding</h2>
+<p>This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.</p>
+
+<h2>Data Availability</h2>
+<p>The research software, associated reproducibility materials, and publicly distributable research artifacts are available at <a href="https://github.com/abdullahcertified-star/llm-security-evidence-verifier">https://github.com/abdullahcertified-star/llm-security-evidence-verifier</a>. The <code>v1.0.1</code> software release is archived on Zenodo at <a href="https://zenodo.org/records/25100489">https://zenodo.org/records/25100489</a> (version DOI: <a href="https://doi.org/10.5281/zenodo.25100489">https://doi.org/10.5281/zenodo.25100489</a>; concept DOI: <a href="https://doi.org/10.5281/zenodo.25100488">https://doi.org/10.5281/zenodo.25100488</a>; <code>Apache-2.0</code> software license with preserved <code>MIT</code> benchmark suites and <code>Apache-2.0</code> <code>PyCQA/bandit</code> attributions). Third-party materials subject to separate licensing restrictions (specifically historical <code>semgrep/semgrep-rules</code> extracts under <code>Semgrep Rules License v1.0</code>) are not redistributed.</p>
+
+<h2>References</h2>
+<div class="refs">
+  <p>[1] Livshits, V. Benjamin and Lam, Monica S., &quot;Finding Security Vulnerabilities in Java Applications with Static Analysis,&quot; Proceedings of the 14th USENIX Security Symposium (USENIX Security &#x27;05), 2005. <a href="https://www.usenix.org/conference/14th-usenix-security-symposium/finding-security-vulnerabilities-java-applications-static">https://www.usenix.org/conference/14th-usenix-security-symposium/finding-security-vulnerabilities-java-applications-static</a></p><p>[2] Yamaguchi, Fabian and Golde, Nico and Arp, Daniel and Rieck, Konrad, &quot;Modeling and Discovering Vulnerabilities with Code Property Graphs,&quot; 2014 IEEE Symposium on Security and Privacy (S&amp;P), 2014. <a href="https://doi.org/10.1109/SP.2014.44">https://doi.org/10.1109/SP.2014.44</a></p><p>[3] Johnson, Brittany and Song, Yoonki and Murphy-Hill, Emerson and Bowdidge, Robert, &quot;Why Don&#x27;t Software Developers Use Static Analysis Tools to Find Bugs?,&quot; Proceedings of the 35th International Conference on Software Engineering (ICSE), 2013. <a href="https://doi.org/10.1109/ICSE.2013.6606613">https://doi.org/10.1109/ICSE.2013.6606613</a></p><p>[4] Zhou, Xin and Zhang, Ting and Lo, David, &quot;Large Language Model for Vulnerability Detection: Emerging Results and Future Directions,&quot; Proceedings of the 2024 ACM/IEEE 44th International Conference on Software Engineering: New Ideas and Emerging Results (ICSE-NIER &#x27;24), 2024. <a href="https://doi.org/10.1145/3639476.3639762">https://doi.org/10.1145/3639476.3639762</a></p><p>[5] Tamberg, Karl and Bahşi, Hayretdin, &quot;Harnessing Large Language Models for Software Vulnerability Detection: A Comprehensive Benchmarking Study,&quot; IEEE Access, 13, pp. 29698–29717, 2025. <a href="https://doi.org/10.1109/ACCESS.2025.3541146">https://doi.org/10.1109/ACCESS.2025.3541146</a></p><p>[6] Ullah, Saad and Han, Mingji and Pujar, Saurabh and Pearce, Hammond and Coskun, Ayse and Stringhini, Gianluca, &quot;LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?): A Comprehensive Evaluation, Framework, and Benchmarks,&quot; 2024 IEEE Symposium on Security and Privacy (S&amp;P), pp. 862–880, 2024. <a href="https://doi.org/10.1109/SP54263.2024.00210">https://doi.org/10.1109/SP54263.2024.00210</a></p><p>[7] Qian, Chen and Liu, Wei and Liu, Hongzhang and Chen, Nuo and Dang, Yufan and Li, Jiahao and Yang, Cheng and Chen, Weize and Su, Yusheng and Cong, Xin and Xu, Juyuan and Li, Dahai and Liu, Zhiyuan and Sun, Maosong, &quot;ChatDev: Communicative Agents for Software Development,&quot; Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL), 2024. <a href="https://doi.org/10.18653/v1/2024.acl-long.810">https://doi.org/10.18653/v1/2024.acl-long.810</a></p><p>[8] Hong, Sirui and Zhuge, Mingchen and Chen, Jonathan and Zheng, Xiawu and Cheng, Yuheng and Wang, Jinlin and Zhang, Ceyao and Wang, Zili and Yau, Steven Ka Shing and Lin, Zijuan and Zhou, Liyang and Ran, Chenyu and Xiao, Lingfeng and Wu, Chenglin and Schmidhuber, Jürgen, &quot;MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework,&quot; International Conference on Learning Representations (ICLR), 2024. <a href="https://doi.org/10.48550/arXiv.2308.00352">https://doi.org/10.48550/arXiv.2308.00352</a></p><p>[9] Sun, Yuqiang and Wu, Daoyuan and Xue, Yue and Liu, Han and Wang, Haijun and Xu, Zhengzi and Xie, Xiaofei and Liu, Yang, &quot;GPTScan: Detecting Logic Vulnerabilities in Smart Contracts by Combining GPT with Program Analysis,&quot; Proceedings of the 46th IEEE/ACM International Conference on Software Engineering (ICSE), 2024. <a href="https://doi.org/10.1145/3597503.3639117">https://doi.org/10.1145/3597503.3639117</a></p><p>[10] Li, Haonan and Hao, Yu and Zhai, Yizhuo and Qian, Zhiyun, &quot;Enhancing Static Analysis for Practical Bug Detection: An LLM-Integrated Approach,&quot; Proceedings of the ACM on Programming Languages (OOPSLA), 2024. <a href="https://doi.org/10.1145/3649828">https://doi.org/10.1145/3649828</a></p><p>[11] Li, Ziyang and Dutta, Saikat and Naik, Mayur, &quot;LLM-Assisted Static Analysis for Detecting Security Vulnerabilities,&quot; International Conference on Learning Representations (ICLR), 2025. <a href="https://doi.org/10.48550/arXiv.2405.17238">https://doi.org/10.48550/arXiv.2405.17238</a></p><p>[12] Guo, Jinyao and Wang, Chengpeng and Xu, Xiangzhe and Su, Zian and Zhang, Xiangyu, &quot;RepoAudit: An Autonomous LLM-Agent for Repository-Level Code Auditing,&quot; International Conference on Machine Learning (ICML), 2025. <a href="https://arxiv.org/abs/2501.18160">https://arxiv.org/abs/2501.18160</a></p><p>[13] Chakraborty, Saikat and Krishna, Rahul and Ding, Yangruibo and Ray, Baishakhi, &quot;Deep Learning Based Vulnerability Detection: Are We There Yet?,&quot; IEEE Transactions on Software Engineering, 48(9), pp. 3280–3296, 2022. <a href="https://doi.org/10.1109/TSE.2021.3087402">https://doi.org/10.1109/TSE.2021.3087402</a></p><p>[14] Pearce, Hammond and Tan, Benjamin and Ahmad, Baleegh and Karri, Ramesh and Dolan-Gavitt, Brendan, &quot;Examining Zero-Shot Vulnerability Repair with Large Language Models,&quot; 2023 IEEE Symposium on Security and Privacy (S&amp;P), 2023. <a href="https://doi.org/10.1109/SP46215.2023.10179324">https://doi.org/10.1109/SP46215.2023.10179324</a></p><p>[15] Siddiq, Mohammed Latif and Santos, Joanna Cecilia da Silva and Devareddy, Sajith and Muller, Anna, &quot;SALLM: Security Assessment of Generated Code,&quot; Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering Workshops (ASEW &#x27;24), 2024. <a href="https://doi.org/10.1145/3691621.3694934">https://doi.org/10.1145/3691621.3694934</a></p><p>[16] Murali, Aniruddhan and Mathews, Noble Saji and Alfadel, Mahmoud and Nagappan, Meiyappan and Xu, Meng, &quot;FuzzSlice: Pruning False Positives in Static Analysis Warnings Through Function-Level Fuzzing,&quot; Proceedings of the 46th IEEE/ACM International Conference on Software Engineering (ICSE), 2024. <a href="https://doi.org/10.1145/3597503.3623321">https://doi.org/10.1145/3597503.3623321</a></p><p>[17] Liu, Puzhuo and Sun, Chengnian and Zheng, Yaowen and Feng, Xuan and Qin, Chuan and Wang, Yuncheng and Xu, Zhenyang and Li, Zhi and Di, Peng and Jiang, Yu and Sun, Limin, &quot;LLM-Powered Static Binary Taint Analysis,&quot; ACM Transactions on Software Engineering and Methodology, 2025. <a href="https://doi.org/10.1145/3711816">https://doi.org/10.1145/3711816</a></p>
+</div>
+
+</body>
+</html>
